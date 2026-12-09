@@ -20,9 +20,25 @@ Custom **CurseForge** modpack collection built on **[TerraFirmaGreg-Modern 0.13.
 
 ---
 
+## Update with one click
+
+Already have the pack in CurseForge? Let the updater do it for you.
+
+1. **[Download Update-FogPack.cmd](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.6/Update-FogPack.cmd)** and keep it somewhere handy. The same file works for every future update.
+2. Close Minecraft, then double-click **Update-FogPack.cmd**.
+   - If your browser warns about the download, choose **Keep**.
+   - If Windows says **"Windows protected your PC"**, click **More info** -> **Run anyway**.
+3. Read what it says, then press a key to close the window. That's it.
+
+What it does: it finds your Fog & Presence profile in CurseForge (if it finds several, it asks which one), checks GitHub for the newest release and updates only the files the pack ships: Dingaloo's NPCs, the other mods in the pack's `mods` overrides, and pack settings you haven't changed yourself. It **never** touches your worlds, `options.txt`, servers list, screenshots, minimap waypoints, or mods and resource/shader packs you added. Anything it replaces is moved to `fogpack-updater\backup ...` inside the profile folder, not deleted. It won't run while the game is open. If a new version changes the CurseForge mods themselves, it changes nothing and tells you how to import the new zip instead (see **B** below).
+
+<sub>For Dingaloo: the updater always reads the latest release, so players never need a new copy. Attach `fogpack-index.txt` to each new release (make it with `updater\Update-FogPack.cmd /makeindex <release zip>`) so it downloads only what changed; without it, the updater downloads the whole zip. `Update-FogPack.cmd /list` shows which profiles it finds.</sub>
+
+---
+
 ## Updating
 
-Already playing an earlier version? Pick one of these.
+Already playing an earlier version and prefer to update by hand? Pick one of these.
 
 **A. Quick (keeps everything)** — only if your profile is **0.13.18-fp.2**, **fp.3**, **fp.4** or **fp.5**. Dingaloo's NPCs is the only mod that changed since fp.2.
 
