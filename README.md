@@ -1,11 +1,11 @@
-# TerraFirmaGreg: Modern — Fog & Presence Edition (0.13.18-fp.8)
+# TerraFirmaGreg: Modern — Fog & Presence Edition (0.13.18-fp.9)
 
 Custom **CurseForge** modpack collection built on **[TerraFirmaGreg-Modern 0.13.18](https://www.curseforge.com/minecraft/modpacks/terrafirmagreg-modern)** (Minecraft 1.20.1, Forge 47.4.13) with the following additions pre-configured:
 
 - **[From The Fog](https://www.curseforge.com/minecraft/mc-mods/from-the-fog)** (v1.9.2) — Subtle, legend-accurate Herobrine stalking & ambient horror
 - **[Presence (An Ambient Horror Mod)](https://www.curseforge.com/minecraft/mc-mods/presence-an-ambient-horror-mod)** (v2.4.6) — Atmospheric dread & unsettled creature behavior
 - **[ILAORE's TFC 32x](https://www.curseforge.com/minecraft/texture-packs/ilaores-tfc-32x)** (ver 0.23) — 32x32 TerraFirmaCraft resource pack (automatically downloaded **and** pre-enabled in Resource Packs on first launch)
-- **Dingaloo's NPCs** (1.0.0-playtest6) — Dingaloo's own mod: villagers for TerraFirmaGreg that live, work and raise families. Still **in development** (playtest build), so expect rough edges. **Required to join the server.**
+- **Dingaloo's NPCs** (1.0.0-playtest7) — Dingaloo's own mod: villagers for TerraFirmaGreg that live, work and raise families. Still **in development** (playtest build), so expect rough edges. **Required to join the server.**
 
 ---
 
@@ -24,7 +24,7 @@ Custom **CurseForge** modpack collection built on **[TerraFirmaGreg-Modern 0.13.
 
 Already have the pack in CurseForge? Let the updater do it for you.
 
-1. **[Download Update-FogPack.cmd](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.8/Update-FogPack.cmd)** and keep it somewhere handy. The same file works for every future update.
+1. **[Download Update-FogPack.cmd](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.9/Update-FogPack.cmd)** and keep it somewhere handy. The same file works for every future update.
 2. Close Minecraft, then double-click **Update-FogPack.cmd**.
    - If your browser warns about the download, choose **Keep**.
    - If Windows says **"Windows protected your PC"**, click **More info** -> **Run anyway**.
@@ -40,9 +40,9 @@ What it does: it finds your Fog & Presence profile in CurseForge (if it finds se
 
 Already playing an earlier version and prefer to update by hand? Pick one of these.
 
-**A. Quick (keeps everything)** — only if your profile is **0.13.18-fp.2**, **fp.3**, **fp.4**, **fp.5**, **fp.6** or **fp.7**. Dingaloo's NPCs is the only mod that changed since fp.2.
+**A. Quick (keeps everything)** — only if your profile is **0.13.18-fp.2**, **fp.3**, **fp.4**, **fp.5**, **fp.6**, **fp.7** or **fp.8**. Dingaloo's NPCs is the only mod that changed since fp.2.
 
-1. **[Download dingaloos_npcs-1.0.0-playtest6.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.8/dingaloos_npcs-1.0.0-playtest6.jar)** from the release.
+1. **[Download dingaloos_npcs-1.0.0-playtest7.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.9/dingaloos_npcs-1.0.0-playtest7.jar)** from the release.
 2. In **CurseForge**, right-click your existing profile -> **Open Folder**.
 3. In the **mods** folder, delete any older `dingaloos_npcs-1.0.0-playtest...jar` (playtest1 to playtest4; two versions of the mod in one folder won't start), then put the new jar in.
 4. Launch the pack and join the server!
