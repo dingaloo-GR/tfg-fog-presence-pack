@@ -25,15 +25,17 @@ Custom **CurseForge** modpack collection built on **[TerraFirmaGreg-Modern 0.13.
 
 Already have the pack in CurseForge? Let the updater do it for you.
 
-1. **[Download Update-FogPack.cmd](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.13/Update-FogPack.cmd)** and keep it somewhere handy. The same file works for every future update.
+1. **[Download Update-FogPack.cmd](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/latest/download/Update-FogPack.cmd)** and keep it somewhere handy. It checks GitHub for the latest pack every time it runs.
 2. Close Minecraft, then double-click **Update-FogPack.cmd**.
    - If your browser warns about the download, choose **Keep**.
    - If Windows says **"Windows protected your PC"**, click **More info** -> **Run anyway**.
-3. Read what it says, then press a key to close the window. That's it.
+3. Read what it says, then press a key to close the window.
+
+If an older copy reports that `Get-FileHash` is unavailable, download the current updater and run it again.
 
 What it does: it finds your Fog & Presence profile in CurseForge (if it finds several, it asks which one), checks GitHub for the newest release and updates only the files the pack ships: Dingaloo's NPCs, the other mods in the pack's `mods` overrides, and pack settings you haven't changed yourself. It **never** touches your worlds, `options.txt`, servers list, screenshots, minimap waypoints, or mods and resource/shader packs you added. Anything it replaces is moved to `fogpack-updater\backup ...` inside the profile folder, not deleted. It won't run while the game is open. If a new version changes the CurseForge mods themselves, it changes nothing and tells you how to import the new zip instead (see **B** below).
 
-<sub>For Dingaloo: the updater always reads the latest release, so players never need a new copy. Attach `fogpack-index.txt` to each new release (make it with `updater\Update-FogPack.cmd /makeindex <release zip>`) so it downloads only what changed; without it, the updater downloads the whole zip. `Update-FogPack.cmd /list` shows which profiles it finds.</sub>
+<sub>For Dingaloo: attach the current `Update-FogPack.cmd` and `fogpack-index.txt` to each new release. Generate the index with `updater\Update-FogPack.cmd /makeindex <release zip>` so players only download what changed. Before reopening the updated server to players, verify that GitHub marks the matching release as latest and that its two Dingaloo mod JARs match the server builds. `Update-FogPack.cmd /list` shows which profiles the updater finds.</sub>
 
 ---
 
@@ -45,7 +47,7 @@ Already playing an earlier version and prefer to update by hand? Pick one of the
 
 1. **[Download dingaloos_npcs-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.13/dingaloos_npcs-1.0.0-dev.jar)** and **[dingaloos_technology-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.13/dingaloos_technology-1.0.0-dev.jar)** from the release.
 2. In **CurseForge**, right-click your existing profile -> **Open Folder**.
-3. In the **mods** folder, delete any older `dingaloos_npcs-1.0.0-playtest...jar` (playtest1 to playtest4; two versions of the mod in one folder won't start), then put the new jar in.
+3. In the **mods** folder, move any older Dingaloo's NPCs or Technology JARs out of the profile. Copy **both** downloaded JARs into `mods`, even if the old files had the same names.
 4. Launch the pack and join the server!
 
 **B. Full (fresh profile)** — if you're on fp.1, or if the quick way doesn't work.

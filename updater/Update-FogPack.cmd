@@ -37,7 +37,14 @@ $Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|fogpack-up
 
 function Say([string]$Text, [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 function Done([string]$Text, [string]$Color = 'Yellow', [int]$Code = 1) { Write-Host ''; Write-Host $Text -ForegroundColor $Color; exit $Code }
-function Get-Sha([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLower() }
+function Get-Sha([string]$Path) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try { $hash = $sha.ComputeHash($stream) } finally { $stream.Dispose() }
+        ([BitConverter]::ToString($hash) -replace '-', '').ToLowerInvariant()
+    } finally { $sha.Dispose() }
+}
 function Get-AssetSha($Asset) { if ("$($Asset.digest)" -match '^sha256:([0-9a-f]{64})$') { $Matches[1] } else { '' } }
 function Get-JarVersion([string]$Name) { $Name -replace '^dingaloos_npcs-|\.jar$', '' }
 function Join-Rel([string]$Root, [string]$Rel) { [IO.Path]::Combine($Root, $Rel.Replace('/', '\')) }
