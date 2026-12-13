@@ -1,6 +1,6 @@
-# TerraFirmaGreg: Modern — Fog & Presence Edition (0.13.18-fp.13)
+# Dingaloo's NPCs in TerraFirmGreg
 
-Custom **CurseForge** modpack collection built on **[TerraFirmaGreg-Modern 0.13.18](https://www.curseforge.com/minecraft/modpacks/terrafirmagreg-modern)** (Minecraft 1.20.1, Forge 47.4.13) with the following additions pre-configured:
+Version **0.13.18-fp.13** is a custom **CurseForge** modpack built on **[TerraFirmaGreg-Modern 0.13.18](https://www.curseforge.com/minecraft/modpacks/terrafirmagreg-modern)** (Minecraft 1.20.1, Forge 47.4.13) with the following additions pre-configured:
 
 - **[From The Fog](https://www.curseforge.com/minecraft/mc-mods/from-the-fog)** (v1.9.2) — Subtle, legend-accurate Herobrine stalking & ambient horror
 - **[Presence (An Ambient Horror Mod)](https://www.curseforge.com/minecraft/mc-mods/presence-an-ambient-horror-mod)** (v2.4.6) — Atmospheric dread & unsettled creature behavior
