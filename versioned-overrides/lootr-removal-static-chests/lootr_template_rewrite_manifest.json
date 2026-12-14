@@ -1,0 +1,1730 @@
+{
+  "mode": "apply",
+  "root": "C:\\Users\\Ding\\New Minecraft Vibes\\modpack\\u1-staging\\tfg-0.13.21-server\\kubejs\\data",
+  "target_block": "tfc:wood/chest/oak",
+  "target_be_id": "tfc:chest",
+  "total_nbt_files_scanned": 514,
+  "rewritten_file_count": 92,
+  "total_placements_rewritten": 123,
+  "old_be_id_counts": {
+    "lootr:lootr_chest": 86,
+    "minecraft:chest": 37
+  },
+  "loot_table_counts": {
+    "minecraft:chests/bastion_other": 29,
+    "tfg:chests/mineshaft/generic": 15,
+    "tfg:chests/malay_illager_basic": 14,
+    "tfg:chests/moonbase": 9,
+    "tfg:chests/nordic_illager_basic": 9,
+    "minecraft:chests/bastion_treasure": 5,
+    "tfg:chests/arabic_illager_basic": 5,
+    "tfg:chests/beneath_outpost": 5,
+    "tfg:chests/nordic_illager_smithy": 4,
+    "tfg:chests/yurts_illager_basic": 4,
+    "tfg:chests/arabic_illager_smithy": 3,
+    "tfg:chests/beneath_tower_bottom": 3,
+    "minecraft:chests/bastion_hoglin_stable": 2,
+    "tfg:chests/beneath_hut": 2,
+    "tfg:chests/malay_illager_smithy": 2,
+    "tfg:chests/mineshaft/start": 2,
+    "tfg:chests/yurts_illager_archery": 2,
+    "tfg:chests/yurts_illager_smithy": 2,
+    "minecraft:chests/bastion_bridge": 1,
+    "tfg:chests/beneath_tower_top": 1,
+    "tfg:chests/cruncher_nest": 1,
+    "tfg:chests/illager_camps": 1,
+    "tfg:chests/mineshaft/spider": 1,
+    "tfg:chests/yurts_illager_stable": 1
+  },
+  "rewritten_files": [
+    {
+      "file": "minecraft/structures/bastion/bridge/ramparts/rampart_0.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 4208,
+          "state_index": 12,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "b3f8316ee7f5edf5ddb2e63bc5f0fc8090b1ec83cec47fd7aa1752b6c195ba6c",
+      "sha256_after": "a7a4730607fbcb28289c2ec5c3122e06ca109e07108f363935d273013d7718b4"
+    },
+    {
+      "file": "minecraft/structures/bastion/bridge/ramparts/rampart_1.nbt",
+      "rewritten_palette_count": 3,
+      "placement_count": 3,
+      "placements": [
+        {
+          "block_index": 6524,
+          "state_index": 12,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 6525,
+          "state_index": 13,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 6526,
+          "state_index": 14,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "5d099344db604c35c1a24c617c3985ae6cca63770c3c1885f8609c9cc4df3241",
+      "sha256_after": "eddccdbd73349ea841a9826c8245b81ecb60ae3370a7d03ac6f4e6ecc91615aa"
+    },
+    {
+      "file": "minecraft/structures/bastion/bridge/starting_pieces/entrance.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 13734,
+          "state_index": 28,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_bridge"
+        }
+      ],
+      "sha256_before": "31d994ceb455aaf7d90eb11037fe09b13e6ff0f824d168191d58f49da3ee643e",
+      "sha256_after": "e0b4ced5aa550d601f14781d24df552d2ddabcfca1942b5585176424bd0d7922"
+    },
+    {
+      "file": "minecraft/structures/bastion/hoglin_stable/large_stables/inner_3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 566,
+          "state_index": 14,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_hoglin_stable"
+        }
+      ],
+      "sha256_before": "b84b0a59386bf3a0791b3539a7bc12e6ee6bf7d7281925e1c56523a190631afa",
+      "sha256_after": "d8f36bafe9937b60d0c888b18b83e3b6ce1b743f4ab53b6362cfcb975e543219"
+    },
+    {
+      "file": "minecraft/structures/bastion/hoglin_stable/ramparts/ramparts_1.nbt",
+      "rewritten_palette_count": 3,
+      "placement_count": 3,
+      "placements": [
+        {
+          "block_index": 6384,
+          "state_index": 15,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 6385,
+          "state_index": 16,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 6386,
+          "state_index": 17,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "1a4e5b1f255dd53fad28ccd0f09573e3ac64c7ca1b2b6d58d5aa0aab0ad1f846",
+      "sha256_after": "229569c55e9723371c3a7566329c7ef6c6edd88778ba8b212ac5093ca4382f2b"
+    },
+    {
+      "file": "minecraft/structures/bastion/hoglin_stable/ramparts/ramparts_2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 4041,
+          "state_index": 14,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 4042,
+          "state_index": 14,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "2019b6eda8718e4ad497160a0f6805046b06a183c06f0e6f6ae20b85fdda88ff",
+      "sha256_after": "280e8ac01021d37c711d2e1b5555f4a95bcc9201a8eea2431b0f52d0fb8fb5ab"
+    },
+    {
+      "file": "minecraft/structures/bastion/hoglin_stable/ramparts/ramparts_3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 2035,
+          "state_index": 8,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "ec135ec37ef445c8aae89c8c32d27451d307eebc80b7372f8f7e48bd0a887833",
+      "sha256_after": "5783df7d3eddc953c51801cb7ad121c63e088fde449e36d464c1634fad5a7db9"
+    },
+    {
+      "file": "minecraft/structures/bastion/hoglin_stable/small_stables/inner_2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 463,
+          "state_index": 17,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_hoglin_stable"
+        }
+      ],
+      "sha256_before": "0ba9de284442814a19339619bd7a3334f2f3c28c38404531c987b9a0e9735c43",
+      "sha256_after": "efbac2b8d43a54ab9a27e4af4d4e1cb63fb84b6b60e941f4a7aaf336bdf33e2a"
+    },
+    {
+      "file": "minecraft/structures/bastion/hoglin_stable/walls/side_wall_0.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 5802,
+          "state_index": 13,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "1a6d5f2cd42aad7515334ee7fd90637bb7e4d70f723a3ae53131da1b5c71e687",
+      "sha256_after": "9d9f6a930f5f10cfe37f312f0b1d6ee5bae239bd27323ca65995de1de42c4fbb"
+    },
+    {
+      "file": "minecraft/structures/bastion/hoglin_stable/walls/wall_base.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 5848,
+          "state_index": 11,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "997ba369e3de346721731c0f49e5deaec9249df1eccfa362019fc724a6d35b10",
+      "sha256_after": "7a49c00fd129e3b06787d756c67b62ee89612acb959dae238a391bbe2bdea8c0"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/bases/centers/center_0.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 169,
+          "state_index": 8,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_treasure"
+        }
+      ],
+      "sha256_before": "54d455ec5d52c9faf0614e19eb06dc48c42ebcee1cb191b9064ef5ce89be73ba",
+      "sha256_after": "6d6d5308497ca915d58b86c43657ed15bb2fd2758a9b045094aca84449ee29d3"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/bases/centers/center_1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 155,
+          "state_index": 8,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_treasure"
+        },
+        {
+          "block_index": 156,
+          "state_index": 8,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_treasure"
+        }
+      ],
+      "sha256_before": "5f940d6553aecb2b17a3a58bcfa15f158a3e39756520af5a44f7bd76575e812c",
+      "sha256_after": "a97fabf7072ff684b7623bd54e44fc077d7646a439e505c2185682301ac9e67e"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/bases/centers/center_2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 168,
+          "state_index": 10,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_treasure"
+        }
+      ],
+      "sha256_before": "407ac8c262b1321688f47f2077ced8e41abeaeda8c07c57d238b310d9d9eb876",
+      "sha256_after": "7f21bec64c797bd4805232d239d318b5ad5583daf64b61ec2472e6f0afe366b8"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/bases/centers/center_3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 93,
+          "state_index": 6,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_treasure"
+        }
+      ],
+      "sha256_before": "9bb53387da4856d6fb0fe20f6ac1ec3c1f13811bf6361c1406fbe67cdebdf322",
+      "sha256_after": "2162f59b17ee0d0779c276ef83ef6d99de3265bb16b14fac29a9f1c68d08ab90"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/ramparts/mid_wall_main.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 6814,
+          "state_index": 18,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 6815,
+          "state_index": 19,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "1ab7c55c4de922e4e55c4276f879f40dc4a9bb591b58793177d103d178ec9a41",
+      "sha256_after": "807e5256c6af12f5ef8549aeb8e23d73bff40dff3d830c0e3f705aeb5d06a0a3"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/ramparts/mid_wall_side.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 6424,
+          "state_index": 20,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 6425,
+          "state_index": 21,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "38c2599c0e91eefa535e2dae058a3e756d5ae85869486e73b5a086ece7586a19",
+      "sha256_after": "f24a3bf371cdc07467cd4f85aad1972dcd2497def44d08fba9aa710df30d0b6c"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/walls/bottom/wall_0.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 1917,
+          "state_index": 16,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "896ed51b3e93f7df9a77a2ffe831803c98ce578bd21213f1479d673fe3eacbd1",
+      "sha256_after": "de936329dc4d01e1d33871a9a64fb2b36a0991fa6918726adc77bb6e8302a488"
+    },
+    {
+      "file": "minecraft/structures/bastion/treasure/walls/mid/wall_0.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 1797,
+          "state_index": 18,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "78bc97f43967fd554bcd484acedf3bd88cd3e380a0f03202b2d72d48342ac9b7",
+      "sha256_after": "5b71757776f0c8b230e0d60223d7980ed78d18bbca8be3321ab4be02866779cd"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/center_pieces/center_0.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 843,
+          "state_index": 15,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "93804eea1a0a549969599cf412bc436bf8a9a5f326bfc46d599edc88aed18e3b",
+      "sha256_after": "f80b8c373285d1646f1f65caffb2f28daaa653b9ee1ca36ea1fd4d1886ebeb3a"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/center_pieces/center_1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 966,
+          "state_index": 14,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "fe5c7b6e064ad04d415ea2af68c5f547975ad999d840f12200de4eb50fddaa87",
+      "sha256_after": "e7be4fd493824c836acad170b10cf1cd9b17522eb0e6c609b41f849a0249ddfd"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/center_pieces/center_2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 963,
+          "state_index": 12,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "85265f5f6b03b13d32cc74985254b3499abec94f42d6a58e3ec96221c60cab69",
+      "sha256_after": "a7d1d8000b8a65ddaed1e97c4b103cb5c00340ee4fa5bd08dd3ad4044fc4b109"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/ramparts/ramparts_0.nbt",
+      "rewritten_palette_count": 3,
+      "placement_count": 3,
+      "placements": [
+        {
+          "block_index": 8188,
+          "state_index": 10,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 8189,
+          "state_index": 11,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 8190,
+          "state_index": 12,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "273e9b46637d142dfcf52a3014a5086eadbbd91e7aead3888e8ea0dac45e36d6",
+      "sha256_after": "92d1edaa7bfced9f7e3c3277401762d16dcb2b46b9d2c6a937c9ac7e7c1141ef"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/ramparts/ramparts_1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 3987,
+          "state_index": 12,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "647eba70b390cf801b9333e97e3a7806302cf9fc97d2e09dc52ca0f56703c37a",
+      "sha256_after": "764354be0ca5cd4af11ee6b60b87940601326f7d791b748aef588fb3eee76221"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/stages/stage_0_2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 651,
+          "state_index": 14,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "4210472895d07738b820a686475ec03d14caefc048cefa17d5304cd6ee62eefc",
+      "sha256_after": "5ccc1d59704ad261c59703e0e9b2939df4d06ab69b3766898461e5d032847d58"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/stages/stage_1_2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 641,
+          "state_index": 7,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "0689503dc7d626ca7916c5f850efe7613f37d689b9a25e64118868d0c286cbcd",
+      "sha256_after": "b03fb5d33925e1930fff67bcea57708b470fe53995de7a7eb80faf323623978f"
+    },
+    {
+      "file": "minecraft/structures/bastion/units/walls/wall_base.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 5789,
+          "state_index": 11,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        },
+        {
+          "block_index": 5790,
+          "state_index": 12,
+          "old_be_id": "minecraft:chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "minecraft:chests/bastion_other"
+        }
+      ],
+      "sha256_before": "5218a93a599d46b97293d92017680e64a5d161f64465240b48e66e4d6edc6e35",
+      "sha256_after": "4892c3988deedd4e5be0ed2c5f7f5f3abc93320f919dbbd14eaa4258002ba5c5"
+    },
+    {
+      "file": "tfg/structures/arabic/baseline/barracks.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 2254,
+          "state_index": 74,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_smithy"
+        },
+        {
+          "block_index": 2301,
+          "state_index": 87,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_smithy"
+        }
+      ],
+      "sha256_before": "9abd1a7fcaff8700f4c3840da85efe629ccb5c9786af47bd6bacf45ea3bf40b6",
+      "sha256_after": "9a7b7c063b20863036e5c7ac4c261d1646595e3119c823594957dc0c51fe7541"
+    },
+    {
+      "file": "tfg/structures/arabic/baseline/house1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 961,
+          "state_index": 73,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_basic"
+        }
+      ],
+      "sha256_before": "2ab1aba07ded8e92413b2d69108bded8c9b6d4015c0778376a40ae68abe7098e",
+      "sha256_after": "4f3c81f05f690c15fc52b1c83414d924a604741fdaa1fb346667ab81a9a372a9"
+    },
+    {
+      "file": "tfg/structures/arabic/baseline/house2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 1085,
+          "state_index": 71,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_basic"
+        }
+      ],
+      "sha256_before": "7071433d4ea3ffa360bfb88797c5e74ad4dfdbb40c5ba8cbb039a725db492785",
+      "sha256_after": "a87f06d6e3f88a07ca3af09b747266ff8a9c371d934d429a39824bc16a7484d3"
+    },
+    {
+      "file": "tfg/structures/arabic/baseline/house3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 961,
+          "state_index": 72,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_basic"
+        }
+      ],
+      "sha256_before": "d38b5c82da69cffad78697f3caa1b6ad8ca8a4d301900c3d314ec1813d94839f",
+      "sha256_after": "3d73cea03e3dd023612422a498a5b8282bc2208482c66caac58587b334c29f90"
+    },
+    {
+      "file": "tfg/structures/arabic/baseline/house4.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 914,
+          "state_index": 67,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_basic"
+        }
+      ],
+      "sha256_before": "81afa87ea7cca72ad5f22ba12954ce88946ecd878c3f256510d3a5aec22e6e97",
+      "sha256_after": "a5ef8e7bc9948056ef17e4129e614c3b25417fdc8a11289f5fc46f8620817035"
+    },
+    {
+      "file": "tfg/structures/arabic/baseline/house_garden.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 1631,
+          "state_index": 81,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_basic"
+        }
+      ],
+      "sha256_before": "6a4bee3f9fdd9198288837b21587d4c26a7296ea76f595975406dec7e36a80dd",
+      "sha256_after": "71875beff4028ab8da01958ca7091585028bb96b7e26b989383ef59f2c85aa7e"
+    },
+    {
+      "file": "tfg/structures/arabic/baseline/smithy.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 1055,
+          "state_index": 69,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/arabic_illager_smithy"
+        }
+      ],
+      "sha256_before": "9d13d5669b695a70c55692dc02b0c3d712d8fbd6457c7fa505240bd49086c039",
+      "sha256_after": "23b55ea79570c067fefbc16fa52a399978ba5fc402441cb1cb96126b1f43f142"
+    },
+    {
+      "file": "tfg/structures/beneath/outpost.nbt",
+      "rewritten_palette_count": 3,
+      "placement_count": 5,
+      "placements": [
+        {
+          "block_index": 2192,
+          "state_index": 74,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_outpost"
+        },
+        {
+          "block_index": 2198,
+          "state_index": 79,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_outpost"
+        },
+        {
+          "block_index": 2199,
+          "state_index": 80,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_outpost"
+        },
+        {
+          "block_index": 2200,
+          "state_index": 80,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_outpost"
+        },
+        {
+          "block_index": 2201,
+          "state_index": 79,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_outpost"
+        }
+      ],
+      "sha256_before": "dd3ad2da520446f10c6babf8302e70d287427643306fe46865c43bc83b780ca5",
+      "sha256_after": "595385dee0bddafa6c12431f558f669d1aa905d4cd10f0febca75375fbd9f232"
+    },
+    {
+      "file": "tfg/structures/beneath/spider_house.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 1254,
+          "state_index": 47,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_hut"
+        },
+        {
+          "block_index": 1264,
+          "state_index": 47,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_hut"
+        }
+      ],
+      "sha256_before": "47de693868f0221d9428304d6fe2f7fefdce857cb1c63c8a037f684444d33552",
+      "sha256_after": "1d65d3c88c381ae15a6ead33fe68c850eb6a78e4b3adc1bac26d2574841f6908"
+    },
+    {
+      "file": "tfg/structures/beneath/tower/1/gilded.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 4849,
+          "state_index": 66,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_tower_bottom"
+        }
+      ],
+      "sha256_before": "2b1ed13ffdd00cee08b1e0a53e18089daf0ad65d5aac37c071e427508532bad9",
+      "sha256_after": "5e30b3355847eb5db57d9a02e00fbe940cf338f0f0b5a4a141669724009c1b07"
+    },
+    {
+      "file": "tfg/structures/beneath/tower/1/magma.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 4849,
+          "state_index": 66,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_tower_bottom"
+        }
+      ],
+      "sha256_before": "2d137b75a4111699d7266a4086375aa40b6e8807ee4a33a5bce7cc3660e2cc79",
+      "sha256_after": "95dab7dc5868379afc5914d00cc5eec081eb595a634c2f37448a551f0893035a"
+    },
+    {
+      "file": "tfg/structures/beneath/tower_loot_bottom.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 2,
+          "state_index": 2,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_tower_bottom"
+        }
+      ],
+      "sha256_before": "88373e6f3a2cabc99a8e36b67941c9bbe600ea1a58cf3c13fe948059fb8870c7",
+      "sha256_after": "41082f78bb165a6edf97f028c76e817f5d4dd81db520b03df23838d158c7cc7f"
+    },
+    {
+      "file": "tfg/structures/beneath/tower_loot_top.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 2,
+          "state_index": 2,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/beneath_tower_top"
+        }
+      ],
+      "sha256_before": "dd879ee7886666b6592e2a88db6a8aeae7fbcc55bfe321aed58c1a9cefa2c2bc",
+      "sha256_after": "c7f831f40f88b431377cdb3a5db6b340bc7b145c5fdb7bec717f8dda3da42547"
+    },
+    {
+      "file": "tfg/structures/dino_nests/cruncher.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 364,
+          "state_index": 22,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/cruncher_nest"
+        }
+      ],
+      "sha256_before": "dd29950be5eb243fff4f0fa85440dc05e5c1134129804719d5d07ab717bfd0a2",
+      "sha256_after": "d8ccb6b71f4fad6ae13fe1b7cce7cb020b1783cd6c3f2a91a804694048e1bcff"
+    },
+    {
+      "file": "tfg/structures/illager_generic/huntmaster_camp.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 242,
+          "state_index": 14,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/illager_camps"
+        }
+      ],
+      "sha256_before": "95fdb6666218f5948669fae5bd9cc5c04a28073a2263c990c60345890309cd5d",
+      "sha256_after": "01e8a5ea3d55d1b0c6a92f6aa242f2c5b7ae599c5ddb5db462ea5e3e41bb75b1"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/bujang_basic.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 721,
+          "state_index": 54,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        },
+        {
+          "block_index": 729,
+          "state_index": 59,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        }
+      ],
+      "sha256_before": "cb9bd5599cf3d3d8e00cf39cbfe987170ff520f05af4a6a910958d5217aacf3c",
+      "sha256_after": "9bbf09ce6726a2ce2a4bbda3c841986d2f551cc832fef89bd21c7cc87bb331cf"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/bujang_basic1.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 717,
+          "state_index": 54,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        },
+        {
+          "block_index": 725,
+          "state_index": 59,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        }
+      ],
+      "sha256_before": "097fe810c7acaaca0b6599a9a70e8a5248f7d6fc050462060fa83339deca0a33",
+      "sha256_after": "5ae64c80f6c373844086b7371c9ae854f57e0643ae4ef5c9fa6df5efd6889cb0"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/bujang_basic2.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 1050,
+          "state_index": 55,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        },
+        {
+          "block_index": 1058,
+          "state_index": 60,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        }
+      ],
+      "sha256_before": "6ce839816be959debf844cb5be9108f17d777f40308adf224b7c15de897ccddb",
+      "sha256_after": "95b331ecb3bd0aa75e525dd9dd8a661824a5661e4053fec981736dadeec61777"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/bujang_two_way.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 918,
+          "state_index": 71,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        },
+        {
+          "block_index": 926,
+          "state_index": 75,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        }
+      ],
+      "sha256_before": "fa88f412aeb9afa003b72e0e02a2a4275cdd8bff9b3e9ccceb52996ee1d8e34e",
+      "sha256_after": "87aeae5fd469b7011cdb4e3d2f84f25ba84797cb8d0ef7a594c1ec9b9da0ffd1"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/bujang_two_way1.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 909,
+          "state_index": 70,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        },
+        {
+          "block_index": 917,
+          "state_index": 75,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        }
+      ],
+      "sha256_before": "77a4504a6860f19eb5d41073bfd8aad42d0a5ee36a6f5b590eb48a827b44e2f8",
+      "sha256_after": "3a24a4d98b7bc56d2a5ea55271272043f4efa063b5eee810b8866a3bc3f7bf94"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/bujang_two_way2.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 909,
+          "state_index": 72,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        },
+        {
+          "block_index": 916,
+          "state_index": 76,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        }
+      ],
+      "sha256_before": "7182b49424d11822f5bc0052a2c71f16283f21c29f40dd9fac93c94bcfe18e48",
+      "sha256_after": "85045b224f728d824c3de6ea79169e94cc55013b7e57f3836ef5505fdcb2d2ce"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/gadang.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 2692,
+          "state_index": 66,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        },
+        {
+          "block_index": 2818,
+          "state_index": 86,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_basic"
+        }
+      ],
+      "sha256_before": "5921b8bdc540a4de4c41dd18288c17a491e7937b48c902d16b7140c1b442de49",
+      "sha256_after": "2bd57de027de9b67fb8b651be4d7ffe1b990774ba431cee866d456886ce1d7e6"
+    },
+    {
+      "file": "tfg/structures/malay/baseline/smithy_start_pool.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 432,
+          "state_index": 14,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_smithy"
+        },
+        {
+          "block_index": 435,
+          "state_index": 17,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/malay_illager_smithy"
+        }
+      ],
+      "sha256_before": "f39c69406d64c55f31ffa2490df33773d2e7a13805c18f37079b58f5967d937d",
+      "sha256_after": "eab507e85898ee3beaa231af8269727ad75f3578eedf1f9450f8487ad6bf33c5"
+    },
+    {
+      "file": "tfg/structures/mineshaft/hallway/end_1_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 47,
+          "state_index": 9,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "a9e1e382f02ba4f61f3c3688d7c36781d7480208546a446cc14ab7c11ab1e864",
+      "sha256_after": "896e3e702acc4dd42435173b037b70d9e1955bfa9c5e18250baaee9f64975d6e"
+    },
+    {
+      "file": "tfg/structures/mineshaft/hallway/end_2_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 71,
+          "state_index": 5,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "41bdb2410f17de52f77569b17125c7870d273c702dd68e5951dabd32b68871a8",
+      "sha256_after": "6df5db994864a1e401302ecb4af8a4643a383c3949caae0ce62d306325de2694"
+    },
+    {
+      "file": "tfg/structures/mineshaft/hallway/end_3_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 59,
+          "state_index": 11,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "e34004b2d6b2aa39a472c178467fd799b2bf775fb4e450309abd676816f6014e",
+      "sha256_after": "8dc9a036f8119fc32086ef19fa615489b5a9f6cea4bc6215449bf888c84d9be2"
+    },
+    {
+      "file": "tfg/structures/mineshaft/hallway/hallway_l_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 47,
+          "state_index": 9,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "a3cc0f061a951dbbd0adea43b0ee57ccaa622cdeff29d0c354747b19f5caa1ae",
+      "sha256_after": "84c8cbb1cfb91b3cf86b132a9efa112f76df7370f270b110900c2325469f8e09"
+    },
+    {
+      "file": "tfg/structures/mineshaft/hallway/hallway_r_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 47,
+          "state_index": 9,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "6b973a34ba58d7072270a3b4c7d49767735cdec6a53099cad363ad14bf596ec9",
+      "sha256_after": "bd28f75eea5f962ade101ed0fe7393ba15642e196cb2f3ca6887e8d57a314ed2"
+    },
+    {
+      "file": "tfg/structures/mineshaft/hallway/hallway_s_1_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 94,
+          "state_index": 8,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "c2fe329aa3c2917c8a7dba4ee21fa1a77f10a5b45e9b6839277dcf7788378e34",
+      "sha256_after": "a0b9a6a948f36d29403db6005db42cd18b245451bb1b198f35e22ff0b85e43b0"
+    },
+    {
+      "file": "tfg/structures/mineshaft/ladder/ladder_3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 284,
+          "state_index": 11,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "ed8d963550ea8b6432ea4076ee793122ba285d2fc189ff5b7e9c81fadc7e1bda",
+      "sha256_after": "d183c3df2f8d0777efa16235e6ed6d008cbd547f8f7cc21e891e1325629b900a"
+    },
+    {
+      "file": "tfg/structures/mineshaft/ladder/ladder_rubble_1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 250,
+          "state_index": 11,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "107688ca93f204f156b9c52d5f732dfeb0fcf525b85287567a8746a10ff42b31",
+      "sha256_after": "1b2f63b4f12e720bc5cb2d4650ef695dd89886dda75aa2e6c99a7680e6989d20"
+    },
+    {
+      "file": "tfg/structures/mineshaft/shaft/shaft_end.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 196,
+          "state_index": 11,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "59d700aa68e93df65f7c401f0792e8889826955fb87265433a30d9297c16dfe8",
+      "sha256_after": "943de58df3fe98469079b58366b71c763f1207fecfb538218ed3dd6c88c6f34e"
+    },
+    {
+      "file": "tfg/structures/mineshaft/special/ore_spawn.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 1417,
+          "state_index": 28,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        },
+        {
+          "block_index": 1421,
+          "state_index": 30,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "7018a6887bcac32540fb5caeaea36bef1887907248fe3f7aa4fe5bf28105f5a8",
+      "sha256_after": "4ab4dc70cd4c1e3d65c411e6011f6c2cbb24b704a325502359d55e9a4d5e79d0"
+    },
+    {
+      "file": "tfg/structures/mineshaft/special/spider_start_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 142,
+          "state_index": 10,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/spider"
+        }
+      ],
+      "sha256_before": "0a4d9963b8ea3583f485001ec901ebfc5f99579c584aa5b86be40e92933dc641",
+      "sha256_after": "f02a08632232784e37a0d49e1fe96f4dca9fc887358ddc25782d4ce7edb4de97"
+    },
+    {
+      "file": "tfg/structures/mineshaft/special/strip_mine_loot.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 378,
+          "state_index": 10,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "4e2041a100b020c3ea7e5e59a835a8d3f9a29bfb68564698b22ed87ca0d0786c",
+      "sha256_after": "6a406707bc3cf3ab9b3ed113d892a98bc96c02214d717a3227ab0626b9fe5751"
+    },
+    {
+      "file": "tfg/structures/mineshaft/surface/deep_hut.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 403,
+          "state_index": 22,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/start"
+        }
+      ],
+      "sha256_before": "ec1bf7d52b06175fe3eaffeaeddcf88154ea357dd928f496cd704432d7b21efe",
+      "sha256_after": "24bb49ef6a3660f3fecd33b0ff94abb927c0b90c04361ea06263aef490c62a25"
+    },
+    {
+      "file": "tfg/structures/mineshaft/surface/small_bottom.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 753,
+          "state_index": 19,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "fdfc0640100f531633957b85689d1aa01650fd48d2f34d1d135e172de4530dba",
+      "sha256_after": "bd5ec95086a410ce9e7f4406dc2f7e9dd2ba421fdea684db755a1606082f4284"
+    },
+    {
+      "file": "tfg/structures/mineshaft/surface/small_bottom_2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 826,
+          "state_index": 23,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "f661f6a2667195e0deae325d15721acf3b7e86d236c3e11636851a0dfdc0b1a2",
+      "sha256_after": "6bb3f11b778080d57fd9437dda07886bff68f7c590f4c8a429f90928031d7e4b"
+    },
+    {
+      "file": "tfg/structures/mineshaft/surface/small_bottom_3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 736,
+          "state_index": 21,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/generic"
+        }
+      ],
+      "sha256_before": "0910ee86fab2a016352cb93c2f9932f09a5013d5d55d868cfde54477dd289ad9",
+      "sha256_after": "6106737f10ca1a40fe19c99c09ca0d8797984b3b59db9d7458468efdcd6d239d"
+    },
+    {
+      "file": "tfg/structures/mineshaft/surface/small_hut.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 403,
+          "state_index": 22,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/mineshaft/start"
+        }
+      ],
+      "sha256_before": "38882bcfd85ca0b40d83b17022fc2e391fd8fdcf62619bc6f14b32c7016d9c26",
+      "sha256_after": "8fedfa83134b79e1ab19691d4ba36888f82e98dc8e6c29bcb328c1f78c0acf09"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_beds.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 259,
+          "state_index": 13,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "61de14a386aca645fba10710c4bd1bb110061dfdca61c995a4ed3d2cad8be25a",
+      "sha256_after": "f6acef8ae8e8a727c445cd667e6c73b35b4647f714ea4ac6824deeeb143877a1"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_large_hub1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 692,
+          "state_index": 16,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "49c78467cd025de7a2584354c0b5eb399d9d060f5086baecba1b84f268a24fb2",
+      "sha256_after": "2f44a4b2151bcf1ef92e3690d1da076b15e84e21b5c88464c018a3d338c7fa6f"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_large_hub2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 515,
+          "state_index": 15,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "652c7fff84a083753f7c013b2a035a8f247c3075a3ca4d0b1c3791ee8eb6f69b",
+      "sha256_after": "350e49e80affb278b06d4bbe300a6ad46d612dc6d0d0a2beebcdddf5d6576351"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_library.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 276,
+          "state_index": 14,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "8e79c512ecbd22b2a180ef62ea5508480efd752ad365defaa40a6a50c77e71bd",
+      "sha256_after": "c9d9cf43b8dbe2c13249f3bf24c052accd1836d3bfb2f0b3208c2a3239da0af3"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_small_hub1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 229,
+          "state_index": 7,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "a1abc15c9fde90fda7126871c6bd44e0073b62ee0719ee6e6537050a7004f173",
+      "sha256_after": "7291e6de9df78db59ce75c0ea4ec73522619fcb2785241637583c0a92eecae20"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_small_hub2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 205,
+          "state_index": 6,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "0f5ba364568a21d1c81e26d6779505724d33d8e2e6813a9d0a92e3d00af1ebb9",
+      "sha256_after": "4c217d2e16d749a108a487c9410f477d28cdd7d97d3e01e7b4755359b8e1a074"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_small_hub3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 212,
+          "state_index": 10,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "eca1ee0a73b0f2fbfe651366247a126a0fe73f9272c34841ae1c5b31e0bc68af",
+      "sha256_after": "f34900652cce3ba5289ef34c379524b28d904150dd2cf576056023d1438282d3"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_small_hub4.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 216,
+          "state_index": 9,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "76f823e297aac22ef2a042496ca4eeb9e3eb85a166c7806492a39aa244238194",
+      "sha256_after": "ba1fd53e8f5570971fc7181879e7dbfb1742b7b90655eb043ceb59bc5e896a4c"
+    },
+    {
+      "file": "tfg/structures/moon/moonbase/hub/moonbase_workshop.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 263,
+          "state_index": 16,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/moonbase"
+        }
+      ],
+      "sha256_before": "0ee5310b3c89be226f1ce01c95f3857ddc72ce731359ace823e0b3e3cf9164ec",
+      "sha256_after": "fd9e63b8a5992ccc3d573e1f32811d15f340f48d976e6c52774c90c93804bb76"
+    },
+    {
+      "file": "tfg/structures/norse/baseline/norse_farmhouse_base.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 1583,
+          "state_index": 67,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        }
+      ],
+      "sha256_before": "59bb9fd1c8faf207f99e74a306b5e1f37ef7c3f9b6e86391606f52c3715ddbe8",
+      "sha256_after": "bf2f9f30a95cba7c045c4acb45a38cd7380c8f644822b2e2c47cd999818b94f5"
+    },
+    {
+      "file": "tfg/structures/norse/baseline/norse_farmhousebig_base.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 687,
+          "state_index": 62,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        }
+      ],
+      "sha256_before": "57fc268aedaf44047ab93bbaa1e9236c409c1fe2753c19ad57a9ea48fa9e6e5d",
+      "sha256_after": "4343e9faf8ee0ec150c1a74e647247d7a849fb50518410eb5b106e8e8e3d85e1"
+    },
+    {
+      "file": "tfg/structures/norse/baseline/norse_longhouse_base.nbt",
+      "rewritten_palette_count": 3,
+      "placement_count": 3,
+      "placements": [
+        {
+          "block_index": 2842,
+          "state_index": 95,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        },
+        {
+          "block_index": 2859,
+          "state_index": 107,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        },
+        {
+          "block_index": 2862,
+          "state_index": 110,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_smithy"
+        }
+      ],
+      "sha256_before": "fcb2d13a41314b5defab48c618a7ec5094afbb879a6fa6cc0ecee7d2824f40c1",
+      "sha256_after": "8ad0d707f59068c86b69324108c73f2b3492ad0daca1c092537b2c9d5574b963"
+    },
+    {
+      "file": "tfg/structures/norse/baseline/norse_mosshouse_base.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 977,
+          "state_index": 53,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        }
+      ],
+      "sha256_before": "7d8fcb85ab35c904db2f4c0bd7a54f60d9617bfc0878741dc81e38bd5b44a6d5",
+      "sha256_after": "843be981974671ab65f92876c772336528706b7b26ed376530a5c2aadbd88c77"
+    },
+    {
+      "file": "tfg/structures/norse/baseline/norse_smithy_base.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 1087,
+          "state_index": 76,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        },
+        {
+          "block_index": 1089,
+          "state_index": 78,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_smithy"
+        }
+      ],
+      "sha256_before": "c31a231b1b3950d8ac552ef9da0d40782ddf1791ba4725657fa5ae4fc9329c72",
+      "sha256_after": "08bc791e38417f3119bc39bda24d3b468d7628d9294bf4a5e18665dab8a63e78"
+    },
+    {
+      "file": "tfg/structures/norse/burned/norse_smithy_burn.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 498,
+          "state_index": 57,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_smithy"
+        }
+      ],
+      "sha256_before": "5b68d44412851f854363e93afc3c5a856192a63a0b2e235b277103e5a1fd5a1c",
+      "sha256_after": "d22756bf603cba233c8b7295870114990db3b390d6ce06375abed66376e48146"
+    },
+    {
+      "file": "tfg/structures/norse/ruins/norse_farmhousebig_ruin.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 484,
+          "state_index": 70,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        }
+      ],
+      "sha256_before": "4c830b24a309ff8de74376b133a8142d2f94399580775223b6a2fcce5284df98",
+      "sha256_after": "263b21d2b9979cf68051dcc7f5128b8fba69374d301a6c449c0f8f1289c35075"
+    },
+    {
+      "file": "tfg/structures/norse/ruins/norse_longhouse_ruin.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 1554,
+          "state_index": 102,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        }
+      ],
+      "sha256_before": "4ade39a55c3207858e1323567b207fbb47dc6f0e4e50c5aa884d85f00484ebb0",
+      "sha256_after": "320a4750061b0a3f14b3eed4f211d16e18522604fb161389ac3c5f8e1bf7dfda"
+    },
+    {
+      "file": "tfg/structures/norse/ruins/norse_smithy_ruin.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 655,
+          "state_index": 87,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_basic"
+        },
+        {
+          "block_index": 660,
+          "state_index": 89,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/nordic_illager_smithy"
+        }
+      ],
+      "sha256_before": "42e99559e0a65a339f5fe6a558c07ec48b16c57f605ae92d24f831fb6cfeda59",
+      "sha256_after": "1869863fd33057fd5077f6573f74c003e079015b4232d0b957e904a5e9af94f2"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/house1.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 756,
+          "state_index": 30,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_basic"
+        }
+      ],
+      "sha256_before": "a02fabfc7b3958e93689ecdcb49cf2f15d670f11b090ce9615798718d65afe94",
+      "sha256_after": "a30f602a6a6fa3243f7e984b6d5ff9d994f5a6414099f871aa3d6bbe51551849"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/house2.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 728,
+          "state_index": 30,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_basic"
+        }
+      ],
+      "sha256_before": "8eef425bf51a61564e4205814b61a2f5f5f9b4de813b0be3c1f326adedb77faa",
+      "sha256_after": "622455d9fe2aebe93856fe7c17983fdb5699325567ef3c93a8ea9c3813d0c497"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/house3.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 733,
+          "state_index": 41,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_basic"
+        }
+      ],
+      "sha256_before": "3dd95d77f8f92d767d65581b791904b4733d10e2ad9bc7478e909ceb63a4b08a",
+      "sha256_after": "d467536cc439ce043917d77670cfeb041d0f60b444011ce5cc71ebfb4472eccc"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/shooting_range.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 899,
+          "state_index": 16,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_archery"
+        }
+      ],
+      "sha256_before": "c47fa3091d4beb7d208182128a5f7cb1ef0aef24f7a75531b32a6c585776c5a2",
+      "sha256_after": "95d7c8579550c478e77219eac5208f216f62736e74abf6ddcd81d8b0b5581bb5"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/stable.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 396,
+          "state_index": 27,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_stable"
+        }
+      ],
+      "sha256_before": "9c67644602be0f278803aa0e48c9c17819cc930d83236df558b4b2de0e510e91",
+      "sha256_after": "9165e0bb5d46eec694a191e341fef1625b41bd1c2220d26b589e4ad857781117"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/throne_house.nbt",
+      "rewritten_palette_count": 2,
+      "placement_count": 2,
+      "placements": [
+        {
+          "block_index": 1998,
+          "state_index": 41,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_smithy"
+        },
+        {
+          "block_index": 2010,
+          "state_index": 42,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_archery"
+        }
+      ],
+      "sha256_before": "79fb00edf61658019c65f7294c9739c121d516711dc9adc179de6feb52f292a2",
+      "sha256_after": "9cad86bd0d9c2f607d3f9f459336d869dbcde83afca99cf0b0c2b434f45a4d96"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/tower.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 386,
+          "state_index": 36,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_basic"
+        }
+      ],
+      "sha256_before": "5bbe288b298c4b80d9f483bfec98c2a91ca7aa752f957e78a2d596613be09852",
+      "sha256_after": "7ed45773999ada57781589515fe1eae84ff8475ec249c95deb2752757a2ddb73"
+    },
+    {
+      "file": "tfg/structures/yurts/baseline/workshop.nbt",
+      "rewritten_palette_count": 1,
+      "placement_count": 1,
+      "placements": [
+        {
+          "block_index": 261,
+          "state_index": 18,
+          "old_be_id": "lootr:lootr_chest",
+          "new_be_id": "tfc:chest",
+          "loot_table": "tfg:chests/yurts_illager_smithy"
+        }
+      ],
+      "sha256_before": "8ee44034e3d77487205544def67cb238448c38da5f7dab9d2f9a2327cac853e1",
+      "sha256_after": "80fdfa39bf2f73f4d5ad6edc8f2b709069c7ed519a9ad3c469b1b31fcc273b8f"
+    }
+  ]
+}

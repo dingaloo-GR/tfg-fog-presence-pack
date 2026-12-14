@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "lootr-removal-static-chests",
+  "name": "4U-LOOT-001 Lootr Removal & Static Wooden Structure Chests (DEC-LOOT-001 Option A)",
+  "slice": "U1-3",
+  "status": "staged-verified-static",
+  "targetModpack": {
+    "name": "Dingaloo's NPCs in TerraFirmGreg",
+    "version": "0.13.21-fp.1",
+    "basePack": "TerraFirmaGreg-Modern 0.13.21",
+    "basePackCommit": "151dec3267870115da2d5fd0356741b88f9e2dac",
+    "serverpackSha256": "f6cd644d71593695c9d3d8082f8515b4afd19ee52717954b94cfb82f2568dfff",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "loaderVersion": "47.4.13"
+  },
+  "policy": {
+    "decision": "DEC-LOOT-001 Option A",
+    "targetBlock": "tfc:wood/chest/oak",
+    "targetBlockEntity": "tfc:chest",
+    "sharedFiniteLoot": true,
+    "neverRegenerate": true
+  },
+  "removedFiles": [
+    "mods/lootr-forge-1.20-0.7.35.94.jar",
+    "config/lootr-common.toml",
+    "config/lootr-client.toml",
+    "kubejs/server_scripts/lootr/loot.js"
+  ],
+  "patchedFiles": [
+    "kubejs/server_scripts/main_server_script.js",
+    "kubejs/server_scripts/minecraft/loot.js",
+    "kubejs/server_scripts/tfg/worldgen/tags.general_worldgen.js",
+    "config/gtceuterminals.yaml",
+    "config/ali/ali_common.json",
+    "config/jade/plugins.json",
+    "config/jade/sort-order.json"
+  ],
+  "addedFiles": [
+    "kubejs/server_scripts/tfg_static_loot_chest_safeguard.js"
+  ],
+  "structureTemplateRewrite": {
+    "tool": "tools/rewrite_lootr_templates.py",
+    "manifest": "lootr_template_rewrite_manifest.json",
+    "totalNbtFilesScanned": 514,
+    "rewrittenNbtFiles": 92,
+    "rewrittenChestPlacements": 123,
+    "oldBlockEntityIdsConverted": {
+      "lootr:lootr_chest": 86,
+      "minecraft:chest": 37
+    },
+    "remainingLootrHits": 0,
+    "idempotentVerified": true
+  },
+  "saveAndRegistryCompatibility": {
+    "registryIdsAdded": [],
+    "registryIdsRemoved": [
+      "lootr:lootr_barrel",
+      "lootr:lootr_chest",
+      "lootr:lootr_trapped_chest",
+      "lootr:lootr_inventory",
+      "lootr:trophy",
+      "lootr:lootr_shulker",
+      "lootr:lootr_minecart"
+    ],
+    "notes": "Requires offline world save migration (migrate_lootr_world.py) before booting an existing world without lootr-forge-1.20-0.7.35.94.jar."
+  }
+}
