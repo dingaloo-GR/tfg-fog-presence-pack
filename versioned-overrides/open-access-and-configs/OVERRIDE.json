@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "open-access-and-configs",
+  "name": "Staged Open-Access & Server Config Overrides",
+  "slice": "J01B",
+  "status": "documented-staged-no-live-edits",
+  "targetModpack": {
+    "name": "Dingaloo's NPCs in TerraFirmGreg",
+    "version": "0.13.18-fp.13",
+    "basePack": "TerraFirmaGreg-Modern 0.13.18",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "loaderVersion": "47.4.13"
+  },
+  "policy": {
+    "liveServerUntouched": true,
+    "secretsExcluded": true,
+    "singleSourceOfTruthNotes": "Live server files remain untouched in server/. Host-specific secrets (such as rcon.password in server.properties) and host-specific ports/IPs must be templated or preserved from the target host rather than committed."
+  },
+  "documentedOverrides": [
+    {
+      "id": "corpse-server",
+      "category": "open-access-death-recovery",
+      "fileName": "corpse-server.toml",
+      "sourcePath": "server/defaultconfigs/corpse-server.toml",
+      "targetDeploymentPath": "defaultconfigs/corpse-server.toml",
+      "sourceSha256": "419F4A2BEF3C1ADE556B6CDA2BA04D2A5D5B5B3DCC75501B3134C616DBA14535",
+      "keySettings": {
+        "death_storage_duration": -1,
+        "corpse.skeleton_time": 72000,
+        "corpse.show_equipment": true,
+        "corpse.fall_into_void": false,
+        "corpse.lava_damage": false,
+        "corpse.access.only_owner": true,
+        "corpse.access.skeleton": true,
+        "corpse.despawn.time": 600,
+        "corpse.despawn.force_time": -1
+      }
+    },
+    {
+      "id": "ftbchunks-world",
+      "category": "open-access-claims-and-map",
+      "fileName": "ftbchunks-world.snbt",
+      "sourcePath": "server/defaultconfigs/ftbchunks-world.snbt",
+      "liveWorldConfigPath": "server/world/serverconfig/ftbchunks-world.snbt",
+      "nestedDefaultConfigPath": "server/defaultconfigs/ftbchunks/ftbchunks-world.snbt",
+      "targetDeploymentPath": "defaultconfigs/ftbchunks-world.snbt",
+      "sourceSha256": "01254834BFA653BA3DB24F60C35B196D8B22F35683F484D4C21D407B8DA927F0",
+      "liveWorldConfigSha256": "1288CC7DC486C02190F8C7B5F4A9AE4B07822167176EC9E57A3DD1F0E9961653",
+      "nestedDefaultConfigSha256": "59D48A75F9804BCD2EFBAFDA48C7E7A94A687D2F7C9B84B9E020FDCCA4A41E14",
+      "keySettings": {
+        "ally_mode": "default",
+        "disable_protection": false,
+        "no_wilderness": false,
+        "force_disable_minimap": true,
+        "location_mode_override": true,
+        "pvp_mode": "per_team",
+        "party_limit_mode": "sum",
+        "max_claimed_chunks": 500,
+        "max_force_loaded_chunks": 25,
+        "max_idle_days_before_unforce": 30.0,
+        "team_prop_defaults.def_block_edit": "allies",
+        "team_prop_defaults.def_block_interact": "allies",
+        "team_prop_defaults.def_claim_visibility": "public",
+        "team_prop_defaults.def_pvp": true
+      }
+    },
+    {
+      "id": "server-properties",
+      "category": "open-access-server-baseline",
+      "fileName": "server.properties",
+      "sourcePath": "server/server.properties",
+      "targetDeploymentPath": "server.properties",
+      "sourceSha256": "1C0ACAB656619E08ADC787DFC3A622742BF1267C545A78ED05C7DC4100D95504",
+      "secretsExcluded": [
+        "rcon.password"
+      ],
+      "keySettings": {
+        "white-list": false,
+        "enforce-whitelist": false,
+        "online-mode": true,
+        "pvp": true,
+        "difficulty": "normal",
+        "gamemode": "survival",
+        "max-players": 64,
+        "allow-flight": true,
+        "allow-nether": false,
+        "level-type": "tfc:overworld",
+        "view-distance": 10,
+        "simulation-distance": 8,
+        "spawn-protection": 16
+      }
+    },
+    {
+      "id": "playerrevive",
+      "category": "open-access-downed-revive",
+      "fileName": "playerrevive.json",
+      "sourcePath": "server/config/playerrevive.json",
+      "targetDeploymentPath": "config/playerrevive.json",
+      "sourceSha256": "034BAC3752CEF1B6055F5600DFF29313564B779556F6F7743B821C023E1F5343",
+      "keySettings": {
+        "banPlayerAfterDeath": false,
+        "bleedInSingleplayer": false,
+        "bleeding.bleedTime": 1200,
+        "bleeding.affectHunger": true,
+        "bleeding.remainingHunger": 6,
+        "bleeding.bleedingHealth": 10,
+        "bleeding.disableMobDamage": true,
+        "revive.needReviveItem": false,
+        "revive.consumeReviveItem": false,
+        "revive.haltBleedTime": true,
+        "revive.requiredReviveProgress": 100.0,
+        "revive.progressPerPlayer": 1.0,
+        "revive.maxDistance": 3,
+        "revive.healthAfter": 2
+      }
+    },
+    {
+      "id": "tfc-server",
+      "category": "server-gameplay-balance",
+      "fileName": "tfc-server.toml",
+      "sourcePath": "server/defaultconfigs/tfc-server.toml",
+      "targetDeploymentPath": "defaultconfigs/tfc-server.toml",
+      "sourceSha256": "A434EE62EE2A71E92E97F958B274D2C010B1C1EB4F322834EA5494664E20E430",
+      "keySettings": {
+        "foodDecayModifier": 0.5,
+        "foodDecayStackWindow": 6
+      }
+    }
+  ],
+  "saveAndRegistryCompatibility": {
+    "registryIdsAdded": [],
+    "registryIdsModified": [],
+    "notes": "Config-only documentation manifest. No registry IDs added or altered; live server/ remains untouched."
+  },
+  "rollbackSteps": [
+    "Staged J01B manifest only: no live server files were modified. Revert or remove versioned-overrides/open-access-and-configs/ on branch j01a/wild-food-override if not needed.",
+    "If deploying overrides to a target server later: back up existing defaultconfigs/, config/, world/serverconfig/, and server.properties before copying, and never overwrite host rcon.password with a placeholder."
+  ]
+}
