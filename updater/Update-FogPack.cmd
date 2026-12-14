@@ -229,16 +229,28 @@ function Assert-GameClosed([string]$Dir) {
 }
 
 # --- CurseForge mods: how many of the new pack's changes this profile doesn't have (-1 = can't tell) ---
-function Get-CurseForgeChanges($Info, $Old, $New) {
+function Get-CurseForgeChanges($Info, $Old, $New, [string]$Dir) {
     $was = @{}; $has = @{}; $want = @{}
     if ($Info -and $Info.manifest -and $Info.manifest.files) { foreach ($f in $Info.manifest.files) { $was['' + $f.projectID] = '' + $f.fileID } }
     elseif ($Old) { foreach ($c in $Old.cf) { $k, $v = $c -split ':'; $was[$k] = $v } }
-    if ($Info -and $Info.installedAddons) { foreach ($a in $Info.installedAddons) { $has['' + $a.addonID] = '' + $a.installedFile.id } }
+    if ($Info -and $Info.installedAddons) { foreach ($a in $Info.installedAddons) { $has['' + $a.addonID] = $a } }
     if ($was.Count -eq 0 -and $has.Count -eq 0) { return -1 }
     foreach ($c in $New.cf) { $k, $v = $c -split ':'; $want[$k] = $v }
     $n = 0
-    foreach ($k in $want.Keys) { if ($was[$k] -ne $want[$k] -and $has[$k] -ne $want[$k]) { $n++ } }      # pack added or changed it
-    foreach ($k in $was.Keys) { if (-not $want.ContainsKey($k) -and ($has.Count -eq 0 -or $has.ContainsKey($k))) { $n++ } }   # pack removed it
+    foreach ($k in $want.Keys) {
+        $installedId = [string]$has[$k].installedFile.id
+        if ($was[$k] -ne $want[$k] -and $installedId -ne $want[$k]) { $n++ }
+    }
+    foreach ($k in $was.Keys) {
+        if ($want.ContainsKey($k) -or ($has.Count -gt 0 -and -not $has.ContainsKey($k))) { continue }
+        # CurseForge can still list a JAR as installed after the file has been disabled.
+        $name = [string]$has[$k].installedFile.fileName
+        if ($name -match '^[^\\/:]+\.jar$') {
+            $jar = Join-Path (Join-Path $Dir 'mods') $name
+            if ((Test-Path -LiteralPath "$jar.disabled" -PathType Leaf) -and -not (Test-Path -LiteralPath $jar -PathType Leaf)) { continue }
+        }
+        $n++
+    }
     $n
 }
 function Show-Notes([string]$Body) {
@@ -323,7 +335,7 @@ try {
     $new.tag = $tag
 
     # 4. CurseForge-managed mods must come from the CurseForge app: don't update halfway.
-    $cf = Get-CurseForgeChanges $prof.Info $old $new
+    $cf = Get-CurseForgeChanges $prof.Info $old $new $inst
     if ($cf -ne 0) {
         Write-Host ''
         if ($cf -lt 0) { Say "I can't tell which CurseForge mods this profile has (its minecraftinstance.json is missing)," 'Yellow' }
