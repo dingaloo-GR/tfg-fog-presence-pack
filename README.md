@@ -1,6 +1,6 @@
 # Dingaloo's NPCs in TerraFirmGreg
 
-Version **0.13.18-fp.14** is a custom **CurseForge** modpack built on **[TerraFirmaGreg-Modern 0.13.18](https://www.curseforge.com/minecraft/modpacks/terrafirmagreg-modern)** (Minecraft 1.20.1, Forge 47.4.13) with the following additions pre-configured:
+Version **0.13.18-fp.15** is a custom **CurseForge** modpack built on **[TerraFirmaGreg-Modern 0.13.18](https://www.curseforge.com/minecraft/modpacks/terrafirmagreg-modern)** (Minecraft 1.20.1, Forge 47.4.13) with the following additions pre-configured:
 
 - **[From The Fog](https://www.curseforge.com/minecraft/mc-mods/from-the-fog)** (v1.9.2) — Subtle, legend-accurate Herobrine stalking & ambient horror
 - **[Presence (An Ambient Horror Mod)](https://www.curseforge.com/minecraft/mc-mods/presence-an-ambient-horror-mod)** (v2.4.6) — Atmospheric dread & unsettled creature behavior
@@ -45,15 +45,15 @@ What it does: it finds your Fog & Presence profile in CurseForge (if it finds se
 
 Already playing an earlier version and prefer to update by hand? Pick one of these.
 
-**A. Quick (keeps everything)** — only if your profile is **0.13.18-fp.2** through **fp.13**.
+**A. Quick (keeps everything)** — only if your profile is **0.13.18-fp.2** through **fp.14**.
 
-1. Download these JARs from the **v0.13.18-fp.14** release:
-   - **[dingaloos_npcs-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.14/dingaloos_npcs-1.0.0-dev.jar)**
-   - **[dingaloos_technology-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.14/dingaloos_technology-1.0.0-dev.jar)**
-   - **[dingaloos_optimizations-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.14/dingaloos_optimizations-1.0.0-dev.jar)**
-   - **[controllable-forge-1.20.1-0.21.9.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.14/controllable-forge-1.20.1-0.21.9.jar)**
-   - **[framework-forge-1.20.1-0.8.0.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.14/framework-forge-1.20.1-0.8.0.jar)**
-   - **[tacz_controllable_compat-1.0.7.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.14/tacz_controllable_compat-1.0.7.jar)**
+1. Download these JARs from the **v0.13.18-fp.15** release:
+   - **[dingaloos_npcs-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.15/dingaloos_npcs-1.0.0-dev.jar)**
+   - **[dingaloos_technology-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.15/dingaloos_technology-1.0.0-dev.jar)**
+   - **[dingaloos_optimizations-1.0.0-dev.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.15/dingaloos_optimizations-1.0.0-dev.jar)**
+   - **[controllable-forge-1.20.1-0.21.9.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.15/controllable-forge-1.20.1-0.21.9.jar)**
+   - **[framework-forge-1.20.1-0.8.0.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.15/framework-forge-1.20.1-0.8.0.jar)**
+   - **[tacz_controllable_compat-1.0.7.jar](https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/download/v0.13.18-fp.15/tacz_controllable_compat-1.0.7.jar)**
 2. In **CurseForge**, right-click your existing profile -> **Open Folder**.
 3. In the **mods** folder, move any older Dingaloo's NPCs or Technology JARs out of the profile. Copy all downloaded JARs into `mods`, even if any old files had the same names.
 4. Launch the pack and join the server!
