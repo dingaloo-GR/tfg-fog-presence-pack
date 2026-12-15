@@ -1,0 +1,213 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "dingaloos_mods_settlements"
+	group: "353187BAFA213A35"
+	icon: "dingaloos_npcs:written_announcement"
+	id: "38328E195F8A1FB5"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Dingaloo's NPCs and Dingaloo's Technology bring living settlers, taught jobs, families, guilds, transport, terrestrial computing, banking, and music into TerraFirmaGreg."
+				""
+				"This questbook is strictly optional reference material: there are no mandatory tutorial walls, no artificial item locks, and no duplicate rewards. Read and check off any entry whenever you like."
+				""
+				"Controls: check your Key Binds under 'Dingaloo's NPCs' for Open Kingdom Management and Mark Settler Storage. All screens support both keyboard/mouse and Controllable gamepads (including the built-in On-Screen Keyboard)."
+			]
+			icon: "dingaloos_npcs:written_announcement"
+			id: "1F85B4BD64C84EE3"
+			optional: true
+			shape: "gear"
+			size: 2.0d
+			subtitle: "Optional onboarding for Dingaloo's NPCs & Technology"
+			tasks: [{
+				id: "4BBCF21A50B2A744"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Welcome to Dingaloo's Mods"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F85B4BD64C84EE3"]
+			description: [
+				"Before strangers will join your settlement, they need a place to sleep."
+				""
+				"1. Place a bed (such as a TFC Thatch Bed or Camp Bed) and crouch + right-click it to mark it for settlers."
+				"2. When wanderers appear nearby, approach a stranger holding non-rotten food in your hand."
+				"3. Talk to them and choose 'Offer food' to recruit your first settler."
+			]
+			icon: "dingaloos_npcs:thatch_bed_camp"
+			id: "2F22F36907D5F22E"
+			optional: true
+			subtitle: "Claim a bed and offer food to a hungry wanderer"
+			tasks: [{
+				id: "77B8BB77512C2582"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Settler Beds & First Recruit"
+			x: -4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2F22F36907D5F22E"]
+			description: [
+				"Living settlers need non-rotten food, fresh water, sleep, and shelter."
+				""
+				"- Water: place a filled Ceramic Jug in a settler's belongings, or mark a barrel of fresh water as settler storage."
+				"- Food: feed settlers directly by hand in emergencies, or keep edible food inside marked settler storage."
+				"- Early Community (Scale 2+): settlers also value free time, gathering spaces, and spare clothing. Exhausted or hungry settlers work slower and can perish if neglected."
+			]
+			icon: "tfc:ceramic/jug"
+			id: "491241BC0A3DD38F"
+			optional: true
+			subtitle: "Keep settlers fed, hydrated, rested, and clothed"
+			tasks: [{
+				id: "7D0A5C1E114234BB"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Food, Water & Daily Needs"
+			x: -6.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["2F22F36907D5F22E"]
+			description: [
+				"Use the 'Mark Settler Storage' keybind (Crouch + keybind to unmark) on compatible physical storage so settlers can fetch supplies and unload output."
+				""
+				"Supported containers include chests, weapon and tool racks, shelves, barrels, crates, ceramic vessels, and Forge inventory containers. TFC log piles are auto-marked by default (you can unmark individual piles anytime)."
+				""
+				"You can set per-container item filters to control what settlers deposit there, while players always retain full open physical access."
+			]
+			icon: "minecraft:chest"
+			id: "15D4B9AF115AEBA2"
+			optional: true
+			subtitle: "Chests, racks, shelves, barrels, vessels & log piles"
+			tasks: [{
+				id: "1E813C7149B06B8B"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Marking Storage & Item Filters"
+			x: -2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1F85B4BD64C84EE3"]
+			description: [
+				"Direct individual job assignment is always available at Scales 1 through 8—guilds never hide direct teaching."
+				""
+				"Talk to a settler and select 'Teach a job'. Perform the steps once from start to finish (fetching inputs, crafting, farming, hauling, or organizing), then talk to your pupil again to review and save."
+				""
+				"In the Job Editor you can reorder steps, choose Exact vs Up-To counts, add waits, or mark steps as skippable if stuck. At Scale 6+ with active currency, direct assignments include a wage offer."
+			]
+			icon: "ftbquests:book"
+			id: "477A63E7FB1BCE58"
+			optional: true
+			subtitle: "Direct individual assignment works at all Scales 1-8"
+			tasks: [{
+				id: "6364682F08E5F093"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Teaching Jobs by Demonstration"
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["477A63E7FB1BCE58"]
+			description: [
+				"Assign a settler as a Scribe (via dialogue) so they write jobs down into Job Books and Skill Books at a Lectern. Players can also Shift+right-click a blank book or lectern to open the Scribe Desk directly."
+				""
+				"Store Job Books, Skill Books, Lore Books, Survey Books, and Music Books on Chiseled Bookshelves so idle or learning settlers can read them naturally."
+				""
+				"Book rules remain grounded: copying a book never grants free skills or instant employment—settlers still study and qualify legitimately."
+			]
+			icon: "dingaloos_npcs:job_book"
+			id: "6EEE2748DB1F9E7D"
+			optional: true
+			subtitle: "Record jobs, skills, lore, surveys, and music scores"
+			tasks: [{
+				id: "431D5ED1683D5403"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Scribes, Libraries & Job Books"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1F85B4BD64C84EE3"]
+			description: [
+				"Settlers form partnerships naturally over time, or you can offer a Bonding Draught to two eligible adults within an in-game day."
+				""
+				"Before a child arrives, place a Crib near the family home and keep Mash (crafted with a hammer from fruit, vegetables, or meat) in marked storage or feed the infant by hand."
+				""
+				"Infants grow into children and then young adults ready to learn work. Remember to claim a dedicated bed for each child before they come of age."
+			]
+			icon: "dingaloos_npcs:crib"
+			id: "7763449F4E6107BE"
+			optional: true
+			subtitle: "Couples, cribs, mash, and raising the next generation"
+			tasks: [{
+				id: "0B13099680E158E3"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Families, Bonding & Children"
+			x: 4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["1F85B4BD64C84EE3"]
+			description: [
+				"From Scale 3 (Organized Village) upward, settlers expect private beds inside enclosed homes rather than communal camp beds."
+				""
+				"Use a Design Marker and Design Book to record custom building blueprints that Construction Builders can construct from real stockpiled materials."
+				""
+				"Tents and Camp Props support field expeditions, and vertical Quarries let settlers excavate stone and ore safely with real supports."
+			]
+			icon: "dingaloos_npcs:design_book"
+			id: "7704AAC4956CFF74"
+			optional: true
+			subtitle: "Private homes, Design Books, builders, and vertical quarries"
+			tasks: [{
+				id: "47A31644392902DF"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Housing, Construction & Quarries"
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1F85B4BD64C84EE3"]
+			description: [
+				"Settlers track Happiness and Fulfillment alongside daily routines, friendships, stories, and seasonal national celebrations."
+				""
+				"Craft and place Artifacts, Artifact Altars, Artifact Shrines, Ritual Candles, and Ritual Masks to support organized faith and community traditions."
+				""
+				"When settlers fall, companions mourn and bury them in Graves or Cremation Urns with Memorial Offerings."
+			]
+			icon: "dingaloos_npcs:artifact_altar"
+			id: "383F0A8AD135ECEA"
+			optional: true
+			subtitle: "Well-being, rituals, ceremonies, and honoring the fallen"
+			tasks: [{
+				id: "7E71C5ECCB6D121A"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Culture, Faith & Memorials"
+			x: 6.5d
+			y: 5.0d
+		}
+	]
+	subtitle: ["1.0-2.0: First recruits, storage marking, jobs, families & culture"]
+	title: "Getting Started & Settlements"
+}

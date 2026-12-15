@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "dingaloo-quests",
+  "name": "Dingaloo's Mods FTB Quests Questbook (1.0-4.0)",
+  "slice": "4.0-08-001 / UX-01",
+  "status": "staged-ready",
+  "targetModpack": {
+    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "author": "DingBox Games",
+    "version": "0.13.21",
+    "basePack": "TerraFirmaGreg-Modern 0.13.21",
+    "basePackAuthors": "Exception, Xikaro",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "loaderVersion": "47.4.13"
+  },
+  "policy": {
+    "requirements": [
+      "4.0-08-001",
+      "UX-01"
+    ],
+    "authorAttribution": "DingBox Games",
+    "preserveUpstreamTfgChaptersUntouched": true,
+    "optionalOnboardingOnly": true,
+    "zeroMandatoryTutorialWalls": true,
+    "zeroDuplicateRewards": true,
+    "controllerAndKbmAccessible": true
+  },
+  "deployedFiles": [
+    {
+      "targetDeploymentPath": "config/ftbquests/quests/chapter_groups.snbt",
+      "notes": "Preserves all 5 upstream TerraFirmaGreg chapter groups unchanged and appends the dedicated Dingaloo's Mods group (353187BAFA213A35)."
+    },
+    {
+      "targetDeploymentPath": "config/ftbquests/quests/chapters/dingaloos_mods_settlements.snbt",
+      "notes": "Getting Started & Settlements (1.0-2.0): 9 optional quests covering beds, first recruit, food/water, storage marking (chests/racks/shelves/barrels/vessels/log piles), direct jobs, scribes/books, families, housing/construction, and culture."
+    },
+    {
+      "targetDeploymentPath": "config/ftbquests/quests/chapters/dingaloos_mods_society.snbt",
+      "notes": "Society, Governance & Culture (3.0): 8 optional quests covering Civilization Scales 1-8, Country Ledger & Storage Designation, Guilds, Postal Network, Formal Government, Mint/Currency/Treasury, Companies, and Radio/TV Broadcasting."
+    },
+    {
+      "targetDeploymentPath": "config/ftbquests/quests/chapters/dingaloos_mods_info_age.snbt",
+      "notes": "Information Age (4.0): 15 optional quests covering Scale 1 Organizer & catalog, solo job book recording, Organization Responsibilities, Information Signs & Clerks, Defended Areas & breach discovery, Unified 300s Downed/Revive & Shields, Multimodal Transport, Prospecting & Tunnel Mines, Dual-Mode Computers & Data Drives, Shared Displays & Wired-Only Ground Relays, Digital Records/Email/Telemetry, Surveillance Cameras & Digital Staff, Physical & Digital Banking, and 30-Instrument Music & Concerts."
+    }
+  ],
+  "rollbackSteps": [
+    "Restore stock config/ftbquests/quests/chapter_groups.snbt from TerraFirmaGreg-Modern 0.13.21.",
+    "Delete config/ftbquests/quests/chapters/dingaloos_mods_*.snbt from the deployed instance."
+  ]
+}

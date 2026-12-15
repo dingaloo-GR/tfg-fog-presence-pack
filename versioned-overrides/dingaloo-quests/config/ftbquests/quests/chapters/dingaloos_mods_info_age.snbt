@@ -1,0 +1,337 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "dingaloos_mods_info_age"
+	group: "353187BAFA213A35"
+	icon: "computercraft:computer_advanced"
+	id: "566D43CC6633E947"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"The Information Age (4.0) expands every layer of Dingaloo's civilization without locking early-game players behind computers or scale walls."
+				""
+				"- Scale 1 tools: Organizer sorting, solo Job Book recording, Information Signs, and configurable Defended Areas."
+				"- Logistics & Industry: Multimodal Transport Guilds and support-first Autonomous Tunnel Mines."
+				"- Terrestrial Computing & Society: Dual-mode CC:Tweaked computers, shared-capacity Data Drives, wired-only Ground Relays, Email, Surveillance Cameras, Physical & Digital Banking, and 30-instrument Music & Concerts."
+			]
+			icon: "computercraft:computer_advanced"
+			id: "1BCE4D8C167DD36B"
+			optional: true
+			shape: "gear"
+			size: 2.0d
+			subtitle: "4.0 systems from Scale 1 Organizer to terrestrial networks"
+			tasks: [{
+				id: "17D990FEDB5E4B0D"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Information Age Overview"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"The Organizer job unlocks at Scale 1 with zero guild, currency, machine, or computer prerequisites."
+				""
+				"Select a dump/input container and right-click destination containers to open a searchable catalog of every registered item in the modpack—no exemplar item needed in hand."
+				""
+				"Organizers haul strictly using real personal inventory capacity, preserve stack NBT and food decay, respect container filters and double-chest halves, and reject sorting loops."
+			]
+			icon: "dingaloos_npcs:storage_designation"
+			id: "3B8C81E30A115235"
+			optional: true
+			subtitle: "Sort dump chests using a full searchable modpack catalog"
+			tasks: [{
+				id: "33DC26417FCD4069"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Scale 1 Organizer & Modpack Catalog"
+			x: -4.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["3B8C81E30A115235"]
+			description: [
+				"Shift+right-click a Job Book and choose 'Record New Job' to demonstrate a workflow—including Organizer sorting or vehicle transport routes—with zero NPCs nearby."
+				""
+				"Review, edit, name, and save the recorded steps, then teach or assign the Job Book to an eligible settler later. Copying a Job Book never creates free skill or employment."
+			]
+			icon: "dingaloos_npcs:job_book"
+			id: "17A8F79EEAB04872"
+			optional: true
+			subtitle: "Record jobs, Organizer plans, and routes without an NPC"
+			tasks: [{
+				id: "34BE22CE6EC5BF98"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Solo Job Book Recording"
+			x: -7.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"All guilds, companies, and civic institutions share a modular Organizational Responsibility Registry across 8 domains: People, Facilities, Operations, Services, Logistics, Finance, Knowledge, and Safety."
+				""
+				"Configure each responsibility's owner/role, priority, and authority mode (MANUAL, APPROVAL_REQUIRED, or AUTOMATIC). The embedded Responsibilities UI shows active work, progress, blockers, and pending approvals strictly scoped to what you legitimately know."
+			]
+			icon: "dingaloos_npcs:manager_desk"
+			id: "7092E0DDD645FF3D"
+			optional: true
+			subtitle: "8 shared domains with MANUAL, APPROVAL_REQUIRED, or AUTOMATIC"
+			tasks: [{
+				id: "2A9FA6BE160A0CEA"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Organization Responsibilities & UI"
+			x: -4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7092E0DDD645FF3D"]
+			description: [
+				"Businesses, guilds, and stations can publish recurring operating hours (including overnight and split shifts). Place an Information Sign block to bind structured schedules, hours, prices, directions, or notices—ordinary decorative signs are never parsed as simulation facts."
+				""
+				"Staffed Information Clerks read notices once and remember them personally (never magically re-fetching closed books per inquiry). Updates propagate only via real mail, couriers, conversation, or connected digital networks."
+			]
+			icon: "dingaloos_npcs:information_sign"
+			id: "5818BC0F369025A6"
+			optional: true
+			subtitle: "Operating hours, structured signs & read-once personal caches"
+			tasks: [{
+				id: "31C55656D125ED91"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Information Signs & Clerks"
+			x: -7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"Define custom Defended Areas at Scale 1—including nested zones (such as a bank lobby around an inner vault)—using optional templates (vault, home, industrial, military, sanctuary) with zero invisible claim barriers."
+				""
+				"Set eligibility, active hours, warning/restricted boundaries, guard patrols, and finite pursuit limits. Guards never get omniscient block-break alerts: they discover breaches by witnessing them, spotting missing blocks on patrol, or receiving alerts, then route real-material repairs to builders."
+			]
+			icon: "dingaloos_npcs:written_announcement"
+			id: "7353D325500689EC"
+			optional: true
+			subtitle: "Scale 1 nested zones, templates, patrol discovery & repair"
+			tasks: [{
+				id: "0070990467F5651F"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Defended Areas & Breach Discovery"
+			x: -4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7353D325500689EC"]
+			description: [
+				"Both players and NPCs share a unified 300-second downed state with crawling, protection from ordinary hits while downed, and PlayerRevive hold-to-revive parity (retiring old medical-supply/bed-rest gates)."
+				""
+				"Downing an intruder assigns a single guard watcher who releases watch if the target crawls out or revives; deliberate execution is interruptible and defaults to OFF per area."
+				""
+				"Shield-equipped NPCs raise offhand shields between melee strikes to block directional attacks using real durability and axe-disable cooldowns."
+			]
+			icon: "minecraft:shield"
+			id: "175EBA79EFBFC606"
+			optional: true
+			subtitle: "300s crawl, PlayerRevive parity, single watcher & shield blocking"
+			tasks: [{
+				id: "3BE1FFA1F938CCA5"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Unified Downed State & Combat Shields"
+			x: -7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"Run pre-currency Transportation Guilds or post-currency multi-service transport orgs (mixing free and paid routes concurrently without double-booking vehicles or crew)."
+				""
+				"Board any compatible >=2-seat vehicle with a following NPC (or record solo in a Job Book), confirm stops on exit, and arrange repeatable cycles (e.g. A-B 10x then A-C 1x) in the Service Pattern Editor."
+				""
+				"Operators take fastest-feasible routes across Water, Land, Create Rail, and Air (MTS / Immersive Aircraft), supporting door-to-door journey planning, seat capacity, conserved fares, and disruption replanning."
+			]
+			icon: "create:track_station"
+			id: "1EC68628A16DFE80"
+			optional: true
+			subtitle: "2-seat route teaching, patterns, Water/Land/Rail/Air & fares"
+			tasks: [{
+				id: "03CF20CD788E464C"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Transport Guilds & Multimodal Routes"
+			x: -4.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1EC68628A16DFE80"]
+			description: [
+				"Prospectors physically use compatible TFG prospector's picks and record only genuine tool output per NPC; unshared survey findings die with the sole observer unless shared via Survey Books, briefings, or digital archives."
+				""
+				"Tunnel Mines support Directed Tunnel and Find Ore modes, can build a player-taught mine house, share task pools across multiple miners, and enforce a conservative 3-chunk horizontal buffer around unrelated builds and cataloged mines."
+				""
+				"Support-first safety: all NPC mining places real structural supports first and strictly prohibits Risk-of-Collapse actions."
+			]
+			icon: "gtceu:prospector.lv"
+			id: "0F5699AD6F49820E"
+			optional: true
+			subtitle: "Per-NPC ore samples, 3-chunk buffers & support-first safety"
+			tasks: [{
+				id: "68DD276B5C9E1581"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Prospecting & Autonomous Tunnel Mines"
+			x: -7.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"CC:Tweaked Standard (MV) and Advanced (HV) computers include a mode switch between native Lua and a zero-Lua Records UI (KB/M + controller)—no Lua coding is required for any Dingaloo feature."
+				""
+				"Removable Dingaloo Data Drives (128 KB, 1 MB, 8 MB, 64 MB, and 256 MB) share one finite byte allocator across Lua files and digital records. AE2 item/fluid cells are strictly excluded."
+				""
+				"Mount up to 8 drives in a Server Rack. Computers, racks, displays, cameras, and network gear consume real GregTech EU/t and go offline cleanly on power loss without corrupting stored records."
+			]
+			icon: "dingaloos_technology:server_rack"
+			id: "1DFD332011FA6D17"
+			optional: true
+			subtitle: "Zero-Lua Records UI, 128 KB-256 MB drives & 8-bay Server Racks"
+			tasks: [{
+				id: "5DECF769004B41C9"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Dual-Mode Computers & Data Drives"
+			x: 4.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["1DFD332011FA6D17"]
+			description: [
+				"Assemble 1x1, 3x3, 6x6, or 12x12 Shared Displays to broadcast timetables, industrial telemetry, notices, and alerts."
+				""
+				"Strict 3D wireless limits with ZERO altitude bonus: Standard Wi-Fi Access Point = 25 blocks; Advanced Wi-Fi Access Point = 50 blocks; Regional Ground Relay = 1,000 blocks (backhaul only); Backbone Ground Relay = 4,000 blocks (backhaul only)."
+				""
+				"Ground relays have NO local Wi-Fi—endpoints must connect to a computer, LAN, or Wi-Fi AP via Network Cable. Universal anti-bypass enforces these same range and power rules across Rednet, Ender modems, Pocket Computers, and HTTP."
+			]
+			icon: "dingaloos_technology:shared_display"
+			id: "05ED11C5B680059D"
+			optional: true
+			subtitle: "1x1-12x12 boards, 25m/50m Wi-Fi & wired-only 1km/4km relays"
+			tasks: [{
+				id: "7F411D25B44F82D0"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Shared Displays & Terrestrial Networks"
+			x: 7.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"Archive civilization records digitally with immutable IDs, provenance, revision history, book digitization, CC-printer paper export, and manual or scheduled physical backups. Lua edits cannot forge official state."
+				""
+				"Use the Email app on powered computers to message players, NPCs, and organizations with independent file attachments (saved to reachable mailbox hosts; never teleports items or auto-teaches jobs)."
+				""
+				"Digital Ledgers preserve freshness badges and ingest GregTech generic peripherals, AE2 ME Bridges, Block Readers, Environment Detectors, and Geo Scanners for threshold alerts."
+			]
+			icon: "computercraft:printer"
+			id: "5C5263BEB2193A7D"
+			optional: true
+			subtitle: "Digitize/print/backup, Email attachments & GT/AE2 telemetry"
+			tasks: [{
+				id: "036806D39A00CD0B"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Digital Records, Email & Telemetry"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5C5263BEB2193A7D"]
+			description: [
+				"Directional powered Surveillance Cameras observe players and NPCs identically using true FOV and wall occlusion—strictly structured event logs with no video rendering and no cross-dimensional lookups."
+				""
+				"Cameras have no hidden internal buffer and MUST remain linked to a powered computer with writable storage. Configure oriented entry/exit crossing thresholds and export or email logs."
+				""
+				"Assign Archivists, Network Technicians, and Surveillance Operators: NPCs physically walk to terminals and execute deterministic Java service actions (zero Lua VM per NPC)."
+			]
+			icon: "gtceu:central_monitor"
+			id: "6282C4CBCB9D0CAC"
+			optional: true
+			subtitle: "FOV/LOS crossing logs (no video) & deterministic NPC operators"
+			tasks: [{
+				id: "582A3CD7A6B024FD"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Surveillance Cameras & Digital Staff"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"At Scale 6, staffed physical Banks operate with zero electricity using guarded vaults (Defended Areas), real cash reserves, teller staffing, and handwritten passbooks."
+				""
+				"Sole-issuer minting protects supply, and living NPCs hold cash inside a protected wallet that hoppers, GregPacks, AP peripherals, and players cannot extract from (acquired only through trade, taxes, or single-drop death)."
+				""
+				"Connected computers add digital accounts (VIEW/TRANSACT/ADMIN signers), Bank Cards, Payment Terminals, strictly conserved physical-to-digital conversion, and atomic outage-safe settlement (loans and interest are deferred to 6.0)."
+			]
+			icon: "dingaloos_npcs:wallet"
+			id: "45D0B81267BA504A"
+			optional: true
+			subtitle: "Scale 6 unpowered Banks, protected wallets & conserved accounts"
+			tasks: [{
+				id: "349CB868EF749914"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Physical & Digital Banking"
+			x: 4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["1BCE4D8C167DD36B"]
+			description: [
+				"Craft and play ~30 instruments across 5 tech tiers (Primitive, Early Metallurgy, Craftsmanship, Mechanical/Industrial, Electrical) with zero population gates and full KB/M + controller controls."
+				""
+				"Record immutable event-score performances at a Recording Desk, study digital sheet music, and hear audible skill differences between novices and Scale 4 professional musicians (live music yields 1.5x-2.0x enjoyment)."
+				""
+				"Per-NPC song freshness drives 75/18/7 performer selection. Scale 5 unlocks scale-only individual musical tastes, and Scale 6 sustained >80% Happiness & Fulfillment grants modest creativity, productivity, XP, and initiative benefits."
+			]
+			icon: "dingaloos_technology:piano"
+			id: "09DC114D1D72A7C4"
+			optional: true
+			subtitle: "~30 instruments, audible skill, 75/18/7 freshness & Scale 5-6 perks"
+			tasks: [{
+				id: "78AD51996F4C3DCA"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Music Catalog, Skill & Concerts"
+			x: 4.5d
+			y: 5.0d
+		}
+	]
+	subtitle: ["4.0: Organizer, signs, defense, transport, mines, computing, banking & music"]
+	title: "Information Age"
+}

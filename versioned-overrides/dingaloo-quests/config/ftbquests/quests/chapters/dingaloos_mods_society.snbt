@@ -1,0 +1,179 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "dingaloos_mods_society"
+	group: "353187BAFA213A35"
+	icon: "dingaloos_npcs:country_ledger"
+	id: "318BB8C727F751F7"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Your country progresses through 8 Civilization Scales based on sustained living population over in-game days:"
+				""
+				"1: Survival Settlement | 2: Early Community | 3: Organized Village | 4: Township | 5: Established Nation | 6: Advanced Civilization | 7: Commercial Society | 8: Mature Civilization."
+				""
+				"Scale 1 survival workflows remain playable forever. If population temporarily drops, new formal unlocks pause cleanly without erasing existing citizens, buildings, or records."
+			]
+			icon: "dingaloos_npcs:country_ledger"
+			id: "4517C764A1164473"
+			optional: true
+			shape: "gear"
+			size: 2.0d
+			subtitle: "Population milestones that unlock civic capabilities"
+			tasks: [{
+				id: "0BBD429A348D90B0"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Civilization Scales (1-8)"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4517C764A1164473"]
+			description: [
+				"At Scale 3+, place a Country Ledger to track known stockpiles, supply/demand requests, and Ledger Request Slips."
+				""
+				"Authorized managers can Shift+right-click chests, racks, shelves, barrels, or vessels with a Storage Designation item to bind desired item levels without ever blocking player access."
+				""
+				"Freshness indicators reflect when a stockpile was actually observed: green (within 1 hour), amber (aging), red (over 1 week stale), and unknown is never treated as zero."
+			]
+			icon: "dingaloos_npcs:storage_designation"
+			id: "4EB8329FBAC9FDDD"
+			optional: true
+			subtitle: "Scale 3+ stockpile targets, slips, and freshness tracking"
+			tasks: [{
+				id: "45E3C20FCEFFCDF2"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Country Ledger & Storage Designation"
+			x: -4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4517C764A1164473"]
+			description: [
+				"Establish Guild Houses anchored by a Manager Desk, a bound Country Ledger, and role-bound storage inside a valid enclosed building."
+				""
+				"Assign guild specializations, mark essential operations, configure fixed or per-worker item reserves, delegate to subordinate guilds, and run the Daily Plan to coordinate production without double-booking."
+			]
+			icon: "dingaloos_npcs:manager_desk"
+			id: "2DC16372554186BF"
+			optional: true
+			subtitle: "Manager Desks, specializations, and coordinated work"
+			tasks: [{
+				id: "4FE7E02A444E1B57"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Guilds, Reserves & Daily Plans"
+			x: -2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4517C764A1164473"]
+			description: [
+				"At Scale 3+, place and register Mailboxes to connect settlement Post Offices. Postal Carriers physically sort and haul Letters and Mail Parcels across settlements (and internationally at Scale 5+)."
+				""
+				"Review the Daily Kingdom Brief in Kingdom Management to inspect known deltas, supply contracts in transit, and bottlenecks—all strictly bounded by real courier/observation freshness."
+			]
+			icon: "dingaloos_npcs:mailbox"
+			id: "6D89212ED74F5203"
+			optional: true
+			subtitle: "Mailboxes, letters, parcels, caravans & Daily Kingdom Brief"
+			tasks: [{
+				id: "0F065EC0D4EC9898"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Postal Network & Regional Logistics"
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4517C764A1164473"]
+			description: [
+				"At Scale 5 (Established Nation), draft and adopt a Constitution combining governing bodies (founder-ruler, monarch, council, elected representatives, direct citizen vote, judges, treasurer, guard captain) and decision rights."
+				""
+				"Citizens weigh legitimacy, public addresses, laws in force, and court rulings. At Scale 5+, citizens may refuse unlawful or conflicting directives."
+			]
+			icon: "dingaloos_npcs:written_announcement"
+			id: "5E69D939D1630011"
+			optional: true
+			subtitle: "Scale 5 constitutions, elections, legitimacy, and enforcement"
+			tasks: [{
+				id: "322896087ED99132"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Formal Government, Laws & Courts"
+			x: 4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["4517C764A1164473"]
+			description: [
+				"At Scale 6 (Advanced Civilization), an authorized issuer binds a Mint and Treasury block to issue verifiable Coins and Paper Notes backed by the country's ledger."
+				""
+				"Only the currency's issuing authority may mint new supply. Use the Wallet item to inspect ledger balances. If no currency is active yet, collective guilds and barter remain playable."
+			]
+			icon: "dingaloos_npcs:mint"
+			id: "3F6D394E6975E671"
+			optional: true
+			subtitle: "Scale 6 sole-issuer coins, paper notes, and barter fallback"
+			tasks: [{
+				id: "04E406C425EEAB3B"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Currency, Minting & Treasuries"
+			x: -4.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4517C764A1164473"]
+			description: [
+				"Scales 7 and 8 unlock Commercial Society and Mature Civilization, where autonomous private and national companies operate alongside public guilds."
+				""
+				"Manage separate company, personal, and treasury accounts, set wage, tax, and free-basics policies, and audit solvency—insolvent companies settle cleanly without minting money from thin air."
+			]
+			icon: "dingaloos_npcs:treasury"
+			id: "285A47730AFA0353"
+			optional: true
+			subtitle: "Scale 7-8 private/national companies & fiscal policy"
+			tasks: [{
+				id: "424D46ACF3B87B3E"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Companies & Mixed Economy"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["4517C764A1164473"]
+			description: [
+				"Build Radio Transmitters and TV Transmitters (Channels 1-12) topped with outdoor Antenna Masts (TV requires at least 2 masts with clear sky overhead; range scales with mast height up to 512m Radio / 320m TV)."
+				""
+				"Power transmitters with FE/RF cables, rechargeable batteries, Redstone/Glowstone reagents, or furnace fuels. Tuned Radios and Televisions display bulletins, standby SMPTE bars, weak-signal static, and automatically relay live music within 48 blocks."
+			]
+			icon: "dingaloos_technology:television"
+			id: "60F191D20EE58452"
+			optional: true
+			subtitle: "Antenna masts, bulletins, CRT test bars & local AV relays"
+			tasks: [{
+				id: "55701DDDE5322A78"
+				title: "Understood"
+				type: "checkmark"
+			}]
+			title: "Radio & Television Broadcasting"
+			x: 4.5d
+			y: 5.0d
+		}
+	]
+	subtitle: ["3.0: Scales 1-8, ledgers, guilds, post, laws, minting & broadcasting"]
+	title: "Society, Governance & Culture"
+}
