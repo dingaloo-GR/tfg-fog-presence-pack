@@ -8,6 +8,16 @@ NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR 
 "Dingaloo's NPCs in TerraFirmaGreg" is an unofficial derivative modpack developed by
 DingBox Games for Minecraft 1.20.1 (Forge 47.4.13), built upon TerraFirmaGreg-Modern 0.13.21.
 
+- First-party companion mods (`dingaloos_npcs`, `dingaloos_technology`,
+  `dingaloos_optimizations`, `dingaloos_gregtech_adjustments`) and original first-party
+  DingBox Games modpack overrides, quests, packaging scripts, and tools (including
+  `versioned-overrides/dingaloo-quests/`, `versioned-overrides/wild-food-berry-bush/`,
+  `versioned-overrides/*/tools/`, `updater/Update-Pack.cmd`, and `versioning/`) are
+  Copyright (c) 2026 DingBox Games and licensed under the **MIT License** (text below).
+- Modified and derivative TerraFirmaGreg-Modern scripts, configurations, and FancyMenu
+  overrides remain licensed under **LGPL-3.0** in accordance with upstream
+  TerraFirmaGreg-Modern (Section 2 & LGPL-3.0 text below).
+
 2. Upstream TerraFirmaGreg-Modern Attribution & LGPL-3.0 License
 ----------------------------------------------------------------
 This repository incorporates, modifies, and overrides scripts, configurations, and menu
@@ -30,22 +40,49 @@ include:
   - Subtle two-line lower-corner FancyMenu attribution preserving TFG branding and
     credits intact (versioned-overrides/branding-and-compliance/)
 
-Original packaging tools and documentation authored by DingBox Games in this repository
-(such as updater/Update-Pack.cmd and versioned-overrides/*/tools/) are Copyright (c) 2026
-DingBox Games and are provided under LGPL-3.0 alongside the pack overrides unless
-otherwise noted.
+Original first-party overrides, packaging tools, and documentation authored by DingBox
+Games in this repository (such as `updater/Update-Pack.cmd`, `versioning/`,
+`versioned-overrides/dingaloo-quests/`, and `versioned-overrides/*/tools/`) are
+Copyright (c) 2026 DingBox Games and are provided under the **MIT License** (except where
+embedded within or modifying upstream LGPL-3.0 files, which remain under LGPL-3.0).
 
 3. First-Party Mods & Third-Party Content Notices
 -------------------------------------------------
 - First-party companion mods (Dingaloo's NPCs, Dingaloo's Technology, Dingaloo's
-  Optimizations, Dingaloo's Gregtech Adjustments) are separate projects developed by
-  DingBox Games and governed by their own repository LICENSE files (All Rights Reserved).
+  Optimizations, Dingaloo's GregTech Adjustments) are separate projects developed by
+  DingBox Games and licensed under the **MIT License** (`Copyright (c) 2026 DingBox Games`;
+  freely usable, modifiable, and redistributable with required attribution to DingBox Games;
+  `dingaloos_technology` additionally includes 58 verified `CC0-1.0` instrument samples).
 - Third-party mods referenced via manifest.template.json / CurseForge manifest, as well
   as any third-party resource packs, shader packs, or non-CurseForge mods inherited from
-  upstream TerraFirmaGreg-Modern, are NOT relicensed under LGPL-3.0 unless so licensed
-  by their respective authors. Each remains governed by its own respective license
+  upstream TerraFirmaGreg-Modern, are NOT relicensed under MIT or LGPL-3.0 unless so
+  licensed by their respective authors. Each remains governed by its own respective license
   (including All Rights Reserved, MIT, LGPL-2.1/3.0, GPL-3.0, DSMSLv3.1, Complementary
   License Agreement, CC BY-NC-SA 4.0, CC BY-NC-ND 4.0, etc.).
+
+================================================================================
+
+MIT License
+
+Copyright (c) 2026 DingBox Games
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ================================================================================
 
