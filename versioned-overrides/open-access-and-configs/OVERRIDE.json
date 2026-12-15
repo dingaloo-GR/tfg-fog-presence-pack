@@ -5,9 +5,11 @@
   "slice": "U1-1",
   "status": "staged-merged-0.13.21",
   "targetModpack": {
-    "name": "Dingaloo's NPCs in TerraFirmGreg",
-    "version": "0.13.21-fp.1",
+    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "author": "DingBox Games",
+    "version": "0.13.21",
     "basePack": "TerraFirmaGreg-Modern 0.13.21",
+    "basePackAuthors": "Exception, Xikaro",
     "minecraft": "1.20.1",
     "loader": "Forge",
     "loaderVersion": "47.4.13"
@@ -125,24 +127,6 @@
       "keySettings": {
         "foodDecayModifier": 0.5,
         "foodDecayStackWindow": 6
-      }
-    },
-    {
-      "id": "presence-common",
-      "category": "server-horror-disabled",
-      "fileName": "presence-common.toml",
-      "sourcePath": "server/config/presence-common.toml",
-      "targetDeploymentPath": "config/presence-common.toml",
-      "sourceSha256": "90280A6CBF7153E649084E43E839CC2DA38F3CC68BFC0850335E90B0D759A128",
-      "keySettings": {
-        "general.event.rollChance": 0.0,
-        "general.behavior.freezeDurationSeconds": 0,
-        "general.behavior.mobsApproachPlayer": false,
-        "general.behavior.enableProximityGrowls": false,
-        "general.behavior.narrowFovBy": 0.0,
-        "general.sounds.soundMode": 0,
-        "general.spawning.spawnMobsNearPlayer": false,
-        "general.spawning.replaceMobWithKiller": false
       }
     }
   ],

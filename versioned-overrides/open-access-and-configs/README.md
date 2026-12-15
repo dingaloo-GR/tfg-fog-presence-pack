@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This directory documents the staged open-access multiplayer rules and server-side gameplay config overrides for **Dingaloo's NPCs in TerraFirmGreg `0.13.18-fp.13`** (Minecraft `1.20.1`, Forge `47.4.13`) as part of slice **J01B**.
+This directory documents the staged open-access multiplayer rules and server-side gameplay config overrides for **Dingaloo's NPCs in TerraFirmaGreg `0.13.21`** (developed by **DingBox Games**, based on **TerraFirmaGreg-Modern `0.13.21`** by **Exception, Xikaro**; Minecraft `1.20.1`, Forge `47.4.13`) as part of slice **J01B**.
 
 **Important:** Live `server/` files were **not** modified by J01B, and no host secrets (such as `rcon.password`) are stored here. This folder serves as the versioned audit trail and deployment checklist for reproducing or promoting these settings cleanly.
 
@@ -22,7 +22,6 @@ This directory documents the staged open-access multiplayer rules and server-sid
 | File | Live Source Path | Target Deployment Path | Source SHA-256 | Key Staged Settings |
 | --- | --- | --- | --- | --- |
 | `tfc-server.toml` | `server/defaultconfigs/tfc-server.toml` | `defaultconfigs/tfc-server.toml` | `A434EE62EE2A71E92E97F958B274D2C010B1C1EB4F322834EA5494664E20E430` | `foodDecayModifier = 0.5` (50% food decay rate), `foodDecayStackWindow = 6` |
-| `presence-common.toml` | `server/config/presence-common.toml` | `config/presence-common.toml` | `90280A6CBF7153E649084E43E839CC2DA38F3CC68BFC0850335E90B0D759A128` | `rollChance = 0.0`, `freezeDurationSeconds = 0`, `mobsApproachPlayer = false`, `enableProximityGrowls = false`, `narrowFovBy = 0.0`, `soundMode = 0`, `spawnMobsNearPlayer = false`, `replaceMobWithKiller = false` (disables Presence events/Killer spawning; also ensure `watching` `ftf.configOptions` `dayDelayConfig = -1`, `true ftf.startedEvents` reset, and feature scores `0` in `world/data/scoreboard.dat`) |
 
 ### 3. Disabled Server Mods (Baseline Parity)
 

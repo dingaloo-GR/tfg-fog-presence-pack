@@ -1,39 +1,39 @@
 <# : Batch part. PowerShell sees this block as a comment.
 @echo off
 setlocal
-title Fog ^& Presence updater
-set "FOGPACK_SELF=%~f0"
-set "FOGPACK_MODE="
-if /i "%~1"=="/list" set "FOGPACK_MODE=list"
-if /i "%~1"=="/makeindex" (set "FOGPACK_MODE=makeindex" & set "FOGPACK_ZIP=%~f2")
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create([IO.File]::ReadAllText($env:FOGPACK_SELF)))"
-set "FOGPACK_RC=%errorlevel%"
+title Dingaloo's NPCs in TerraFirmaGreg updater
+set "DINGPACK_SELF=%~f0"
+set "DINGPACK_MODE="
+if /i "%~1"=="/list" set "DINGPACK_MODE=list"
+if /i "%~1"=="/makeindex" (set "DINGPACK_MODE=makeindex" & set "DINGPACK_ZIP=%~f2")
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create([IO.File]::ReadAllText($env:DINGPACK_SELF)))"
+set "DINGPACK_RC=%errorlevel%"
 echo.
 pause
-exit /b %FOGPACK_RC%
+exit /b %DINGPACK_RC%
 #>
 
 # ---------------------------------------------------------------------------
-# Fog & Presence one-click updater.
+# Dingaloo's NPCs in TerraFirmaGreg one-click updater (DingBox Games).
 # Finds the CurseForge profile, asks GitHub for the newest release of the pack
 # and updates only the files the pack itself ships. Your worlds, settings and
 # own mods are left alone; replaced files go to a backup folder, never deleted.
-# Owner tools:  Update-FogPack.cmd /list             (show the profiles it finds)
-#               Update-FogPack.cmd /makeindex X.zip  (write fogpack-index.txt for a release)
+# Owner tools:  Update-Pack.cmd /list             (show the profiles it finds)
+#               Update-Pack.cmd /makeindex X.zip  (write pack-index.txt for a release)
 # https://github.com/dingaloo-GR/tfg-fog-presence-pack#update-with-one-click
 # ---------------------------------------------------------------------------
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$Repo      = 'dingaloo-GR/tfg-fog-presence-pack'
-$Api       = if ($env:FOGPACK_API) { $env:FOGPACK_API } else { 'https://api.github.com' }
-$PackName  = 'Fog & Presence'
-$IndexName = 'fogpack-index.txt'          # optional release asset: lets us download only what changed
+$Repo      = if ($env:DINGPACK_REPO) { $env:DINGPACK_REPO } else { 'dingaloo-GR/tfg-fog-presence-pack' }
+$Api       = if ($env:DINGPACK_API) { $env:DINGPACK_API } else { 'https://api.github.com' }
+$PackName  = "Dingaloo's NPCs in TerraFirmaGreg"
+$IndexName = 'pack-index.txt'             # optional release asset: lets us download only what changed
 $OurJar    = 'dingaloos_npcs-*.jar'
-$Headers   = @{ 'User-Agent' = 'FogPackUpdater'; 'Accept' = 'application/vnd.github+json' }
+$Headers   = @{ 'User-Agent' = 'DingBoxPackUpdater'; 'Accept' = 'application/vnd.github+json' }
 # Paths in the profile folder that are never written, moved or deleted.
-$Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|fogpack-updater)/|^(options\.txt|optionsof\.txt|optionsshaders\.txt|servers\.dat)$'
+$Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|pack-updater)/|^(options\.txt|optionsof\.txt|optionsshaders\.txt|servers\.dat)$'
 
 function Say([string]$Text, [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 function Done([string]$Text, [string]$Color = 'Yellow', [int]$Code = 1) { Write-Host ''; Write-Host $Text -ForegroundColor $Color; exit $Code }
@@ -65,7 +65,7 @@ function Read-Index([string]$Path) {
 }
 function Write-Index($Ix, [string]$Path) {
     $lines = New-Object System.Collections.Generic.List[string]
-    $lines.Add('# Fog & Presence pack index: CurseForge mods (project:file) and SHA-256 of each file in overrides/')
+    $lines.Add("# $PackName pack index: CurseForge mods (project:file) and SHA-256 of each file in overrides/")
     if ($Ix.tag) { $lines.Add('tag ' + $Ix.tag) }
     $lines.Add('version ' + $Ix.version)
     foreach ($c in $Ix.cf) { $lines.Add('cf ' + $c) }
@@ -112,7 +112,7 @@ function Save-FromZip([string]$ZipPath, $Wanted, [string]$Dest) {
 function Save-Url([string]$Url, [string]$Dest, [string]$Sha) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Dest))
     $wc = New-Object Net.WebClient
-    $wc.Headers['User-Agent'] = 'FogPackUpdater'
+    $wc.Headers['User-Agent'] = 'DingBoxPackUpdater'
     try { $wc.DownloadFile($Url, $Dest) } finally { $wc.Dispose() }
     if ($Sha -and (Get-Sha $Dest) -ne $Sha) { throw "The download of $([IO.Path]::GetFileName($Dest)) came out damaged (its checksum doesn't match)." }
 }
@@ -120,9 +120,9 @@ function Get-PackZip {
     if (-not $zipAsset) { throw 'The newest release has no pack .zip attached. Tell Dingaloo.' }
     $p = Join-Path $tmp $zipAsset.name
     if (Test-Path -LiteralPath $p) { return $p }
-    if ($env:FOGPACK_LOCAL_ZIP) {   # testing only: use a local copy, still checked against GitHub's checksum
-        if ((Get-Sha $env:FOGPACK_LOCAL_ZIP) -ne (Get-AssetSha $zipAsset)) { throw 'FOGPACK_LOCAL_ZIP does not match the release zip.' }
-        Copy-To $env:FOGPACK_LOCAL_ZIP $p; return $p
+    if ($env:DINGPACK_LOCAL_ZIP) {   # testing only: use a local copy, still checked against GitHub's checksum
+        if ((Get-Sha $env:DINGPACK_LOCAL_ZIP) -ne (Get-AssetSha $zipAsset)) { throw 'DINGPACK_LOCAL_ZIP does not match the release zip.' }
+        Copy-To $env:DINGPACK_LOCAL_ZIP $p; return $p
     }
     Say ("Downloading the full pack ({0:N0} MB). This can take a few minutes..." -f ($zipAsset.size / 1MB))
     Save-Url $zipAsset.browser_download_url $p (Get-AssetSha $zipAsset)
@@ -131,7 +131,7 @@ function Get-PackZip {
 
 # --- finding the CurseForge profile ---
 function Get-InstanceRoots {
-    if ($env:FOGPACK_INSTANCES) { return @($env:FOGPACK_INSTANCES) }   # testing: look only here
+    if ($env:DINGPACK_INSTANCES) { return @($env:DINGPACK_INSTANCES) }   # testing: look only here
     $roots = @()
     # CurseForge app > Settings > Minecraft > modding folder, saved as "minecraftRoot" in %APPDATA%\CurseForge\storage.json
     try {
@@ -159,7 +159,7 @@ function Read-Profile([string]$Dir) {
 function Find-Profiles {
     $dirs = @()
     foreach ($r in Get-InstanceRoots) { if (Test-Path -LiteralPath $r) { $dirs += @(Get-ChildItem -LiteralPath $r -Directory | ForEach-Object { $_.FullName }) } }
-    if (-not $env:FOGPACK_INSTANCES) {
+    if (-not $env:DINGPACK_INSTANCES) {
         # CurseForge's own list of profiles, in case one lives somewhere else
         try {
             $raw = Get-Content -LiteralPath (Join-Path $env:APPDATA 'CurseForge\agent\GameInstances\MinecraftGameInstance.json') -Raw
@@ -172,14 +172,14 @@ function Find-Profiles {
         if ($seen[$d] -or -not (Test-Path -LiteralPath $d -PathType Container)) { continue }
         $seen[$d] = $true
         $p = Read-Profile $d
-        if ($p.Jars -or $p.Name -like "*$PackName*" -or $p.PackName -like "*$PackName*") { $p }
+        if ($p.Jars -or $p.Name -like '*Dingaloo*' -or $p.PackName -like '*Dingaloo*') { $p }
     }
 }
 function Select-Profile {
     $found = @(Find-Profiles)
     if ($found.Count -eq 1) { return $found[0] }
     if ($found.Count -gt 1) {
-        Say "I found more than one profile that looks like the Fog & Presence pack:" 'White'
+        Say "I found more than one profile that looks like ${PackName}:" 'White'
         for ($i = 0; $i -lt $found.Count; $i++) {
             $p = $found[$i]
             $what = if ($p.Jars) { "Dingaloo's NPCs " + (Get-JarVersion $p.Jars[0]) } else { "no Dingaloo's NPCs" }
@@ -194,12 +194,12 @@ function Select-Profile {
             Say "  That's not one of the numbers above." 'Red'
         }
     }
-    Say "I couldn't find the Fog & Presence profile by myself." 'Yellow'
+    Say "I couldn't find your $PackName profile by myself." 'Yellow'
     Say 'A window will open: pick your profile folder.'
     Say '(To see where it is: in CurseForge, right-click the profile -> Open Folder.)'
     Add-Type -AssemblyName System.Windows.Forms
     $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-    $dlg.Description = 'Pick your Fog & Presence profile folder (the one with the "mods" folder in it)'
+    $dlg.Description = "Pick your $PackName profile folder (the one with the `"mods`" folder in it)"
     $top = New-Object System.Windows.Forms.Form -Property @{ TopMost = $true }
     if ($dlg.ShowDialog($top) -ne 'OK') { Done 'No folder picked, so I stopped. Nothing was changed.' }
     if (-not (Test-Path -LiteralPath (Join-Path $dlg.SelectedPath 'mods'))) { Done "That folder has no 'mods' folder in it, so it isn't a Minecraft profile. Nothing was changed." }
@@ -270,21 +270,21 @@ function Show-List([string]$Title, $Items, [string]$Color = 'Gray') {
 }
 
 # =========================== main ===========================
-$tmp = Join-Path $env:TEMP ('fogpack-update-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+$tmp = Join-Path $env:TEMP ('dingpack-update-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 $applying = $false; $backup = ''
 try {
     Write-Host ''
-    Say '  Fog & Presence pack updater' 'Cyan'
-    Say '  ---------------------------' 'Cyan'
+    Say "  $PackName updater (DingBox Games)" 'Cyan'
+    Say '  ------------------------------------------------' 'Cyan'
     Write-Host ''
 
-    if ($env:FOGPACK_MODE -eq 'makeindex') {
-        $ix = Get-ZipIndex $env:FOGPACK_ZIP
-        $out = Join-Path (Split-Path $env:FOGPACK_ZIP) $IndexName
+    if ($env:DINGPACK_MODE -eq 'makeindex') {
+        $ix = Get-ZipIndex $env:DINGPACK_ZIP
+        $out = Join-Path (Split-Path $env:DINGPACK_ZIP) $IndexName
         Write-Index $ix $out
         Done ("Wrote $out ($($ix.files.Count) files, $($ix.cf.Count) CurseForge mods).`nAttach it to the release next to the zip.") 'Green' 0
     }
-    if ($env:FOGPACK_MODE -eq 'list') {
+    if ($env:DINGPACK_MODE -eq 'list') {
         Say 'Looking in:'; Get-InstanceRoots | ForEach-Object { Say "  $_" 'DarkGray' }
         Say 'Profiles that look like the pack:'
         foreach ($p in @(Find-Profiles)) { Say "  $($p.Name)  [$($p.Jars -join ', ')]" 'White'; Say "    $($p.Dir)" 'DarkGray' }
@@ -294,7 +294,7 @@ try {
     # 1. Which profile?
     $prof = Select-Profile
     $inst = $prof.Dir
-    $stateDir  = Join-Path $inst 'fogpack-updater'
+    $stateDir  = Join-Path $inst 'pack-updater'
     $stateFile = Join-Path $stateDir 'installed.txt'
     $old = $null
     if (Test-Path -LiteralPath $stateFile) { $old = Read-Index $stateFile }

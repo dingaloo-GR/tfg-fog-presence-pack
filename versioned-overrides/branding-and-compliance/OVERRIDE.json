@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "branding-and-compliance",
+  "name": "BRD-01 Main Menu Two-Line Attribution Override",
+  "slice": "P0-COMPLIANCE-BRD01",
+  "status": "staged-ready",
+  "targetModpack": {
+    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "author": "DingBox Games",
+    "version": "0.13.21",
+    "basePack": "TerraFirmaGreg-Modern 0.13.21",
+    "basePackAuthors": "Exception, Xikaro",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "loaderVersion": "47.4.13"
+  },
+  "policy": {
+    "requirement": "BRD-01",
+    "preserveUpstreamTfgMenusLoadingLogosCredits": true,
+    "attributionLines": [
+      "Dingaloo's Mods and Adjustments",
+      "Developed by DingBox Games"
+    ],
+    "noLongDash": true,
+    "noLinksAdsOrCtas": true,
+    "anchorPoint": "bottom-right",
+    "interactable": false
+  },
+  "patchedFiles": [
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/gui_main_menu.txt",
+      "upstreamSha256": "E7FBDE1BE731A01F0FC29852B15C517C4E849948E336651BF701CE1D29B372EC",
+      "patchedSha256": "F2BD0CA5887EE8C067911E495C2BEBE4DCC71ABC469B324CABE7228D3A6FCC44"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/gui_main_menu_beneath.txt",
+      "upstreamSha256": "2B290F2E0D5B226ABBB3F86DC43D6C3A67CD1663125559591995CF2241A77AC7",
+      "patchedSha256": "2BF99D36FFD6EF4C0BC0049ACBD4791B0D3310C6B724791D35896E5379CB6E97"
+    }
+  ],
+  "rollbackSteps": [
+    "Restore stock config/fancymenu/customization/gui_main_menu.txt and gui_main_menu_beneath.txt from TerraFirmaGreg-Modern 0.13.21."
+  ]
+}
