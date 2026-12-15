@@ -23,6 +23,12 @@ This directory documents the staged open-access multiplayer rules and server-sid
 | --- | --- | --- | --- | --- |
 | `tfc-server.toml` | `server/defaultconfigs/tfc-server.toml` | `defaultconfigs/tfc-server.toml` | `A434EE62EE2A71E92E97F958B274D2C010B1C1EB4F322834EA5494664E20E430` | `foodDecayModifier = 0.5` (50% food decay rate), `foodDecayStackWindow = 6` |
 
+### 3. Disabled Server Mods (Baseline Parity)
+
+| Mod Jar | Disabled Path | Baseline Parity | Reason |
+| --- | --- | --- | --- |
+| `Chunky-1.3.146.jar` | `mods/Chunky-1.3.146.jar.disabled` | `server/mods/Chunky-1.3.146.jar.disabled` (`0.13.18-fp.15`) | Prevents `IllegalStateException: Chunky is not loaded.` crash on server boot when `DistantHorizons-3.3.3` hooks `ChunkEvent.Load` during `ModernFix` `remove_spawn_chunks` `prepareLevels()` before `Chunky` initializes in `ServerStartedEvent`. |
+
 ## Registry & Save Compatibility
 
 - **Registry IDs Added/Modified:** None.
