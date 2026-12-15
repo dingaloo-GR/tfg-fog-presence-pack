@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "pack_id": "dingaloos-npcs-tfg",
+  "pack_name": "Dingaloo's NPCs in TerraFirmaGreg",
+  "milestone": "5.0",
+  "release_channel": "pre-alpha",
+  "upstream": {
+    "modpack": "TerraFirmaGreg-Modern",
+    "modpack_version": "0.13.21",
+    "minecraft_version": "1.20.1",
+    "forge_version": "47.4.13"
+  },
+  "policy": {
+    "version_scheme": "monotonic-integer-tuple",
+    "bump_commit_marker": "[version-bump]",
+    "primary_branch": "main",
+    "protocol_version": 1,
+    "client_only_optional_mods": [
+      "dingaloos_optimizations"
+    ],
+    "client_only_optional_settings": [
+      "dingaloos_optimizations.preset",
+      "dingaloos_optimizations.lod",
+      "dingaloos_optimizations.telemetry",
+      "dingaloos_npcs.client.preset",
+      "dingaloos_npcs.client.targetViewChunksOverride",
+      "dingaloos_npcs.client.uiRefreshIntervalOverride",
+      "dingaloos_npcs.client.voiceVolume",
+      "dingaloos_npcs.client.culturalCuesEnabled",
+      "dingaloos_npcs.client.culturalCueVolume",
+      "dingaloos_npcs.client.showMoodIcons",
+      "dingaloos_npcs.client.showBedNames",
+      "dingaloos_npcs.client.lessonHud",
+      "dingaloos_npcs.client.expressivePoses",
+      "dingaloos_npcs.client.poseBlendTicks",
+      "dingaloos_npcs.client.showKingdomTab"
+    ]
+  },
+  "components": {
+    "dingaloos-npcs": {
+      "repo": "dingaloos-npcs",
+      "mod_id": "dingaloos_npcs",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "0c800490",
+      "content_sha256": "baseline-5.0-dingaloos-npcs-1.0",
+      "role": "REQUIRED_BOTH_SIDES",
+      "required_on_server": true,
+      "required_on_client": true,
+      "display_test": "MATCH_VERSION",
+      "artifact_prefix": "dingaloos_npcs"
+    },
+    "dingaloos-technology": {
+      "repo": "dingaloos-technology",
+      "mod_id": "dingaloos_technology",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "d6db222",
+      "content_sha256": "baseline-5.0-dingaloos-technology-1.0",
+      "role": "REQUIRED_BOTH_SIDES",
+      "required_on_server": true,
+      "required_on_client": true,
+      "display_test": "MATCH_VERSION",
+      "artifact_prefix": "dingaloos_technology"
+    },
+    "dingaloos-gregtech-adjustments": {
+      "repo": "dingaloos-gregtech-adjustments",
+      "mod_id": "dingaloos_gregtech_adjustments",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "3920860",
+      "content_sha256": "baseline-5.0-dingaloos-gregtech-adjustments-1.0",
+      "role": "REQUIRED_BOTH_SIDES",
+      "required_on_server": true,
+      "required_on_client": true,
+      "display_test": "MATCH_VERSION",
+      "artifact_prefix": "dingaloos_gregtech_adjustments"
+    },
+    "dingaloos-optimizations": {
+      "repo": "dingaloos-optimizations",
+      "mod_id": "dingaloos_optimizations",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "ba732e0",
+      "content_sha256": "baseline-5.0-dingaloos-optimizations-1.0",
+      "role": "CLIENT_OPTIONAL_IGNORE_VERSION",
+      "required_on_server": false,
+      "required_on_client": false,
+      "display_test": "IGNORE_ALL_VERSION",
+      "artifact_prefix": "dingaloos_optimizations"
+    },
+    "modpack": {
+      "repo": "modpack",
+      "mod_id": "dingaloos_modpack",
+      "version": "1.0",
+      "client_bundle_version": "1.0",
+      "server_bundle_version": "1.0",
+      "branch": "main",
+      "commit_sha": "5554d36",
+      "content_sha256": "baseline-5.0-modpack-1.0",
+      "role": "MODPACK_BUNDLE",
+      "required_on_server": true,
+      "required_on_client": true,
+      "display_test": "HANDSHAKE_MANIFEST",
+      "artifact_prefix": "Dingaloos-NPCs-TFG"
+    }
+  },
+  "removed_mods": [
+    {
+      "mod_id": "watching",
+      "display_name": "From The Fog",
+      "curseforge_project_id": 852533,
+      "removed_file_id": 4603882,
+      "removed_jar": "From-The-Fog-1.20-v1.9.2-Forge-Fabric.jar",
+      "forbidden_config_patterns": [
+        "watching",
+        "from_the_fog",
+        "from-the-fog"
+      ],
+      "removed_in_commit": "5b00616",
+      "removed_in_pack_version": "1.0",
+      "reason": "Removed from modpack and server in 5.0 compliance & baseline cleanup; must not be installed on client or server."
+    },
+    {
+      "mod_id": "presence",
+      "display_name": "Presence",
+      "curseforge_project_id": 1517861,
+      "removed_file_id": 9536128,
+      "removed_jar": "presence-2.4.6.jar",
+      "forbidden_config_patterns": [
+        "presence-common.toml",
+        "presence-client.toml",
+        "presence-server.toml"
+      ],
+      "removed_in_commit": "5b00616",
+      "removed_in_pack_version": "1.0",
+      "reason": "Removed from modpack and server in 5.0 compliance & baseline cleanup; unrelated upstream Discord Rich Presence mod CraftPresence is preserved."
+    }
+  ],
+  "history": [
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "0c800490",
+      "content_sha256": "baseline-5.0-dingaloos-npcs-1.0",
+      "allocated_at_utc": "2026-12-15T00:00:00Z",
+      "reason": "VER-01 canonical baseline initialization"
+    },
+    {
+      "component": "dingaloos-technology",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "d6db222",
+      "content_sha256": "baseline-5.0-dingaloos-technology-1.0",
+      "allocated_at_utc": "2026-12-15T00:00:00Z",
+      "reason": "VER-01 canonical baseline initialization"
+    },
+    {
+      "component": "dingaloos-gregtech-adjustments",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "3920860",
+      "content_sha256": "baseline-5.0-dingaloos-gregtech-adjustments-1.0",
+      "allocated_at_utc": "2026-12-15T00:00:00Z",
+      "reason": "VER-01 canonical baseline initialization"
+    },
+    {
+      "component": "dingaloos-optimizations",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "ba732e0",
+      "content_sha256": "baseline-5.0-dingaloos-optimizations-1.0",
+      "allocated_at_utc": "2026-12-15T00:00:00Z",
+      "reason": "VER-01 canonical baseline initialization"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0",
+      "branch": "main",
+      "commit_sha": "5554d36",
+      "content_sha256": "baseline-5.0-modpack-1.0",
+      "allocated_at_utc": "2026-12-15T00:00:00Z",
+      "reason": "VER-01 canonical baseline initialization (Fog/watching and Presence/presence removed)"
+    }
+  ]
+}
