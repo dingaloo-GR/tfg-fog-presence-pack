@@ -126,6 +126,24 @@
         "foodDecayModifier": 0.5,
         "foodDecayStackWindow": 6
       }
+    },
+    {
+      "id": "presence-common",
+      "category": "server-horror-disabled",
+      "fileName": "presence-common.toml",
+      "sourcePath": "server/config/presence-common.toml",
+      "targetDeploymentPath": "config/presence-common.toml",
+      "sourceSha256": "90280A6CBF7153E649084E43E839CC2DA38F3CC68BFC0850335E90B0D759A128",
+      "keySettings": {
+        "general.event.rollChance": 0.0,
+        "general.behavior.freezeDurationSeconds": 0,
+        "general.behavior.mobsApproachPlayer": false,
+        "general.behavior.enableProximityGrowls": false,
+        "general.behavior.narrowFovBy": 0.0,
+        "general.sounds.soundMode": 0,
+        "general.spawning.spawnMobsNearPlayer": false,
+        "general.spawning.replaceMobWithKiller": false
+      }
     }
   ],
   "disabledMods": [
