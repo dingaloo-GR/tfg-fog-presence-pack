@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "open-access-and-configs",
   "name": "Staged Open-Access & Server Config Overrides",
-  "slice": "J01B",
-  "status": "documented-staged-no-live-edits",
+  "slice": "U1-1",
+  "status": "staged-merged-0.13.21",
   "targetModpack": {
     "name": "Dingaloo's NPCs in TerraFirmGreg",
-    "version": "0.13.18-fp.13",
-    "basePack": "TerraFirmaGreg-Modern 0.13.18",
+    "version": "0.13.21-fp.1",
+    "basePack": "TerraFirmaGreg-Modern 0.13.21",
     "minecraft": "1.20.1",
     "loader": "Forge",
     "loaderVersion": "47.4.13"
@@ -126,6 +126,16 @@
         "foodDecayModifier": 0.5,
         "foodDecayStackWindow": 6
       }
+    }
+  ],
+  "disabledMods": [
+    {
+      "id": "chunky-disabled-for-dh-parity",
+      "fileName": "Chunky-1.3.146.jar",
+      "disabledFileName": "Chunky-1.3.146.jar.disabled",
+      "targetDeploymentPath": "mods/Chunky-1.3.146.jar.disabled",
+      "baselineParity": "server/mods/Chunky-1.3.146.jar.disabled (0.13.18-fp.15)",
+      "reason": "DistantHorizons-3.3.3 ChunkEvent.Load hook invokes ChunkyProvider.get() during ModernFix remove_spawn_chunks prepareLevels() before Chunky initializes in ServerStartedEvent, crashing ChunkMap on tick 1 with IllegalStateException: Chunky is not loaded."
     }
   ],
   "saveAndRegistryCompatibility": {
