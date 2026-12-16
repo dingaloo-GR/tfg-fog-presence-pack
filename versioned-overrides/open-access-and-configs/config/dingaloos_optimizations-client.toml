@@ -1,0 +1,131 @@
+
+#Hardware-targeted client performance presets (STANDARD = 12 chunks, PERFORMANCE = 8 chunks, ULTRA = 4-6 chunks).
+[preset]
+	#Active client performance preset.
+	#Allowed Values: STANDARD, PERFORMANCE, ULTRA
+	performancePreset = "STANDARD"
+	#Target render distance in chunks when performancePreset is ULTRA (clamped to 4-6 chunks).
+	#Range: 4 ~ 6
+	ultraRenderDistanceChunks = 5
+	#When true, applies the selected preset's render distance, simulation distance, and entity distance scaling on world login.
+	applyPresetOnLogin = true
+
+#Post-login deferred chunk/render warmup throttle to prevent initial terrain-mesh frame stalls.
+[warmup]
+	#When true, begins world login at warmupStartRenderDistanceChunks and ramps render distance up gradually.
+	enableLoginWarmupThrottle = true
+	#Initial render distance (in chunks) immediately after login before ramping up to the target distance.
+	#Range: 2 ~ 8
+	warmupStartRenderDistanceChunks = 4
+	#Minimum warmup window in client ticks (20 ticks/sec). Set to 0 to use the active preset's default.
+	#Range: 0 ~ 600
+	warmupDurationTicksOverride = 0
+	#Client ticks between each +1 chunk render-distance step during post-login warmup.
+	#Range: 5 ~ 100
+	warmupStepIntervalTicks = 20
+
+#CLI-02 managed join readiness for EMI+REMI recipe indexing and Distant Horizons nearby LOD cache.
+[loading]
+	#SCREEN shows a non-softlocking readiness screen with Escape/Skip; OVERLAY shows a HUD banner; DISABLED turns off gating.
+	#Allowed Values: SCREEN, OVERLAY, DISABLED
+	managedLoadingMode = "DISABLED"
+	#Wait for EMI 1.1.24 + REMI 4.9.3 recipe/search index readiness (soft-coupled; N/A if absent).
+	gateEmiRemiReadiness = false
+	#Warm bounded nearby Distant Horizons 3.3.3 LOD cells around spawn (soft-coupled; N/A if absent).
+	gateDistantHorizonsNearbyCache = false
+	#Hard timeout in milliseconds for the EMI/REMI recipe-index readiness phase.
+	#Range: 1000 ~ 120000
+	emiTimeoutMs = 20000
+	#Hard timeout in milliseconds for the Distant Horizons nearby LOD cache phase.
+	#Range: 1000 ~ 120000
+	dhTimeoutMs = 12000
+	#Hard global ceiling in milliseconds across all blocking loading phases (guarantees no join softlock).
+	#Range: 2000 ~ 180000
+	globalLoadingTimeoutMs = 30000
+	#Maximum bounded retries per phase if a probe reports a recoverable error.
+	#Range: 0 ~ 5
+	maxRetriesPerPhase = 1
+	#Delay in milliseconds before issuing a bounded phase retry.
+	#Range: 0 ~ 10000
+	retryBackoffMs = 1000
+	#Duration threshold (ms) below which a phase without explicit cold signals is classified as WARM.
+	#Range: 50 ~ 10000
+	warmCacheThresholdMs = 750
+	#Bounded spiral chunk radius around player spawn checked during DH nearby LOD warmup (1-8).
+	#Range: 1 ~ 8
+	dhWarmupChunkRadius = 4
+	#Maximum DH column probes issued per client tick to prevent main-thread stalls.
+	#Range: 1 ~ 16
+	dhProbesPerTick = 4
+	#Fraction of bounded nearby DH cells required before releasing the DH readiness gate.
+	#Range: 0.1 ~ 1.0
+	dhReadyFraction = 0.75
+	#Export structured JSON and CSV join-timing metrics for P5 before/after verification.
+	exportLoadingTimingLogs = true
+
+#CLI-03 dense-NPC distance, projected-size, off-screen/occluded culling, and pressure-adaptive LOD budgets.
+[npc_lod]
+	#Enable hysteresis-stabilized frame-time pressure adaptive visual LOD (never hides visible entities or threat cues).
+	enablePressureAdaptiveLod = true
+	#Skip purely cosmetic visual passes for genuinely off-screen NPCs.
+	cullOffscreenNpcVisuals = true
+	#Skip purely cosmetic visual passes for NPCs occluded behind opaque geometry past the grace window.
+	cullOccludedNpcVisuals = true
+	#Override full-detail NPC distance in blocks (0 = use active preset default).
+	#Range: 0.0 ~ 128.0
+	fullDetailDistanceBlocksOverride = 0.0
+	#Override medium-detail NPC distance in blocks (0 = use active preset default).
+	#Range: 0.0 ~ 192.0
+	mediumDetailDistanceBlocksOverride = 0.0
+	#Override low-detail NPC distance in blocks (0 = use active preset default).
+	#Range: 0.0 ~ 256.0
+	lowDetailDistanceBlocksOverride = 0.0
+	#Override off-screen cosmetic animation tick stride (0 = use active preset default).
+	#Range: 0 ~ 16
+	offscreenAnimationStrideOverride = 0
+	#Override occluded grace ticks before cosmetic culling (negative = use active preset default).
+	#Range: -1 ~ 40
+	occlusionGraceTicksOverride = -1
+	#Target steady frame time in milliseconds (16.67 ms = 60 FPS).
+	#Range: 4.0 ~ 50.0
+	targetFrameTimeMs = 16.67
+	#Frame-time drop (ms) required below tier enter threshold before stepping LOD pressure back down.
+	#Range: 0.5 ~ 10.0
+	pressureRecoveryHysteresisMs = 2.0
+	#Consecutive high-pressure frames required before stepping LOD pressure up (prevents flicker).
+	#Range: 1 ~ 240
+	pressureEnterHoldFrames = 12
+	#Consecutive recovered frames required before stepping LOD pressure down.
+	#Range: 1 ~ 600
+	pressureExitHoldFrames = 45
+	#Maximum visual LOD steps that pressure adaptation may apply (0-3; negative = preset default).
+	#Range: -1 ~ 3
+	maxPressureLodStepsOverride = -1
+	#Always preserve high visual clarity for hostile threats and NPCs the player is interacting with.
+	preserveThreatAndInteractionVisuals = true
+
+#CLI-04 frame-time percentile ring buffer, separated capture-overhead telemetry, and optional local-benchmark throttle.
+[telemetry]
+	#Collect per-frame timing percentiles (p50/p95/p99/max) with separated instrumentation overhead.
+	enableFrameTelemetry = true
+	#Fixed primitive ring buffer capacity in frames (e.g. 3600 = 60 seconds at 60 FPS).
+	#Range: 120 ~ 36000
+	frameRingBufferCapacity = 3600
+	#Periodic telemetry export interval in seconds (0 = export on disconnect or explicit trigger only).
+	#Range: 0 ~ 3600
+	telemetryExportIntervalSeconds = 60
+	#Export structured JSON telemetry summary reports.
+	exportTelemetryJson = true
+	#Export CSV time-series telemetry rows.
+	exportTelemetryCsv = true
+	#Subdirectory under config/ for exported loading & frame-pacing telemetry files.
+	telemetryOutputSubdir = "dingaloos_optimizations/telemetry"
+	#Disabled by default. Optional local-benchmark pacing/pressure hook (does NOT emulate reference GPU hardware).
+	enableLocalBenchmarkThrottle = false
+	#Optional software FPS cap when enableLocalBenchmarkThrottle is true (0 = uncapped).
+	#Range: 0 ~ 240
+	benchmarkTargetFpsCap = 0
+	#Optional synthetic frame-pressure offset in ms for local LOD hysteresis tests (only when throttle enabled).
+	#Range: 0.0 ~ 50.0
+	benchmarkSyntheticPressureMs = 0.0
+

@@ -17,11 +17,12 @@ This directory documents the staged open-access multiplayer rules and server-sid
 | `server.properties` | `server/server.properties` | `server.properties` (templated; exclude `rcon.password`) | `1C0ACAB656619E08ADC787DFC3A622742BF1267C545A78ED05C7DC4100D95504` | `white-list=false`, `enforce-whitelist=false`, `online-mode=true`, `pvp=true`, `difficulty=normal`, `gamemode=survival`, `max-players=64`, `allow-flight=true`, `allow-nether=false`, `level-type=tfc\:overworld`, `view-distance=10`, `simulation-distance=8`, `spawn-protection=16` |
 | `playerrevive.json` | `server/config/playerrevive.json` | `config/playerrevive.json` | `034BAC3752CEF1B6055F5600DFF29313564B779556F6F7743B821C023E1F5343` | `banPlayerAfterDeath: false`, `bleedTime: 1200`, `bleeding.disableMobDamage: true`, `revive.needReviveItem: false`, `revive.consumeReviveItem: false`, `revive.haltBleedTime: true`, `revive.maxDistance: 3`, `revive.healthAfter: 2` |
 
-### 2. Server Gameplay Config Overrides
+### 2. Server & Client Config Overrides
 
 | File | Live Source Path | Target Deployment Path | Source SHA-256 | Key Staged Settings |
 | --- | --- | --- | --- | --- |
 | `tfc-server.toml` | `server/defaultconfigs/tfc-server.toml` | `defaultconfigs/tfc-server.toml` | `A434EE62EE2A71E92E97F958B274D2C010B1C1EB4F322834EA5494664E20E430` | `foodDecayModifier = 0.5` (50% food decay rate), `foodDecayStackWindow = 6` |
+| `dingaloos_optimizations-client.toml` | `launcher/release-v1.0/payload/config/dingaloos_optimizations-client.toml` | `config/dingaloos_optimizations-client.toml` | `75B583A4A721FBFFC664E76A77545F59AF6B924AFF973DF80E2F4DE1EC32F41E` | `performancePreset = "STANDARD"`, `managedLoadingMode = "DISABLED"`, `gateEmiRemiReadiness = false`, `gateDistantHorizonsNearbyCache = false` |
 
 ### 3. Disabled Server Mods (Baseline Parity)
 
