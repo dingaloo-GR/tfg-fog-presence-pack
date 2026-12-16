@@ -11,6 +11,7 @@ An unofficial derivative **CurseForge** modpack built on **[TerraFirmaGreg-Moder
 - **Dingaloo's Optimizations** — Client-only hardware performance presets (`STANDARD`, `PERFORMANCE`, `ULTRA`) and post-login render-distance warmup throttle.
 - **Distant Horizons** (3.3.3) — Long-range LOD terrain rendering (pre-configured; Chunky & Lootr removed for compatibility and static shared structure loot).
 - **Controllable** (0.21.9) + **Framework** (0.8.0) + **TACZ Controllable Compat** (1.0.7) — Full game controller support pre-tuned for TerraFirmaGreg, FTB Quests, EMI, and Dingaloo's mods.
+- **TFC Anvil Helper** (1.5) — Client-side TerraFirmaCraft anvil forging step calculator overlay.
 
 > **Unofficial Derivative Notice:** NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Built upon TerraFirmaGreg-Modern (`Exception, Xikaro`, TerraFirmaGreg-Team) under LGPL-3.0 for derivative scripts and configs; see [LICENSE](LICENSE) for full attribution and third-party license terms.
 
