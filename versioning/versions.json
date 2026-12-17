@@ -42,8 +42,8 @@
       "mod_id": "dingaloos_npcs",
       "version": "1.0",
       "branch": "main",
-      "commit_sha": "0d3f5f98",
-      "content_sha256": "28e54a2443b32df3f1c38122796c17c99a1f5b15841a49beea892ddbff535c0d",
+      "commit_sha": "1035e0a7",
+      "content_sha256": "4b24839db2bacd84808d6aa1de968ffe762804df87a03402503b3062bef672a4",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -92,13 +92,13 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.7",
-      "client_bundle_version": "1.0.7",
-      "server_bundle_version": "1.0.7",
+      "version": "1.0.8",
+      "client_bundle_version": "1.0.8",
+      "server_bundle_version": "1.0.8",
       "launcher_version": "1.1.3",
       "launcher_sha256": "8198109123759f503b83f276698dddfb319a55ddfb7e527848ac21a500b263ce",
       "branch": "main",
-      "commit_sha": "f4ee3498",
+      "commit_sha": "e754939",
       "content_sha256": "ae55a4a34f3a59a74d5c340200a08d69ab7968c470f0bb17febbb29f924a0188",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
@@ -211,6 +211,24 @@
       "content_sha256": "8198109123759f503b83f276698dddfb319a55ddfb7e527848ac21a500b263ce",
       "allocated_at_utc": "2026-12-17T08:00:00Z",
       "reason": "Pack v1.0.7 (Launcher v1.1.3) live rollout; managedLoadingMode remains DISABLED by default with opt-in launcher toggle"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.3",
+      "branch": "main",
+      "commit_sha": "1035e0a7",
+      "content_sha256": "4b24839db2bacd84808d6aa1de968ffe762804df87a03402503b3062bef672a4",
+      "allocated_at_utc": "2026-12-17T15:23:00Z",
+      "reason": "Pack v1.0.8 / CF v1.0.3 release: R24-R33 reliability fixes (per-step useStorageFirst, TFC BarrelBlock SLOT_ITEM & seal guards, pit kiln/firepit lighting & set-aside recovery, cooker fuel heat/offhand fixes, portable fluid-vessel borrowing, hydration-gated farming, dedicated ROLE_FOOD vessels, HuntingGroundKind TFC/TFG terrain)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.8",
+      "branch": "main",
+      "commit_sha": "e754939",
+      "content_sha256": "4b24839db2bacd84808d6aa1de968ffe762804df87a03402503b3062bef672a4",
+      "allocated_at_utc": "2026-12-17T15:23:00Z",
+      "reason": "Pack v1.0.8 (Launcher v1.1.3) live rollout with Dingaloo's NPCs v1.0.3 (1035e0a7)"
     }
   ]
 }
