@@ -42,8 +42,8 @@
       "mod_id": "dingaloos_npcs",
       "version": "1.0",
       "branch": "main",
-      "commit_sha": "1035e0a7",
-      "content_sha256": "4b24839db2bacd84808d6aa1de968ffe762804df87a03402503b3062bef672a4",
+      "commit_sha": "62bbb5a6",
+      "content_sha256": "49b6ad04fc11268351ee674f4bc12993bab087ffa783862567e0f7754802d54a",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -92,13 +92,13 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.8",
-      "client_bundle_version": "1.0.8",
-      "server_bundle_version": "1.0.8",
+      "version": "1.0.9",
+      "client_bundle_version": "1.0.9",
+      "server_bundle_version": "1.0.9",
       "launcher_version": "1.1.3",
       "launcher_sha256": "8198109123759f503b83f276698dddfb319a55ddfb7e527848ac21a500b263ce",
       "branch": "main",
-      "commit_sha": "e754939",
+      "commit_sha": "344e33a",
       "content_sha256": "ae55a4a34f3a59a74d5c340200a08d69ab7968c470f0bb17febbb29f924a0188",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
@@ -216,8 +216,8 @@
       "component": "dingaloos-npcs",
       "version": "1.0.3",
       "branch": "main",
-      "commit_sha": "1035e0a7",
-      "content_sha256": "4b24839db2bacd84808d6aa1de968ffe762804df87a03402503b3062bef672a4",
+      "commit_sha": "62bbb5a6",
+      "content_sha256": "49b6ad04fc11268351ee674f4bc12993bab087ffa783862567e0f7754802d54a",
       "allocated_at_utc": "2026-12-17T15:23:00Z",
       "reason": "Pack v1.0.8 / CF v1.0.3 release: R24-R33 reliability fixes (per-step useStorageFirst, TFC BarrelBlock SLOT_ITEM & seal guards, pit kiln/firepit lighting & set-aside recovery, cooker fuel heat/offhand fixes, portable fluid-vessel borrowing, hydration-gated farming, dedicated ROLE_FOOD vessels, HuntingGroundKind TFC/TFG terrain)"
     },
@@ -229,6 +229,24 @@
       "content_sha256": "4b24839db2bacd84808d6aa1de968ffe762804df87a03402503b3062bef672a4",
       "allocated_at_utc": "2026-12-17T15:23:00Z",
       "reason": "Pack v1.0.8 (Launcher v1.1.3) live rollout with Dingaloo's NPCs v1.0.3 (1035e0a7)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.4",
+      "branch": "main",
+      "commit_sha": "62bbb5a6",
+      "content_sha256": "49b6ad04fc11268351ee674f4bc12993bab087ffa783862567e0f7754802d54a",
+      "allocated_at_utc": "2026-12-17T22:39:00Z",
+      "reason": "Pack v1.0.9 / CF v1.0.4 release: fence-top pathing & diagonal corner snag prevention + stuck-spin dismount recovery, multi-rescuer revive support, R36-B1 all-slot firepit/forge LightAdapter & Slot 4 compatibility, R33-B1 chained barrel unseal, R34-B1 depleted SurfaceDepositKind yield, R34-B2 OP-4 player guild parity command, R35-B1 portable fluid-vessel recipe matching & Quern cross-grain guard, R35-B2 multi-crop strip seed fallback"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.9",
+      "branch": "main",
+      "commit_sha": "344e33a",
+      "content_sha256": "49b6ad04fc11268351ee674f4bc12993bab087ffa783862567e0f7754802d54a",
+      "allocated_at_utc": "2026-12-17T22:39:00Z",
+      "reason": "Pack v1.0.9 (Launcher v1.1.3) live rollout with Dingaloo's NPCs v1.0.4 (62bbb5a6)"
     }
   ]
 }
