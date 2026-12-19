@@ -40,34 +40,6 @@
       }
     },
     {
-      "id": "ftbchunks-world",
-      "category": "open-access-claims-and-map",
-      "fileName": "ftbchunks-world.snbt",
-      "sourcePath": "server/defaultconfigs/ftbchunks-world.snbt",
-      "liveWorldConfigPath": "server/world/serverconfig/ftbchunks-world.snbt",
-      "nestedDefaultConfigPath": "server/defaultconfigs/ftbchunks/ftbchunks-world.snbt",
-      "targetDeploymentPath": "defaultconfigs/ftbchunks-world.snbt",
-      "sourceSha256": "01254834BFA653BA3DB24F60C35B196D8B22F35683F484D4C21D407B8DA927F0",
-      "liveWorldConfigSha256": "1288CC7DC486C02190F8C7B5F4A9AE4B07822167176EC9E57A3DD1F0E9961653",
-      "nestedDefaultConfigSha256": "59D48A75F9804BCD2EFBAFDA48C7E7A94A687D2F7C9B84B9E020FDCCA4A41E14",
-      "keySettings": {
-        "ally_mode": "default",
-        "disable_protection": false,
-        "no_wilderness": false,
-        "force_disable_minimap": true,
-        "location_mode_override": true,
-        "pvp_mode": "per_team",
-        "party_limit_mode": "sum",
-        "max_claimed_chunks": 500,
-        "max_force_loaded_chunks": 25,
-        "max_idle_days_before_unforce": 30.0,
-        "team_prop_defaults.def_block_edit": "allies",
-        "team_prop_defaults.def_block_interact": "allies",
-        "team_prop_defaults.def_claim_visibility": "public",
-        "team_prop_defaults.def_pvp": true
-      }
-    },
-    {
       "id": "server-properties",
       "category": "open-access-server-baseline",
       "fileName": "server.properties",

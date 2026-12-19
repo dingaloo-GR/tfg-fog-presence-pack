@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "ftbchunks-removal",
+  "name": "FTB Chunks & FTB Xaero Compat Removal",
+  "slice": "feat/remove-ftbchunks",
+  "status": "staged-ready",
+  "targetModpack": {
+    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "author": "DingBox Games",
+    "version": "0.13.21",
+    "basePack": "TerraFirmaGreg-Modern 0.13.21",
+    "basePackAuthors": "Exception, Xikaro",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "loaderVersion": "47.4.13"
+  },
+  "removedCurseForgeProjects": [
+    {
+      "modId": "ftbchunks",
+      "displayName": "FTB Chunks (Forge)",
+      "projectID": 314906,
+      "fileID": 10218557
+    },
+    {
+      "modId": "ftbxaerocompat",
+      "displayName": "FTB Xaero Compat",
+      "projectID": 1357724,
+      "fileID": 9387327
+    }
+  ],
+  "preservedCompanionMods": [
+    "ftbteams",
+    "ftbquests",
+    "ftblibrary",
+    "ftbranks",
+    "ftbessentials",
+    "ftbbackups2",
+    "xaerominimap",
+    "xaeroworldmap"
+  ],
+  "removedFiles": [
+    "defaultconfigs/ftbchunks-world.snbt",
+    "defaultconfigs/ftbchunks/ftbchunks-world.snbt",
+    "world/serverconfig/ftbchunks-world.snbt",
+    "config/ftbchunks-client.snbt"
+  ],
+  "patchedFiles": [
+    {
+      "targetDeploymentPath": "config/ftbquests/quests/chapters/tips__transportation.snbt",
+      "notes": "Replaces the custom icon \"ftbchunks:textures/faces/minecraft/horse.png\" on quest 1594C2564FC7982D (task 39B185B16CC5E612) with \"minecraft:saddle\" so no missing texture occurs after removing FTB Chunks."
+    }
+  ],
+  "rollbackSteps": [
+    "Re-add CurseForge projectID 314906 (fileID 10218557) and projectID 1357724 (fileID 9387327) to manifest.template.json.",
+    "Restore defaultconfigs/ftbchunks-world.snbt and stock config/ftbquests/quests/chapters/tips__transportation.snbt from TerraFirmaGreg-Modern 0.13.21."
+  ]
+}

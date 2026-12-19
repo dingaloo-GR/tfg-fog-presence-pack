@@ -13,7 +13,6 @@ This directory documents the staged open-access multiplayer rules and server-sid
 | File | Live Source Path | Target Deployment Path | Source SHA-256 | Key Staged Settings |
 | --- | --- | --- | --- | --- |
 | `corpse-server.toml` | `server/defaultconfigs/corpse-server.toml` | `defaultconfigs/corpse-server.toml` | `419F4A2BEF3C1ADE556B6CDA2BA04D2A5D5B5B3DCC75501B3134C616DBA14535` | `death_storage_duration = -1`, `corpse.access.only_owner = true`, `corpse.access.skeleton = true` (`skeleton_time = 72000`), `corpse.despawn.force_time = -1`, `fall_into_void = false`, `lava_damage = false` |
-| `ftbchunks-world.snbt` | `server/defaultconfigs/ftbchunks-world.snbt` (world copy at `server/world/serverconfig/ftbchunks-world.snbt`; nested copy at `server/defaultconfigs/ftbchunks/ftbchunks-world.snbt`) | `defaultconfigs/ftbchunks-world.snbt` | `01254834BFA653BA3DB24F60C35B196D8B22F35683F484D4C21D407B8DA927F0` | `disable_protection: false`, `no_wilderness: false`, `pvp_mode: "per_team"`, `force_disable_minimap: true`, `location_mode_override: true`, `def_block_edit: "allies"`, `def_block_interact: "allies"`, `def_claim_visibility: "public"`, `def_pvp: true` |
 | `server.properties` | `server/server.properties` | `server.properties` (templated; exclude `rcon.password`) | `1C0ACAB656619E08ADC787DFC3A622742BF1267C545A78ED05C7DC4100D95504` | `white-list=false`, `enforce-whitelist=false`, `online-mode=true`, `pvp=true`, `difficulty=normal`, `gamemode=survival`, `max-players=64`, `allow-flight=true`, `allow-nether=false`, `level-type=tfc\:overworld`, `view-distance=10`, `simulation-distance=8`, `spawn-protection=16` |
 | `playerrevive.json` | `server/config/playerrevive.json` | `config/playerrevive.json` | `034BAC3752CEF1B6055F5600DFF29313564B779556F6F7743B821C023E1F5343` | `banPlayerAfterDeath: false`, `bleedTime: 1200`, `bleeding.disableMobDamage: true`, `revive.needReviveItem: false`, `revive.consumeReviveItem: false`, `revive.haltBleedTime: true`, `revive.maxDistance: 3`, `revive.healthAfter: 2` |
 
@@ -39,7 +38,6 @@ This directory documents the staged open-access multiplayer rules and server-sid
 
 1. **Before Deploying to Any Server Instance:**
    - Back up the target server's `defaultconfigs/`, `config/`, `world/serverconfig/`, and `server.properties`.
-   - For `ftbchunks-world.snbt`, note that Forge reads world-specific `world/serverconfig/ftbchunks-world.snbt` on existing worlds and `defaultconfigs/ftbchunks-world.snbt` when initializing new worlds; keep both synchronized if promoting changes.
    - For `server.properties`, merge only non-secret open-access/gameplay keys (`white-list`, `enforce-whitelist`, `pvp`, `max-players`, `view-distance`, `simulation-distance`, `level-type`) and keep host-local `rcon.password` / `server-port` managed on the host.
 2. **Rollback:**
    - Restore the pre-deployment config backups and restart the server (or run `/reload` where supported).

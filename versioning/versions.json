@@ -137,6 +137,31 @@
       "removed_in_commit": "5b00616",
       "removed_in_pack_version": "1.0",
       "reason": "Removed from modpack and server in 5.0 compliance & baseline cleanup; unrelated upstream Discord Rich Presence mod CraftPresence is preserved."
+    },
+    {
+      "mod_id": "ftbchunks",
+      "display_name": "FTB Chunks (Forge)",
+      "curseforge_project_id": 314906,
+      "removed_file_id": 10218557,
+      "forbidden_config_patterns": [
+        "ftbchunks-world.snbt",
+        "ftbchunks-client.snbt"
+      ],
+      "removed_in_commit": "feat/remove-ftbchunks",
+      "removed_in_pack_version": "pending",
+      "reason": "Replaced by Dingaloo's NPCs territory claiming & map system; FTB Teams, FTB Quests, FTB Library, FTB Ranks, FTB Essentials, FTB Backups 2, and Xaero's Minimap/World Map are preserved."
+    },
+    {
+      "mod_id": "ftbxaerocompat",
+      "display_name": "FTB Xaero Compat",
+      "curseforge_project_id": 1357724,
+      "removed_file_id": 9387327,
+      "forbidden_config_patterns": [
+        "ftbxaerocompat"
+      ],
+      "removed_in_commit": "feat/remove-ftbchunks",
+      "removed_in_pack_version": "pending",
+      "reason": "FTB Chunks to Xaero's Map bridge removed alongside FTB Chunks; Xaero's Minimap and Xaero's World Map are preserved."
     }
   ],
   "history": [
