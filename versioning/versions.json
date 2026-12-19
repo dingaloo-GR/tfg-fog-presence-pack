@@ -42,8 +42,8 @@
       "mod_id": "dingaloos_npcs",
       "version": "1.0",
       "branch": "main",
-      "commit_sha": "d9a72e9b",
-      "content_sha256": "6db9b7e56b7d1f9de6c5925c569c68508a54a37628b128f227407fe3e79ce1f9",
+      "commit_sha": "6c48463a",
+      "content_sha256": "3fede6d952b337cbaf76ee9a93a0940a26813edccc33ae103d376520eaedb54e",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -68,8 +68,8 @@
       "mod_id": "dingaloos_gregtech_adjustments",
       "version": "1.0",
       "branch": "main",
-      "commit_sha": "6c87769",
-      "content_sha256": "bfff9162c6ff6d371ecf8e602797da199ca3a6cadd91f2d06cf83974d39b7726",
+      "commit_sha": "5beee93",
+      "content_sha256": "46bcbee10b75260daaa0e74c70715c742deb7bb314b9ea3010bc06b558ceba0d",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -92,14 +92,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.11",
-      "client_bundle_version": "1.0.11",
-      "server_bundle_version": "1.0.11",
+      "version": "1.0.12",
+      "client_bundle_version": "1.0.12",
+      "server_bundle_version": "1.0.12",
       "launcher_version": "1.1.3",
       "launcher_sha256": "8198109123759f503b83f276698dddfb319a55ddfb7e527848ac21a500b263ce",
       "branch": "main",
-      "commit_sha": "1f2e3be",
-      "content_sha256": "6db9b7e56b7d1f9de6c5925c569c68508a54a37628b128f227407fe3e79ce1f9",
+      "commit_sha": "31133da",
+      "content_sha256": "3fede6d952b337cbaf76ee9a93a0940a26813edccc33ae103d376520eaedb54e",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -283,6 +283,33 @@
       "content_sha256": "6db9b7e56b7d1f9de6c5925c569c68508a54a37628b128f227407fe3e79ce1f9",
       "allocated_at_utc": "2026-12-19T05:33:00Z",
       "reason": "Pack v1.0.11 (Launcher v1.1.3) live rollout with Dingaloo's NPCs v1.0.6 (d9a72e9b)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.7",
+      "branch": "main",
+      "commit_sha": "6c48463a",
+      "content_sha256": "3fede6d952b337cbaf76ee9a93a0940a26813edccc33ae103d376520eaedb54e",
+      "allocated_at_utc": "2026-12-19T14:39:00Z",
+      "reason": "Pack v1.0.12 / CF v1.0.7 release: 17 NPC fixes & features — player-job pinning against autoEmploy (#1), nested TFC shapeless crafting & grain threshing (#2), all knapping types rock/clay/fire_clay/leather/flint (#3), CharcoalForge & all lightable blocks verification (#4), Firmalife drying mat/string ticksLeft readiness (#5), multi-NPC shared-input chest reservations (#6), daily morning stow of all unneeded items (#7), downed/bleed-out persistence & no downed regen (#8), immediate bed-claim for exhausted no-bed settlers (#9), Quarry ore-anchor & tunnel mine support beams (#10), Guild Leader watch-action-X-times subordinate teaching (#11), role-scoped low-food withdrawal & vinegar barrel re-seal (#12), Crucible/BlastFurnace/CharcoalForge/Bloomery/Oven MetalReadiness (#13), ServeAdapter pot jar/bowl scooping (#14), industrial Create/GTCEu/Ad Astra MachineReadiness (#15), autonomous Fishing (#16), and Water Barrel Hauling / Rainwater Fillup Area Barrel-Swap (#17)"
+    },
+    {
+      "component": "dingaloos-gregtech-adjustments",
+      "version": "1.0.2",
+      "branch": "main",
+      "commit_sha": "5beee93",
+      "content_sha256": "46bcbee10b75260daaa0e74c70715c742deb7bb314b9ea3010bc06b558ceba0d",
+      "allocated_at_utc": "2026-12-19T14:39:00Z",
+      "reason": "Pack v1.0.12 / CF v1.0.7 release: Wild Melon & Pumpkin seasonal regrowth and pregen refresh fix (WildSpreadingFruitRegrowthFix)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.12",
+      "branch": "main",
+      "commit_sha": "31133da",
+      "content_sha256": "3fede6d952b337cbaf76ee9a93a0940a26813edccc33ae103d376520eaedb54e",
+      "allocated_at_utc": "2026-12-19T14:39:00Z",
+      "reason": "Pack v1.0.12 (Launcher v1.1.3) live rollout with Dingaloo's NPCs v1.0.7 (6c48463a) and Dingaloo's GregTech Adjustments v1.0.2 (5beee93)"
     }
   ]
 }
