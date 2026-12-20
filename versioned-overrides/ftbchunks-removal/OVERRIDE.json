@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ftbchunks-removal",
-  "name": "FTB Chunks & FTB Xaero Compat Removal",
+  "name": "FTB Xaero Compat Removal & FTB Chunks Disablement",
   "slice": "feat/remove-ftbchunks",
   "status": "staged-ready",
   "targetModpack": {
@@ -16,19 +16,23 @@
   },
   "removedCurseForgeProjects": [
     {
-      "modId": "ftbchunks",
-      "displayName": "FTB Chunks (Forge)",
-      "projectID": 314906,
-      "fileID": 10218557
-    },
-    {
       "modId": "ftbxaerocompat",
       "displayName": "FTB Xaero Compat",
       "projectID": 1357724,
       "fileID": 9387327
     }
   ],
+  "retainedDisabledCurseForgeProjects": [
+    {
+      "modId": "ftbchunks",
+      "displayName": "FTB Chunks (Forge)",
+      "projectID": 314906,
+      "fileID": 10218557,
+      "reason": "TerraFirmaGreg-Core-Modern-0.9.34.jar ServerTickHandlerMixin unconditionally references dev.ftb.mods.ftbchunks.api.FTBChunksAPI at Forge COMMON_SETUP; retained as JAR while claiming, force-loading, protection, and minimap are disabled via defaultconfigs/ftbchunks-world.snbt."
+    }
+  ],
   "preservedCompanionMods": [
+    "ftbchunks",
     "ftbteams",
     "ftbquests",
     "ftblibrary",
@@ -39,19 +43,20 @@
     "xaeroworldmap"
   ],
   "removedFiles": [
-    "defaultconfigs/ftbchunks-world.snbt",
-    "defaultconfigs/ftbchunks/ftbchunks-world.snbt",
-    "world/serverconfig/ftbchunks-world.snbt",
-    "config/ftbchunks-client.snbt"
+    "mods/ftbxaerocompat-*.jar"
   ],
   "patchedFiles": [
     {
+      "targetDeploymentPath": "defaultconfigs/ftbchunks-world.snbt",
+      "notes": "Disables FTB Chunks claiming, force-loading, land protection, and minimap (disable_protection: true, max_claimed_chunks: 0, max_force_loaded_chunks: 0, claim_dimension_blacklist: [\"*\"], force_disable_minimap: true) while preserving all baseline SNBT keys."
+    },
+    {
       "targetDeploymentPath": "config/ftbquests/quests/chapters/tips__transportation.snbt",
-      "notes": "Replaces the custom icon \"ftbchunks:textures/faces/minecraft/horse.png\" on quest 1594C2564FC7982D (task 39B185B16CC5E612) with \"minecraft:saddle\" so no missing texture occurs after removing FTB Chunks."
+      "notes": "Replaces the custom icon \"ftbchunks:textures/faces/minecraft/horse.png\" on quest 1594C2564FC7982D (task 39B185B16CC5E612) with \"minecraft:saddle\"."
     }
   ],
   "rollbackSteps": [
-    "Re-add CurseForge projectID 314906 (fileID 10218557) and projectID 1357724 (fileID 9387327) to manifest.template.json.",
-    "Restore defaultconfigs/ftbchunks-world.snbt and stock config/ftbquests/quests/chapters/tips__transportation.snbt from TerraFirmaGreg-Modern 0.13.21."
+    "Re-add CurseForge projectID 1357724 (fileID 9387327) to manifest.template.json.",
+    "Restore baseline defaultconfigs/ftbchunks-world.snbt and stock config/ftbquests/quests/chapters/tips__transportation.snbt from TerraFirmaGreg-Modern 0.13.21."
   ]
 }
