@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "road-speed-hierarchy",
+  "name": "6.0 Resolution B Road-Speed Hierarchy Override (BlockRunner)",
+  "slice": "feat/c0-pack-roads-meta",
+  "status": "staged-ready",
+  "targetModpack": {
+    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "author": "DingBox Games",
+    "version": "0.13.21",
+    "basePack": "TerraFirmaGreg-Modern 0.13.21",
+    "basePackAuthors": "Exception, Xikaro",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "loaderVersion": "47.4.13"
+  },
+  "policy": {
+    "liveServerUntouched": true,
+    "secretsExcluded": true,
+    "notes": "Implements owner Resolution B (DingBox 6.0 v0.137 §130.2): Ground 1.00, established wear trail 1.20 (TrailRules), constructed gravel 1.30, stone/cobbled/macadam/sett/flagstone 1.40, advanced paved concrete/asphalt 1.50. Resolves upstream TFG 0.13.21 BlockRunner inversion where gravel was 1.10 (slower than wear trails) and stone was 1.20."
+  },
+  "documentedOverrides": [
+    {
+      "id": "blockrunner-roads",
+      "category": "road-speed-hierarchy",
+      "fileName": "blockrunner.json",
+      "sourcePath": "versioned-overrides/road-speed-hierarchy/config/blockrunner.json",
+      "targetDeploymentPath": "config/blockrunner.json",
+      "keySettings": {
+        "#tfc:paths": 1.0,
+        "#rnr:gravel_road_blocks": 1.3,
+        "rnr:hoggin": 1.3,
+        "#rnr:macadam_road_blocks": 1.4,
+        "#rnr:sett_road_blocks": 1.4,
+        "#rnr:flagstones_blocks": 1.4,
+        "#rnr:cobbled_road_blocks": 1.4,
+        "#rnr:functional_concrete_roads": 1.5,
+        "#tfg:functional_asphalt_roads": 1.5,
+        "#tfg:titanium_concrete": 1.5
+      },
+      "notes": "Shared surface evaluation between players and NPCs without double-stacking speed multipliers."
+    }
+  ],
+  "saveAndRegistryCompatibility": {
+    "registryIdsAdded": [],
+    "registryIdsModified": [],
+    "notes": "Config-only override; zero registry ID changes."
+  },
+  "rollbackSteps": [
+    "Restore stock config/blockrunner.json from TerraFirmaGreg-Modern 0.13.21 (gravel 1.1, stone/macadam/cobbled 1.2, concrete 1.3, asphalt 1.4)."
+  ]
+}
