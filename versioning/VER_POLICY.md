@@ -83,5 +83,30 @@ python versioning/allocate_version.py show
 
 # Bump a single affected repo (and optionally roll up modpack)
 python versioning/allocate_version.py bump dingaloos-npcs \
-  --commit <git-sha> --content-sha256 <artifact-sha256> --bump-pack
+  --part patch --commit <git-sha> --content-sha256 <artifact-sha256> --bump-pack
 ```
+
+---
+
+## 5. Unified Modpack Release Tagging & Independent Per-Mod JAR Policy (Starting `v1.0.14`)
+
+Starting with **`v1.0.14`**, every release follows two strict rules:
+
+1. **Unified high-level modpack version everywhere:**
+   - GitHub Release tag (`v1.0.14`), GitHub Release title (`Dingaloo's Civilization v1.0.14`), `pack-manifest.json` (`packVersion: "1.0.14"`), `versioning/versions.json` (`components.modpack.version`, `client_bundle_version`, `server_bundle_version`), `DingBoxLauncher` UI, and CurseForge Client + Linked Server Pack (`1.0.14`) MUST all carry the exact same version string.
+   - Do **not** overwrite the legacy `v1.0` GitHub Release for ongoing releases; publish a real immutable GitHub Release tagged `v<pack_version>` (e.g., `v1.0.14`, `v1.0.15`, ...) marked as **Latest**.
+   - `DingBoxLauncher` (`v1.1.4+`) resolves `https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/latest/download/pack-manifest.json` (and also supports GitHub's `/releases/latest` API), automatically following each new versioned tag.
+2. **Independent per-mod JAR versioning:**
+   - Each of the 4 first-party mods (`dingaloos-npcs`, `dingaloos-gregtech-adjustments`, `dingaloos-technology`, `dingaloos-optimizations`) owns its own independent version in `versioning/versions.json` and its repo's `gradle.properties` (`mod_version`).
+   - A mod's version only increments when that mod's code/assets actually change. Unchanged mods keep their existing version and JAR filename.
+   - Both `DingBoxLauncher` (`v1.1.4+`) and `updater/Update-Pack.cmd` automatically remove/backup older versioned JARs matching any of the 4 first-party prefixes (`dingaloos_npcs-*.jar`, `dingaloos_gregtech_adjustments-*.jar`, `dingaloos_technology-*.jar`, `dingaloos_optimizations-*.jar`) when installing a newly versioned JAR, preventing duplicate JARs in `mods/`.
+
+### One-Time `v1.0` Bridge Step (During `v1.0.14` Rollout Only)
+
+Because historical releases prior to `v1.0.14` overwrote the `v1.0` GitHub Release tag, perform this one-time bridge when publishing **`v1.0.14`**:
+
+1. Publish the new **`v1.0.14`** GitHub Release (marked **Latest**) containing `DingBoxLauncher.exe` (`v1.1.4`), `pack-manifest.json` (`packVersion: "1.0.14"`, `launcher.version: "1.1.4"`, asset URLs pointing to `/releases/download/v1.0.14/...`), all custom mod JARs, overrides, and `SHA256SUMS.txt`.
+2. **One-time bridge:** Upload `DingBoxLauncher.exe` (`v1.1.4`) and the `v1.0.14` `pack-manifest.json` onto the legacy `v1.0` GitHub Release **once**.
+   - Existing `v1.1.3` users already default to `/releases/latest/download/pack-manifest.json` and will pick up `v1.0.14` + OTA self-update to `v1.1.4` directly.
+   - Any user whose `settings.json` was manually pinned to `/releases/download/v1.0/pack-manifest.json` will OTA self-update to `v1.1.4` via the bridge, and `v1.1.4` (`SettingsStore.Load()`) automatically migrates their saved URL to `/releases/latest/download/pack-manifest.json`.
+3. Starting with `v1.0.15` onward, never touch the legacy `v1.0` release again — only publish `v<pack_version>` as Latest.

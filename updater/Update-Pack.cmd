@@ -31,6 +31,7 @@ $Api       = if ($env:DINGPACK_API) { $env:DINGPACK_API } else { 'https://api.gi
 $PackName  = "Dingaloo's NPCs in TerraFirmaGreg"
 $IndexName = 'pack-index.txt'             # optional release asset: lets us download only what changed
 $OurJar    = 'dingaloos_npcs-*.jar'
+$OurJars   = @('dingaloos_npcs-*.jar', 'dingaloos_gregtech_adjustments-*.jar', 'dingaloos_technology-*.jar', 'dingaloos_optimizations-*.jar')
 $Headers   = @{ 'User-Agent' = 'DingBoxPackUpdater'; 'Accept' = 'application/vnd.github+json' }
 # Paths in the profile folder that are never written, moved or deleted.
 $Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|pack-updater)/|^(options\.txt|optionsof\.txt|optionsshaders\.txt|servers\.dat)$'
@@ -147,6 +148,13 @@ function Read-Profile([string]$Dir) {
     if (Test-Path -LiteralPath $f) { try { $info = Get-Content -LiteralPath $f -Raw -Encoding UTF8 | ConvertFrom-Json } catch {} }
     $mods = Join-Path $Dir 'mods'
     $jars = @(); if (Test-Path -LiteralPath $mods) { $jars = @(Get-ChildItem -LiteralPath $mods -Filter $OurJar -File | ForEach-Object { $_.Name }) }
+    $allOurJars = @()
+    if (Test-Path -LiteralPath $mods) {
+        foreach ($pat in $OurJars) {
+            $allOurJars += @(Get-ChildItem -LiteralPath $mods -Filter $pat -File | ForEach-Object { $_.Name })
+        }
+        $allOurJars = @($allOurJars | Select-Object -Unique)
+    }
     [pscustomobject]@{
         Dir         = $Dir
         Name        = if ($info -and $info.name) { [string]$info.name } else { Split-Path $Dir -Leaf }
@@ -154,6 +162,7 @@ function Read-Profile([string]$Dir) {
         PackVersion = if ($info -and $info.manifest) { [string]$info.manifest.version } else { '' }
         Info        = $info
         Jars        = $jars
+        AllOurJars  = $allOurJars
     }
 }
 function Find-Profiles {
@@ -358,7 +367,7 @@ try {
     $check = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
     foreach ($k in $new.files.Keys) { if ($k.StartsWith('mods/') -or ($baseline -and $baseline[$k] -ne $new.files[$k])) { [void]$check.Add($k) } }
     if ($baseline) { foreach ($k in $baseline.Keys) { if (-not $new.files.ContainsKey($k)) { [void]$check.Add($k) } } }
-    foreach ($j in $prof.Jars) { [void]$check.Add('mods/' + $j) }
+    foreach ($j in $prof.AllOurJars) { [void]$check.Add('mods/' + $j) }
 
     $todo = New-Object System.Collections.Generic.List[object]
     foreach ($rp in $check) {
@@ -376,7 +385,9 @@ try {
             elseif ($baseline) { $act = 'keep' }    # you changed it and so did the pack: keep yours
             # first run (no record of the last update): only mods are updated, settings are left alone
         } elseif ($disk) {
-            if ($rp -like "mods/$OurJar" -or ($was -and $disk -eq $was)) { $act = 'remove' }   # the pack dropped it
+            $isOurJar = $false
+            foreach ($pat in $OurJars) { if ($rp -like "mods/$pat") { $isOurJar = $true; break } }
+            if ($isOurJar -or ($was -and $disk -eq $was)) { $act = 'remove' }   # the pack dropped or re-versioned it
         }
         if ($act) { $todo.Add([pscustomobject]@{ Rel = $rp; Action = $act; Sha = $want }) }
     }

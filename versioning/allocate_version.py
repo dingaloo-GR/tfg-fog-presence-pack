@@ -572,7 +572,18 @@ def run_self_test() -> None:
         tmp_root = Path(tmp)
         tmp_versions = tmp_root / "versioning" / "versions.json"
         tmp_versions.parent.mkdir(parents=True, exist_ok=True)
-        tmp_versions.write_text(DEFAULT_VERSIONS_FILE.read_text(encoding="utf-8"), encoding="utf-8")
+        # Build a clean 1.0 baseline fixture from the live manifest schema so the 1.0->1.10 test
+        # stays deterministic even as real versions advance past 1.0.13+.
+        fixture = load_manifest(DEFAULT_VERSIONS_FILE)
+        for comp_name, comp in fixture["components"].items():
+            comp["version"] = "1.0"
+            comp["commit_sha"] = f"base-{comp_name}"
+            comp["content_sha256"] = f"sha256-base-{comp_name}"
+            if comp_name == "modpack":
+                comp["client_bundle_version"] = "1.0"
+                comp["server_bundle_version"] = "1.0"
+        fixture["history"] = []
+        save_manifest_atomic(tmp_versions, fixture)
 
         # Clean manifest.template.json without removed mods.
         (tmp_root / "manifest.template.json").write_text(
@@ -665,7 +676,34 @@ def run_self_test() -> None:
         removed_errs = validate_removed_mods(load_manifest(tmp_versions), tmp_root)
         assert len(removed_errs) == 2, f"Expected 2 removed-mod errors, got: {removed_errs}"
 
-    print("VER-01 allocate_version.py self-test PASSED (integer-tuple, monotonic 1.0->1.10, independence, alignment, branch/recursive/removed-mod guards).")
+        # 4. Live-copy patch-bump test: verify independent per-mod patch bump + pack rollup from current versions.json.
+        live_copy = tmp_root / "versioning" / "versions_live_copy.json"
+        live_copy.write_text(DEFAULT_VERSIONS_FILE.read_text(encoding="utf-8"), encoding="utf-8")
+        (tmp_root / "manifest.template.json").write_text(
+            json.dumps({"files": [{"projectID": 979809, "fileID": 9239318}]}), encoding="utf-8"
+        )
+        before_live = load_manifest(live_copy)["components"]
+        expected_npcs_next = SemanticTupleVersion.parse(before_live["dingaloos-npcs"]["version"]).bump("patch").canonical()
+        expected_pack_next = SemanticTupleVersion.parse(before_live["modpack"]["version"]).bump("patch").canonical()
+        patch_res = allocate_bump(
+            live_copy,
+            "dingaloos-npcs",
+            commit_sha="testpatch1",
+            content_sha256="sha256-test-patch-1",
+            part="patch",
+            bump_pack=True,
+            repo_root=tmp_root,
+        )
+        assert patch_res["allocated"]["dingaloos-npcs"] == expected_npcs_next
+        assert patch_res["allocated"]["modpack"] == expected_pack_next
+        after_live = load_manifest(live_copy)["components"]
+        assert after_live["dingaloos-technology"]["version"] == before_live["dingaloos-technology"]["version"]
+        assert after_live["dingaloos-gregtech-adjustments"]["version"] == before_live["dingaloos-gregtech-adjustments"]["version"]
+        assert after_live["dingaloos-optimizations"]["version"] == before_live["dingaloos-optimizations"]["version"]
+        assert after_live["modpack"]["client_bundle_version"] == expected_pack_next
+        assert after_live["modpack"]["server_bundle_version"] == expected_pack_next
+
+    print("VER-01 allocate_version.py self-test PASSED (integer-tuple, monotonic 1.0->1.10, live patch rollup, independence, alignment, branch/recursive/removed-mod guards).")
 
 
 def build_parser() -> argparse.ArgumentParser:

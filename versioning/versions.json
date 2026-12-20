@@ -40,7 +40,7 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0",
+      "version": "1.0.8",
       "branch": "main",
       "commit_sha": "fb0823ff",
       "content_sha256": "609d3b7552def04dc1b90347f24d773bf283d354415d88b5a75059fd7744316e",
@@ -53,7 +53,7 @@
     "dingaloos-technology": {
       "repo": "dingaloos-technology",
       "mod_id": "dingaloos_technology",
-      "version": "1.0",
+      "version": "1.0.0",
       "branch": "main",
       "commit_sha": "d5e5354",
       "content_sha256": "9b6e43795916e56615e673e7d97467a3c2ea3eb58767c7fa149d9b1f7e34aebc",
@@ -66,7 +66,7 @@
     "dingaloos-gregtech-adjustments": {
       "repo": "dingaloos-gregtech-adjustments",
       "mod_id": "dingaloos_gregtech_adjustments",
-      "version": "1.0",
+      "version": "1.0.3",
       "branch": "main",
       "commit_sha": "ab78867",
       "content_sha256": "5e4cb19981afcd811ce15ab4013a57f30c0dd4a59d1455ccb7e25851e596edf0",
@@ -79,7 +79,7 @@
     "dingaloos-optimizations": {
       "repo": "dingaloos-optimizations",
       "mod_id": "dingaloos_optimizations",
-      "version": "1.0",
+      "version": "1.0.2",
       "branch": "main",
       "commit_sha": "bbc7114",
       "content_sha256": "1206678cb3f9f8dcf6f6a98033bf1177869af6e8b4fcc57f7620c6723e9eeedd",
