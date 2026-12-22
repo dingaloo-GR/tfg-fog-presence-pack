@@ -40,10 +40,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "branch": "main",
-      "commit_sha": "aa767872",
-      "content_sha256": "90fab57b72949d6494981a6b37ea92fc11e38219087fe816c8a10b411a71a64a",
+      "commit_sha": "6bf661f0",
+      "content_sha256": "74bd90e7d8e53f5c61011409e9c6dbbae5ab132e7ccf450ad9813f9915b1fcf0",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -92,14 +92,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.16",
-      "client_bundle_version": "1.0.16",
-      "server_bundle_version": "1.0.16",
+      "version": "1.0.17",
+      "client_bundle_version": "1.0.17",
+      "server_bundle_version": "1.0.17",
       "launcher_version": "1.1.9",
       "launcher_sha256": "e53e15ca858cfbdec8d6f31d6061ae7e82124a337092f2119a142dad114dde7e",
       "branch": "main",
-      "commit_sha": "2f3ddf6",
-      "content_sha256": "90fab57b72949d6494981a6b37ea92fc11e38219087fe816c8a10b411a71a64a",
+      "commit_sha": "18cf81b",
+      "content_sha256": "74bd90e7d8e53f5c61011409e9c6dbbae5ab132e7ccf450ad9813f9915b1fcf0",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -412,6 +412,24 @@
       "content_sha256": "90fab57b72949d6494981a6b37ea92fc11e38219087fe816c8a10b411a71a64a",
       "allocated_at_utc": "2026-12-22T05:37:00Z",
       "reason": "Pack v1.0.16 (Launcher v1.1.9) release: dingaloos-npcs v1.0.11 (aa767872), dingaloos-gregtech-adjustments v1.0.4 (dc46636), canonical server immersive_optimization.json (enableBlockEntities=false) and 4x nation territory caps"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.12",
+      "branch": "main",
+      "commit_sha": "6bf661f0",
+      "content_sha256": "74bd90e7d8e53f5c61011409e9c6dbbae5ab132e7ccf450ad9813f9915b1fcf0",
+      "allocated_at_utc": "2026-12-22T14:25:00Z",
+      "reason": "Pack v1.0.17 / CF v1.0.12 release: Claude UI Redesign (live per-NPC portraits, 4-tab Job Studio, inline StepInspector, ItemPickerOverlay, grouped <=6 NPC Panel tabs, Dialogue quick-action row & job chip, 312x232 Avoided Foods & Ledger polish), 65% territory claim cap reduction (48 base, +12/player, +3/citizen), hard ledger hierarchy, 3x3 initial town claim & deterministic autonomous expansion, and door/gate/bridge/orchard/pasture/weld/wellbeing fixes (3,629/3,629 active JUnit PASS, 0 failures)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.17",
+      "branch": "main",
+      "commit_sha": "18cf81b",
+      "content_sha256": "74bd90e7d8e53f5c61011409e9c6dbbae5ab132e7ccf450ad9813f9915b1fcf0",
+      "allocated_at_utc": "2026-12-22T14:25:00Z",
+      "reason": "Pack v1.0.17 (Launcher v1.1.9) release: dingaloos-npcs v1.0.12 (6bf661f0) and canonical server territory caps (48 base / 3 per citizen)"
     }
   ]
 }
