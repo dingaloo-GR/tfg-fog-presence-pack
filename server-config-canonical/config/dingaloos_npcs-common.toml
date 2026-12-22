@@ -423,10 +423,10 @@
 	[civic.territory]
 		#Base chunk claims allowed per Kingdom regardless of population (increased by +25% of base per joined player).
 		#Range: 1 ~ 4096
-		territoryBaseClaims = 144
+		territoryBaseClaims = 48
 		#Additional chunk claims allowed per living citizen in the Kingdom.
 		#Range: 0 ~ 256
-		territoryClaimsPerCitizen = 8
+		territoryClaimsPerCitizen = 3
 
 [danger]
 	#Mobs that hunt players hunt NPCs too.
