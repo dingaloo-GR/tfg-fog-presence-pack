@@ -40,10 +40,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "branch": "main",
-      "commit_sha": "55ea8260",
-      "content_sha256": "65777d2a37ef30d9fc78fd20801bff5480b57ad307871fa06c683f3e70f5b5cd",
+      "commit_sha": "af5a288a",
+      "content_sha256": "a4a9f948337b79fa31b05ecd3be0b8ce3b4899f0b735fce826f7a95fc9e728a9",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -92,14 +92,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.18",
-      "client_bundle_version": "1.0.18",
-      "server_bundle_version": "1.0.18",
+      "version": "1.0.19",
+      "client_bundle_version": "1.0.19",
+      "server_bundle_version": "1.0.19",
       "launcher_version": "1.1.10",
       "launcher_sha256": "69665596fa65a71dce9060a717ebb403bb9a8b35e185d5ae998dbeac32fc230c",
       "branch": "main",
-      "commit_sha": "a2bef9f",
-      "content_sha256": "65777d2a37ef30d9fc78fd20801bff5480b57ad307871fa06c683f3e70f5b5cd",
+      "commit_sha": "7440036",
+      "content_sha256": "a4a9f948337b79fa31b05ecd3be0b8ce3b4899f0b735fce826f7a95fc9e728a9",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -448,6 +448,24 @@
       "content_sha256": "65777d2a37ef30d9fc78fd20801bff5480b57ad307871fa06c683f3e70f5b5cd",
       "allocated_at_utc": "2026-12-22T19:35:00Z",
       "reason": "Pack v1.0.18 (Launcher v1.1.10) release: dingaloos-npcs v1.0.13 (55ea8260) and DingBoxLauncher v1.1.10 (69665596)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.14",
+      "branch": "main",
+      "commit_sha": "af5a288a",
+      "content_sha256": "a4a9f948337b79fa31b05ecd3be0b8ce3b4899f0b735fce826f7a95fc9e728a9",
+      "allocated_at_utc": "2026-12-22T22:50:00Z",
+      "reason": "Pack v1.0.19 / CF v1.0.14 release: downed NPC right-click-hold revive (PlayerRevive parity) with dialogue blocked while downed, and all 7 dingaloos_npcs book items added to minecraft:bookshelf_books and tfc:usable_in_bookshelf tags (3,657/3,657 active JUnit PASS, 0 failures)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.19",
+      "branch": "main",
+      "commit_sha": "7440036",
+      "content_sha256": "a4a9f948337b79fa31b05ecd3be0b8ce3b4899f0b735fce826f7a95fc9e728a9",
+      "allocated_at_utc": "2026-12-22T22:50:00Z",
+      "reason": "Pack v1.0.19 (Launcher v1.1.10) release: dingaloos-npcs v1.0.14 (af5a288a) and canonical 5-minute PlayerRevive bleed timer (bleedTime: 6000)"
     }
   ]
 }

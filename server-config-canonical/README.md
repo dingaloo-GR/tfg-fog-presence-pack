@@ -14,6 +14,7 @@ Keeping these files in `main` prevents tuned server settings from being overwrit
 | `config/dingaloos_npcs-common.toml` | `00e8acddb6e356ffbd4a8289cdb5fb041647dbc8afe7f24fac74465b0362c900` | `autoJoinOnLogin = false`, `distantNewPlayerSpawnEnabled = true`, `distantNewPlayerSpawnDistance = 10000`, `respectClimateWindow = true`, `alertAggregationPopulation = 20`, `maxMillisPerTick = 5.0`, `adaptiveSchedulerBudgetMillis = 2.5`, `territoryBaseClaims = 144` (4x base + 25% of base per joined player), `territoryClaimsPerCitizen = 8` (4x per-citizen). |
 | `config/blockrunner.json` | `181a934adc9d2bf41ecb64ffeb28a8285ab5efe570fd09f8b048e91059e65ce7` | Road speed hierarchy (`v1.0.14`): paths `1.0`, hoggin/gravel `1.3`, macadam/sett/flagstones/cobbled `1.4`, concrete/asphalt/titanium concrete `1.5`. |
 | `config/immersive_optimization.json` | `a34202e831cf638bfd44620ce0cbb49e2870c2e76d00afc98204797fe5c3ffe1` | `enableBlockEntities = false` (`v1.0.16` Spark perf fix: eliminates ImmersiveOptimization's per-tick block-entity throttling overhead across TFC/GTCEu/Create machines while keeping `enableEntities = true` and all other live keys preserved). |
+| `config/playerrevive.json` | `d48a716f320484c12b0d6f6889909d932e28caf975fae21b8b8c8759b156c0cb` | `bleedTime = 6000` (5-minute downed bleed-out timer for `v1.0.19`, matching downed NPC revive gameplay). |
 
 ## Non-Config Server Invariants
 
