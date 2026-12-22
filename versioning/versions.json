@@ -40,10 +40,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "branch": "main",
-      "commit_sha": "6bf661f0",
-      "content_sha256": "74bd90e7d8e53f5c61011409e9c6dbbae5ab132e7ccf450ad9813f9915b1fcf0",
+      "commit_sha": "55ea8260",
+      "content_sha256": "65777d2a37ef30d9fc78fd20801bff5480b57ad307871fa06c683f3e70f5b5cd",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -92,14 +92,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.17",
-      "client_bundle_version": "1.0.17",
-      "server_bundle_version": "1.0.17",
-      "launcher_version": "1.1.9",
-      "launcher_sha256": "e53e15ca858cfbdec8d6f31d6061ae7e82124a337092f2119a142dad114dde7e",
+      "version": "1.0.18",
+      "client_bundle_version": "1.0.18",
+      "server_bundle_version": "1.0.18",
+      "launcher_version": "1.1.10",
+      "launcher_sha256": "69665596fa65a71dce9060a717ebb403bb9a8b35e185d5ae998dbeac32fc230c",
       "branch": "main",
-      "commit_sha": "18cf81b",
-      "content_sha256": "74bd90e7d8e53f5c61011409e9c6dbbae5ab132e7ccf450ad9813f9915b1fcf0",
+      "commit_sha": "a2bef9f",
+      "content_sha256": "65777d2a37ef30d9fc78fd20801bff5480b57ad307871fa06c683f3e70f5b5cd",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -430,6 +430,24 @@
       "content_sha256": "74bd90e7d8e53f5c61011409e9c6dbbae5ab132e7ccf450ad9813f9915b1fcf0",
       "allocated_at_utc": "2026-12-22T14:25:00Z",
       "reason": "Pack v1.0.17 (Launcher v1.1.9) release: dingaloos-npcs v1.0.12 (6bf661f0) and canonical server territory caps (48 base / 3 per citizen)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.13",
+      "branch": "main",
+      "commit_sha": "55ea8260",
+      "content_sha256": "65777d2a37ef30d9fc78fd20801bff5480b57ad307871fa06c683f3e70f5b5cd",
+      "allocated_at_utc": "2026-12-22T19:35:00Z",
+      "reason": "Pack v1.0.18 / CF v1.0.13 release: NPC Fetch from Storage (packets 58/59), instrument requirement for music composition, town identity migration & NPC town reassignment (packet 62), Torch Patrol +-3 vertical auto-pad & O(1) scan + light-teaching fix, and DoorGoal/GateGoal/HatchGoal odd-tickCount parity fix (3,653/3,653 active JUnit PASS, 104/104 GameTests PASS)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.18",
+      "branch": "main",
+      "commit_sha": "a2bef9f",
+      "content_sha256": "65777d2a37ef30d9fc78fd20801bff5480b57ad307871fa06c683f3e70f5b5cd",
+      "allocated_at_utc": "2026-12-22T19:35:00Z",
+      "reason": "Pack v1.0.18 (Launcher v1.1.10) release: dingaloos-npcs v1.0.13 (55ea8260) and DingBoxLauncher v1.1.10 (69665596)"
     }
   ]
 }
