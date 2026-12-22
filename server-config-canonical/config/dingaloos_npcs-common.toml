@@ -421,12 +421,12 @@
 		holdJobSplitForPreview = true
 
 	[civic.territory]
-		#Base chunk claims allowed per Kingdom regardless of population.
-		#Range: 1 ~ 256
-		territoryBaseClaims = 4
+		#Base chunk claims allowed per Kingdom regardless of population (increased by +25% of base per joined player).
+		#Range: 1 ~ 4096
+		territoryBaseClaims = 144
 		#Additional chunk claims allowed per living citizen in the Kingdom.
-		#Range: 0 ~ 64
-		territoryClaimsPerCitizen = 2
+		#Range: 0 ~ 256
+		territoryClaimsPerCitizen = 8
 
 [danger]
 	#Mobs that hunt players hunt NPCs too.
