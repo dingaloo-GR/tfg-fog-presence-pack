@@ -1,0 +1,31 @@
+# Canonical Server Configs (`server-config-canonical`)
+
+Permanent version-controlled source of truth for live dedicated-server configuration (`dingbox-vps`, Minecraft 1.20.1 Forge / `v1.0.14+`).
+
+Keeping these files in `main` prevents tuned server settings from being overwritten or drifting during modpack updates, server rebuilds, or maintenance rollouts.
+
+## Included Files & Key Settings
+
+| File | SHA-256 | Key Canonical Settings |
+|---|---|---|
+| `config/DistantHorizons.toml` | `b7efcaa82d2cb526d3eff03cccd9e35c4754d3088559933b95aeb34671e295b2` | Zero-distance-loss server CPU & bandwidth caps for DH `3.3.3`: `chunkGeneratorMode = "SURFACE"`, `numberOfThreads = 1`, `threadRunTimeRatio = "0.15"`, `threadPriority = 3`, `generationRequestRateLimit = 2`, `maxGenerationRequestDistance = 4096`, `enableRealTimeUpdates = false`, `synchronizeOnLoad = true`, `syncOnLoadRateLimit = 3`, `maxSyncOnLoadRequestDistance = 4096`, `playerBandwidthLimit = 125`, `globalBandwidthLimit = 250`, `enableAdaptiveTransferSpeed = false`. `serverId` is intentionally omitted here so new servers autogenerate a unique ID; live `dingbox-vps` preserves `serverId = -1024908396`. |
+| `config/ftbbackups2.json` | `9ca11ad9a8559cadd4585345565b4b879c2922fa51a3b622b19d50fdcd7755ee` | `excluded` includes `"*DistantHorizons.sqlite*"` and `"*voxy*"` (verified excluded from live ZIP archives), `minimum_free_space = 10240`, `max_backups = 2`, `only_if_players_been_online = true`, `notify_op_only = true`, `do_not_notify = true`. |
+| `config/xaero/lib/common.cfg` | `98f698d96a6d21d830a455b4ad045b70516fa63c298021742d8499e7f0366cd2` | `everyone_tracks_everyone = false` (prevents global minimap/worldmap player tracking across the server). |
+| `config/dingaloos_npcs-common.toml` | `4b49f4f80d6628c251088ea9bd81d72a39d457076160b901e30eee54f0bb9583` | `autoJoinOnLogin = false`, `distantNewPlayerSpawnEnabled = true`, `distantNewPlayerSpawnDistance = 10000`, `respectClimateWindow = true`, `alertAggregationPopulation = 20`, `maxMillisPerTick = 5.0`, `adaptiveSchedulerBudgetMillis = 2.5`. |
+| `config/blockrunner.json` | `181a934adc9d2bf41ecb64ffeb28a8285ab5efe570fd09f8b048e91059e65ce7` | Road speed hierarchy (`v1.0.14`): paths `1.0`, hoggin/gravel `1.3`, macadam/sett/flagstones/cobbled `1.4`, concrete/asphalt/titanium concrete `1.5`. |
+
+## Non-Config Server Invariants
+
+- **`server.properties`**: Keep `simulation-distance=8` and `view-distance=10` (do **not** lower `simulation-distance`).
+- **Optional Server-Side Profiler**: `spark-1.10.53-forge.jar` (MC 1.20.1 Forge, official Modrinth release, SHA-256 `eba275ba9bb0cb5b542913c3138c6eeff6a752898266d63d125d185f26ac99ed`) is server-side only with zero idle overhead; staged on `dingbox-vps` in `/opt/minecraft/staging/perf-maintenance/` for deployment on the next empty-server maintenance window.
+
+## Live VPS Deployment & Rollback (Empty-Server Window Only)
+
+1. Confirm zero players online via RCON (`list`), then cleanly stop the server (`sudo systemctl stop minecraft`).
+2. Back up live `/opt/minecraft/server/config/` to `/opt/minecraft/backups/pre-perf-maintenance-<date>/`.
+3. Copy staged files from `/opt/minecraft/staging/perf-maintenance/`:
+   - `DistantHorizons.toml` (which retains live `serverId = -1024908396`) -> `/opt/minecraft/server/config/DistantHorizons.toml`
+   - `ftbbackups2.json` -> `/opt/minecraft/server/config/ftbbackups2.json`
+   - `spark-1.10.53-forge.jar` -> `/opt/minecraft/server/mods/spark-1.10.53-forge.jar`
+4. Ensure ownership `minecraft:minecraft` (`sudo chown minecraft:minecraft ...`) and start the server (`sudo systemctl start minecraft`).
+5. Verify clean startup (`20.000 TPS`, `/spark health` available). Roll back by restoring the backup directory and removing `spark-1.10.53-forge.jar`.

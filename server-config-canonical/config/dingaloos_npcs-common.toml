@@ -1,0 +1,518 @@
+
+[general]
+	#Off: NPCs stand still, nothing about them is loaded or saved.
+	enabled = true
+	#Time per tick for NPCs' decisions. Whoever has to wait comes first in the next tick.
+	#Range: 0.5 ~ 40.0
+	maxMillisPerTick = 5.0
+	#Headroom time per tick (ms) for the adaptive shared periodic scheduler.
+	#Range: 0.5 ~ 20.0
+	adaptiveSchedulerBudgetMillis = 2.5
+	#An NPC gets a body when a player is within this many blocks,
+	#Range: 16 ~ 256
+	physicalEnter = 96
+	#and lives on without one when all are further away than this.
+	#Range: 24 ~ 320
+	physicalExit = 128
+	#Off: NPCs far from players keep a body too, and keep the chunks around it running. Slower.
+	backgroundBodies = true
+	#How far from itself or its home an NPC looks for NPC storage.
+	#Range: 8 ~ 512
+	supplyRadius = 96
+	#How far from its home an NPC works.
+	#Range: 16 ~ 4096
+	jobRadius = 512
+	#NPC client tracking range in chunks; raise to 16-20 for wide aerial showcase views.
+	#Range: 6 ~ 32
+	clientTrackingRange = 10
+	#Pause field sowing when TFC climate temperature is too cold for the crop (prevents winter seed loss).
+	respectClimateWindow = true
+
+[chunks]
+	#Chunks kept running for NPCs. Beyond this, distant NPCs take turns.
+	#Range: 16 ~ 4096
+	maxLeases = 400
+	#How many chunks that are not loaded yet may be asked for in one tick.
+	#Range: 1 ~ 64
+	newLeasesPerTick = 8
+	#How long a chunk stays loaded after an NPC has worked in it.
+	#Range: 20 ~ 12000
+	workHoldTicks = 600
+
+[limits]
+	#Range: 1 ~ 64
+	pathsPerTick = 4
+	#Range: 1 ~ 256
+	commitsPerTick = 10
+
+[pathing]
+	#Where the usual search (32 blocks ahead, 1000 places) finds no way, or stops short, wider ones are tried in turn:
+	#how far ahead each looks, in blocks. Empty: none.
+	wideSearchBlocks = [64, 96]
+	#And how many places each looks at, at most; 1000 of them per tick and search. Pairs with wideSearchBlocks.
+	wideSearchNodes = [4000, 10000]
+	#On: every mob's path finding, not only NPCs', sees TFC's vertical supports (mine posts) as fences,
+	#so mobs walk around them instead of into them. Path finding only: what anyone collides with is unchanged.
+	#NPCs avoid supports either way. Needs TFC; does nothing without it.
+	fixSupportsForAllMobs = true
+
+[follow]
+	#Whoever follows a player sets off after her once she is further away than this, in blocks, keeps going
+	#while she does, and comes to about 3 blocks of her.
+	#Range: 4 ~ 16
+	startDistance = 6
+	#While she stands, it strolls about within this many blocks of her, never nearer than 2 and never in a doorway.
+	#Range: 3 ~ 8
+	strollRadius = 4
+
+[persistence]
+	#Everything about NPCs is written to disk this often; important changes at once.
+	#Range: 100 ~ 72000
+	snapshotTicks = 1200
+	#How many of these files are kept.
+	#Range: 2 ~ 50
+	keepGenerations = 5
+	#Survive power cuts, not only crashes.
+	fsyncJournal = true
+	#After a crash, repeat what NPCs did to chunks that had not been saved.
+	redoAfterCrash = true
+	#Save a chunk as soon as an NPC has changed it. Slow; makes repeating almost unnecessary.
+	saveChunksAtCommit = false
+
+[work]
+	#Length of one action at 100% skill.
+	#Range: 20 ~ 1200
+	baseActionTicks = 100
+	#Steps in one job.
+	#Range: 8 ~ 256
+	maxSteps = 256
+	#Time to learn a job from a book.
+	#Range: 20 ~ 72000
+	readTicks = 6000
+
+[clothing]
+	#Durability points a worn garment loses in one in-game day (candidate value, pending tuning). Garments in a pack do not wear.
+	#0: they never wear out.
+	#Range: 0 ~ 20
+	wearPerDay = 1
+	#A settler who wears no garment puts on the best one in its pack.
+	autoDress = true
+	#At Scale 2+, settlers fetch needed, upgraded or role garments from designated clothing storage.
+	wardrobeAutoFetch = true
+	#Settlers in rituals that use masks or ceremonial attire don a ritual_mask while participating and stow it afterwards.
+	ritualMasks = true
+	#Settlers assigned as tailors or tailor-shop providers craft and mend garments from real materials.
+	tailorEnabled = true
+	#Base work ticks a tailor spends crafting one garment or role outfit.
+	#Range: 20 ~ 2400
+	tailorCraftTicks = 160
+	#Base work ticks a tailor spends mending a worn-thin garment.
+	#Range: 20 ~ 2400
+	tailorMendTicks = 80
+	#Target spare stock per tier/needed garment kept in clothing storage by tailors.
+	#Range: 0 ~ 16
+	tailorStockTarget = 2
+
+[jobs]
+	#A step of a job that stays stuck this long (can't get there, can't do it, things missing after looking for them)
+	#is skipped, and the job goes on with the next step; it is tried again in the next round. Waits are never skipped.
+	#Range: 2 ~ 600
+	stuckSeconds = 10
+	#If a step marked "Can't be skipped" stays stuck that long, the whole job is set aside for this
+	#many minutes of play, and then begun again from its first step.
+	#Range: 0.05 ~ 1440.0
+	cannotSkipCooldownMinutes = 5.0
+	#A job in which a whole round came to nothing because its steps were skipped for being stuck is blocked: it is set aside
+	#for this many minutes of play, and the settler does the next job of its round meanwhile, or is free. When the time is over the job may be
+	#taken up again, but only when the job it is doing has finished its round, is done for now or is itself blocked, or at the day's choice.
+	#Range: 0.05 ~ 1440.0
+	blockedCooldownMinutes = 5.0
+	#A settler whose job is blocked and waiting out its next try, with no other eligible job to do, is released
+	#after accumulating this many active simulation seconds (excluding paused time) while blocked. When released, it transitions
+	#to free time if unlocked, returns home, or falls back to a settlement shelter/safe idle point if homeless. 0 turns this off.
+	#Range: 0 ~ 3600
+	goHomeWhenIdleSeconds = 300
+	#When an NPC is waiting for the next step of a job and the wait will take more than this many in-game minutes
+	#(1 in-game hour = 1000 ticks; default 5 in-game minutes = ~83 ticks), the NPC automatically suspends the job and tries to do
+	#other available work, resuming later when ready or when other work finishes/gets blocked. 0 yields immediately.
+	#Range: 0.0 ~ 1440.0
+	waitYieldInGameMinutes = 5.0
+	#When true, NPCs wait indefinitely on wait steps instead of yielding to other work or returning home / entering free time
+	#on waits longer than 24 in-game hours (unless overridden on a specific job or step).
+	waitForever = false
+
+[skills]
+	#Range: 0.0 ~ 0.1
+	gainPerAction = 2.0E-4
+	#Chance that a child's skill, at work or with a weapon, is shifted up or down at birth. Looks and the body
+	#keep their own rare shift of 5%.
+	#Range: 0.0 ~ 1.0
+	inheritShiftChance = 0.5
+	#The smallest such shift at the untrained level: 0.03 is 3 percentage points.
+	#Range: 0.0 ~ 1.0
+	inheritShiftLeast = 0.03
+	#The largest one.
+	#Range: 0.0 ~ 1.0
+	inheritShiftMost = 0.08
+	#Shifts shrink the nearer a skill is to its cap (with the room left, squared, as practice slows), so high
+	#skills climb slowest and never jump. Off: the same size at every level, as before.
+	inheritShiftByRoom = true
+
+	#How strongly each skill's level changes what it does (D44): 1 + weight x (level - 1). Work takes its base time divided
+	#by that; a blow deals a player's damage times it. 1: the level itself (a settler at 200% works twice as fast); 0: everyone
+	#as a player, whatever the level. Levels: 1 is a player's pace or damage.
+	[skills.weights]
+		#Range: 0.0 ~ 2.0
+		crops = 0.75
+		#Range: 0.0 ~ 2.0
+		husbandry = 0.75
+		#Range: 0.0 ~ 2.0
+		woodcutting = 0.75
+		#Range: 0.0 ~ 2.0
+		mining = 0.75
+		#Range: 0.0 ~ 2.0
+		forging = 0.75
+		#Range: 0.0 ~ 2.0
+		smelting = 0.5
+		#Range: 0.0 ~ 2.0
+		pottery = 0.75
+		#Range: 0.0 ~ 2.0
+		leather = 0.75
+		#Range: 0.0 ~ 2.0
+		cooking = 0.75
+		#Range: 0.0 ~ 2.0
+		brewing = 0.5
+		#Range: 0.0 ~ 2.0
+		carrying = 0.25
+		#Range: 0.0 ~ 2.0
+		general = 0.5
+		#Range: 0.0 ~ 2.0
+		charisma = 0.75
+		#Range: 0.0 ~ 2.0
+		scholar = 0.75
+		#Range: 0.0 ~ 2.0
+		charcoal = 0.75
+
+		#Kinds of weapon. 1 keeps a blow at the skill times a player's (D35: 5% after five kills, at most 110%).
+		[skills.weights.weapons]
+			#Range: 0.0 ~ 2.0
+			sword = 1.0
+			#Range: 0.0 ~ 2.0
+			axe = 1.0
+			#Range: 0.0 ~ 2.0
+			mace = 1.0
+			#Range: 0.0 ~ 2.0
+			hammer = 1.0
+			#Range: 0.0 ~ 2.0
+			knife = 1.0
+			#Range: 0.0 ~ 2.0
+			javelin = 1.0
+			#Range: 0.0 ~ 2.0
+			scythe = 1.0
+
+[learning]
+	#Times a settler must watch a player do a craft (fell a tree, sow, forge, cook, ...) before it may do it itself.
+	#Crafts: crops, husbandry, woodcutting, mining, forging, smelting, pottery, leather, cooking, brewing. Carrying and
+	#other plain work need no teaching. Weapons: combat.killsToUnlock.
+	#Range: 1 ~ 100
+	demonstrations = 5
+	#A settler that follows the player, or is being taught a job, sees a demonstration from this far, in blocks,
+	#if it can see the player or what is being done.
+	#Range: 4 ~ 48
+	watchRange = 16
+	#Once a craft is learned, each demonstration watched counts as this many of its own actions of practice.
+	#Range: 0.0 ~ 100.0
+	practicePerDemonstration = 1.0
+	#Strokes of one piece of work count once: the same craft at the same block (hammer strikes at one anvil,
+	#clicks at one loom) or within 2 blocks of a felled tree within this many seconds is one demonstration.
+	#Range: 0 ~ 600
+	sameDemonstrationSeconds = 20
+
+[books]
+	#Of its writer's whole effective skill, the share a skill book holds: 0.05 is 5%, so a woodcutter at 173%
+	#writes 8.65 points and a swordsman at 110% writes 5.5.
+	#Range: 0.0 ~ 1.0
+	transferShare = 0.05
+	#Training stops at the caps (500% at work, the weapon ceiling with weapons). What one is born with and
+	#books may go beyond, but of every point above a cap only this share counts: in a book, in reading and at birth.
+	#Range: 0.0 ~ 1.0
+	aboveCapShare = 0.1
+	#Settlers with nothing else to do tell a scribe what they know, when their book would beat the best one.
+	autoRecord = true
+	#By how much: 0.10 is 10% better than the best book of that skill in the settlement, and at least a point.
+	#Range: 0.0 ~ 10.0
+	autoRecordMargin = 0.1
+	#And only a writer that has learned this much above the untrained level (100% at work, 0% with a weapon),
+	#so that talent alone writes none: 0.25 is a worker at 125% or a fighter at 25%. A player can ask for any book worth a point.
+	#Range: 0.0 ~ 10.0
+	autoRecordLearned = 0.25
+	#Settlers with nothing else to do read skill books that would raise their skills.
+	autoRead = true
+	#Sessions it takes to read a skill book, one a day at most; the skill counts after the last.
+	#Range: 1 ~ 20
+	sessions = 4
+	#One session, standing by the bookshelf.
+	#Range: 20 ~ 72000
+	sessionTicks = 6000
+	#One session on a chair in the same room as the bookshelf.
+	#Range: 20 ~ 72000
+	seatedSessionTicks = 1200
+	#How long a settler tells a scribe what it knows.
+	#Range: 20 ~ 6000
+	talkTicks = 200
+	#How long a scribe writes one book at a lectern, any book.
+	#Range: 20 ~ 12000
+	writeTicks = 600
+	#Lecterns and bookshelves count this far from a scribe's home, or from where it stands.
+	#Range: 4 ~ 64
+	libraryRadius = 24
+
+[needs]
+	#Range: 0.0 ~ 10.0
+	hungerMultiplier = 1.0
+	#Range: 0.0 ~ 10.0
+	thirstMultiplier = 1.0
+	starvationKills = true
+	#Banished settlers get hunger and thirst and can starve; other wild people do not.
+	banishedHaveNeeds = true
+	#In-game days after spoiling that untouched rotten food in marked storage decomposes completely (96 = 1 TFC year; 0 disables).
+	#Range: 0 ~ 10000
+	rottenFoodDisappearDays = 96
+
+[sleep]
+	#Hour of the day for a new settlement (default 22 = 22:00, waking ~02:00 with 4h adult sleep).
+	#Range: 0 ~ 23
+	defaultBedtime = 20
+	#Walking and work of the exhausted.
+	#Range: 0.1 ~ 1.0
+	exhaustedPace = 0.75
+	#Multiplier on base sleep hours (default 1.0 -> 4h teen/adult, 5h old adult, 6h elderly).
+	#Range: 0.25 ~ 2.0
+	durationScale = 1.0
+
+[family]
+	#Chance of a child on a couple's first qualifying night (both asleep 4 in-game hours in touching beds).
+	#It goes back to this after a pregnancy and when the woman gets a new partner. 0.03 is 3%.
+	#Range: 0.0 ~ 1.0
+	conceptionChanceStart = 0.03
+	#How much the chance rises for every qualifying night that has missed. 0.01 is one percentage point.
+	#Range: 0.0 ~ 1.0
+	conceptionChanceStep = 0.01
+	#The most the rising chance reaches. Bonuses from other features are added on top of this.
+	#Range: 0.0 ~ 1.0
+	conceptionChanceMax = 0.15
+	#Couples look for two beds that touch, free or their own, and move into them (D50). Off: they keep the beds they have.
+	couplesShareBeds = true
+	#Per hour that an infant lies on the floor.
+	#Range: 0.0 ~ 1.0
+	floorDeathChance = 0.01
+	#How long a settler who has taken a Bonding Draught waits for a second one to be given to another: 24000 is one
+	#in-game day. Counted with the settlers' own clock, which runs only while a player is online. Then the mark wears off.
+	#Range: 1200 ~ 2400000
+	bondingDraughtTicks = 24000
+	#Settlers within this many blocks who can see a player use a Bonding Draught remember it, and fear the player or
+	#resent them (B2). The draught itself always works at once. 0: nobody reacts.
+	#Range: 0 ~ 64
+	draughtWitnessRadius = 24
+	#Opinion a witness who resents the draught's user loses of them (0 to 100); someone who only heard of it loses half.
+	#Range: 0 ~ 100
+	draughtResentOpinionDrop = 15
+	#Opinion a witness who fears the draught's user loses of them; the fear itself is the keeping away.
+	#Range: 0 ~ 100
+	draughtFearOpinionDrop = 4
+	#In-game days a frightened witness keeps away from the user.
+	#Range: 0 ~ 60
+	draughtFearDays = 5
+
+[population]
+	#A man and a woman appear near the first player.
+	initialSpawn = true
+	#With fewer than two people left, others arrive after this time.
+	#Range: 1200 ~ 2400000
+	replacementTicks = 24000
+
+#Countries, who may order NPCs, alerts and the migration of old worlds. Civic rules govern orders, offices and
+#management of NPCs only: they never stop a player from entering, opening, placing, breaking or taking anything.
+[civic]
+
+	[civic.orders]
+		#Who may give orders (follow, stay, go home) and manage the NPCs of a country.
+		#MEMBERS: any member of the NPC's country may give orders and do what managers did before (jobs, marks, filters,
+		#recruiting, schedules). The founder may at any time make ranks (/country rank ...) that give an action to chosen players
+		#only: from then on, only the founder and the holders of a rank with that action may do it. Ops keep /dnpc.
+		#MANAGERS: its founder and the managers the founder authorizes; ordinary members may not (ranks still add players).
+		#ANY_PLAYER: the old behaviour, any player may order any recruited NPC (ranks do not restrict the old actions then).
+		#Allowed Values: MANAGERS, ANY_PLAYER, MEMBERS
+		mode = "MEMBERS"
+
+	[civic.found]
+		#In-game days a player must wait after founding a country before founding another.
+		#480 is five in-game years (a TFC year is 12 months of 8 days); the cooldown counts only active play.
+		#Range: 0 ~ 100000
+		cooldownDays = 480
+		#A newly founded country receives the starting two humans through the recruitment flow, exactly once.
+		starterPair = true
+		#A player must found or join a country before recruiting. Unaffiliated players are asked to.
+		recruitNeedsCountry = true
+
+	[civic.invites]
+		#Joining a country needs an invitation from its founder or a manager.
+		needInvite = true
+		#In-game days an invitation stays open. 0: until answered.
+		#Range: 0 ~ 10000
+		expiryDays = 8
+
+	[civic.recovery]
+		#Population recovery works for each country: when its own population (wild people not counted) is below
+		#the threshold for population.replacementTicks, its missing people arrive. Off: the old world-wide count.
+		perCountry = true
+		#A country with fewer citizens than this starts the replacement timer.
+		#Range: 1 ~ 10
+		below = 2
+		#Minimum unique non-kinship opposite-sex potential pairings in a country's demographic forecast
+		#below Scale 5 before wild-arrival recovery stops (default 2).
+		#Range: 1 ~ 20
+		demographicMinPairings = 2
+
+	[civic.alerts]
+		#Members of a country are told what happens to its people at any distance.
+		countryWide = true
+		#How near a player must be to hear what happens to people of no country, or of other countries.
+		#Range: 8 ~ 4096
+		nearbyBlocks = 128
+		#Players who belong to no country are told only what happens near them, as before.
+		noCountryNearbyOnly = true
+		#The message that a player is bleeding out goes to that player's country. Needs PlayerRevive's
+		#bleedingMessage off (staged as a pack overlay in docs/civ/p02/pack-patch, not deployed).
+		bleedoutToCountry = true
+		#6.0 C11: Citizen count at or above which civic/population alerts aggregate into periodic digests (default 20, Township transition).
+		#Range: 1 ~ 500
+		alertAggregationPopulation = 20
+		#6.0 C11: Per-subject alert cooldown in active ticks (default 1200 = 60s).
+		#Range: 20 ~ 24000
+		alertAggregationCooldownTicks = 1200
+		#6.0 C11: Periodic aggregate digest emission interval in active ticks (default 6000 = 5 min).
+		#Range: 100 ~ 72000
+		alertAggregationDigestIntervalTicks = 6000
+
+	[civic.migration]
+		#Name of the one country that takes in every existing NPC and player when a world of schema 2 is opened.
+		#Empty: 'The First Country'.
+		legacyCountryName = "Oldearth Covenant"
+		#Every existing player becomes a manager of the legacy country. Off (the default): everyone but the founder
+		#becomes a member, who may give orders under civic.orders.mode = MEMBERS. On: managers, as before (for MANAGERS mode).
+		everyPlayerManager = false
+		#Who becomes the founder of the legacy country: a player name or a UUID. Founder is a title: early on it means full
+		#control, later it need not mean leadership. Dingaloo's UUID is ee8c2451-5488-41d7-8003-6ee418e29ffd. If that player is not
+		#among the players the saved NPCs know, the migration falls back to the earliest recruiter and says so in the preview.
+		#Empty: always the earliest recruiter.
+		founder = "Dingaloo"
+		#Deprecated/disabled: new players always start with no country and must found one or accept an invite.
+		#Kept for config schema compatibility; login auto-join is permanently disabled.
+		autoJoinOnLogin = false
+		#A world of schema 2 is not migrated: the server starts in safe mode after writing migration-preview.txt
+		#next to the NPC files. Read it (or run /dnpc migration preview), then set this to false, or run /dnpc migration hold false, and
+		#restart: the migration then runs, after a backup. Off: the report is written and the migration goes on at once, after a backup.
+		holdForPreview = true
+		#The job split (schema 3 to 4: every job becomes a job template plus an assignment, P14A) has its own
+		#hold, separate from holdForPreview above. On: a world of schema 3 with jobs is not migrated: the server starts in safe mode
+		#after writing migration-jobs.txt next to the NPC files. Read it (or run /dnpc migration jobs preview), then set this to false,
+		#or run /dnpc migration jobs hold false, and restart: the split then runs, after a backup in backup-schema-3.
+		holdJobSplitForPreview = true
+
+	[civic.territory]
+		#Base chunk claims allowed per Kingdom regardless of population.
+		#Range: 1 ~ 256
+		territoryBaseClaims = 4
+		#Additional chunk claims allowed per living citizen in the Kingdom.
+		#Range: 0 ~ 64
+		territoryClaimsPerCitizen = 2
+
+[danger]
+	#Mobs that hunt players hunt NPCs too.
+	mobsHuntNpcs = true
+	#Except these: ids, all of a mod (modid:*) or tags (#forge:bosses).
+	ignoredMobs = ["presence:*", "minecraft:wither", "minecraft:ender_dragon", "minecraft:warden", "minecraft:elder_guardian", "#forge:bosses"]
+	#Nor do these, because their attacks destroy buildings. NPCs still run from them.
+	destructiveMobs = ["minecraft:creeper", "minecraft:ghast", "minecraft:blaze", "minecraft:ravager", "ad_astra:sulfur_creeper", "primitive_creatures:iloger_6", "primitive_creatures:idolater_", "primitive_creatures:iloger_1", "primitive_creatures:iloger_2", "primitive_creatures:iloger_3", "primitive_creatures:iloger_4", "primitive_creatures:iloger_5", "primitive_creatures:piloger_9", "primitive_creatures:wiloger", "primitive_creatures:musselwarden", "primitive_creatures:nahida"]
+	#Range: 0 ~ 32
+	fleeRadius = 10
+
+[combat]
+	#Settlers who have learned a weapon, and carry one, fight hostile mobs instead of running. Off: everyone runs, as
+	#before, and guards only stand at their posts.
+	fight = true
+	#Kills with a kind of weapon (sword, axe, ...) that a settler must watch a player make before it can use that kind.
+	#Range: 1 ~ 100
+	killsToUnlock = 5
+	#Its skill then: the share of a player's damage with the same weapon that its blows deal.
+	#Range: 0.01 ~ 1.0
+	startSkill = 0.05
+	#The most any settler's skill can reach. Each settler also has a ceiling of its own, 1.10 for everyone.
+	#Range: 0.1 ~ 5.0
+	maxSkill = 1.1
+	#How much experience closes about two thirds of what is left between a skill and the ceiling. Larger: slower.
+	#430: about 1,000 points take a settler from 5% to 100%, a few in-game weeks of fighting side by side.
+	#Range: 1.0 ~ 1000000.0
+	xpScale = 430.0
+	#Experience for watching a player kill with that kind, once the settler can use it.
+	#Range: 0.0 ~ 1000.0
+	xpWatchedKill = 4.0
+	#For watching a player hit a hostile mob with it (at most one hit every half second counts).
+	#Range: 0.0 ~ 1000.0
+	xpWatchedHit = 0.5
+	#For each of its own blows that hurts.
+	#Range: 0.0 ~ 1000.0
+	xpOwnHit = 1.0
+	#For each of its own kills.
+	#Range: 0.0 ~ 1000.0
+	xpOwnKill = 3.0
+	#Below this share of its health a fighter falls back, as others run; it fights again from twice this share.
+	#Range: 0.05 ~ 0.5
+	retreatHealth = 0.25
+	#A follower sees a kill from this far, in blocks, if it can see the player or the mob.
+	#Range: 4 ~ 48
+	watchRange = 16
+	#A fighter helps settlers who are attacked this near to it, and chases no further from where it began.
+	#Range: 4 ~ 48
+	defendRange = 16
+	#Taking up a weapon that is not in its hand takes this share of one work action of that settler (work.baseActionTicks
+	#divided by its efficiency): 0.3 is 30 ticks at 100%. Meanwhile it moves, backing away from the threat or walking towards it.
+	#Range: 0.0 ~ 5.0
+	equipShare = 0.3
+	#The shortest time to take up a weapon, however skilled the settler is.
+	#Range: 1 ~ 200
+	equipMinTicks = 10
+	#The longest, however slow the settler is (tired, thirsty, unskilled). Never less than equipMinTicks.
+	#Range: 1 ~ 600
+	equipMaxTicks = 60
+
+[graves]
+	#How long the belongings of the dead lie on the ground.
+	#Range: 1200 ~ 1000000
+	dropLifetime = 72000
+
+[look]
+	#People from the wild look like Neanderthals. Off: everyone looks like the settlers of today.
+	neanderthals = true
+	#After how many generations their descendants do not look like them any more.
+	#Range: 1 ~ 1000
+	generationsToHuman = 20
+
+[spawn]
+	#Place newly joining players at a distant climate-matched spawn (~10,000 blocks away in equal or warmer climate).
+	#Existing players who have already joined the server stay on the original world spawn, and set bed/respawn points are never overwritten.
+	distantNewPlayerSpawnEnabled = true
+	#Target distance in blocks from the original world spawn for newly joining players.
+	#Range: 500 ~ 100000
+	distantNewPlayerSpawnDistance = 10000
+	#Optional manual X coordinate for the distant new-player spawn (leave 0,0,0 for automatic climate-matched search).
+	#Range: -30000000 ~ 30000000
+	distantNewPlayerSpawnOverrideX = 0
+	#Optional manual Y coordinate for the distant new-player spawn (0 = auto surface height when X/Z are set).
+	#Range: -64 ~ 320
+	distantNewPlayerSpawnOverrideY = 0
+	#Optional manual Z coordinate for the distant new-player spawn (leave 0,0,0 for automatic climate-matched search).
+	#Range: -30000000 ~ 30000000
+	distantNewPlayerSpawnOverrideZ = 0
+
