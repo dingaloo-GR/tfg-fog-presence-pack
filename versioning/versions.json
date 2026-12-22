@@ -2,7 +2,7 @@
   "schema_version": 1,
   "pack_id": "dingaloos-npcs-tfg",
   "pack_name": "Dingaloo's NPCs in TerraFirmaGreg",
-  "milestone": "5.0",
+  "milestone": "6.0",
   "release_channel": "pre-alpha",
   "upstream": {
     "modpack": "TerraFirmaGreg-Modern",
@@ -40,10 +40,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "branch": "main",
-      "commit_sha": "fb0823ff",
-      "content_sha256": "609d3b7552def04dc1b90347f24d773bf283d354415d88b5a75059fd7744316e",
+      "commit_sha": "e837fd92",
+      "content_sha256": "88138a94c6268115564915685a4cdad5b71e8e125c3093b1dce545a7dfdd31da",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -79,10 +79,10 @@
     "dingaloos-optimizations": {
       "repo": "dingaloos-optimizations",
       "mod_id": "dingaloos_optimizations",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "branch": "main",
-      "commit_sha": "bbc7114",
-      "content_sha256": "1206678cb3f9f8dcf6f6a98033bf1177869af6e8b4fcc57f7620c6723e9eeedd",
+      "commit_sha": "e1a23d3",
+      "content_sha256": "335f3298a2dcb1d58bc1db920c010e07a5624f475ff2d02d72c1ab1e8c418378",
       "role": "CLIENT_OPTIONAL_IGNORE_VERSION",
       "required_on_server": false,
       "required_on_client": false,
@@ -92,14 +92,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.13",
-      "client_bundle_version": "1.0.13",
-      "server_bundle_version": "1.0.13",
-      "launcher_version": "1.1.3",
-      "launcher_sha256": "8198109123759f503b83f276698dddfb319a55ddfb7e527848ac21a500b263ce",
+      "version": "1.0.14",
+      "client_bundle_version": "1.0.14",
+      "server_bundle_version": "1.0.14",
+      "launcher_version": "1.1.8",
+      "launcher_sha256": "7befd8ff075c025134cf0048a5445e9bb0e99cea96482a28343424a01ed15b5d",
       "branch": "main",
-      "commit_sha": "59655d8",
-      "content_sha256": "609d3b7552def04dc1b90347f24d773bf283d354415d88b5a75059fd7744316e",
+      "commit_sha": "66ce59f",
+      "content_sha256": "f032e9002ee33b2829d28fca2d34a68c0e333397c8d4fd6e7c2b08ccdd616760",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -208,12 +208,12 @@
     },
     {
       "component": "dingaloos-optimizations",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "branch": "main",
-      "commit_sha": "bbc7114",
-      "content_sha256": "1206678cb3f9f8dcf6f6a98033bf1177869af6e8b4fcc57f7620c6723e9eeedd",
-      "allocated_at_utc": "2026-12-17T08:00:00Z",
-      "reason": "Pack v1.0.7 / CF v1.0.2 release: real perf fixes (zero-freeze join readiness, live DH 3.3.3 speed scaling, post-GC telemetry, EMI reload guards, TMRV render-thread frame slicing)"
+      "commit_sha": "79376ed",
+      "content_sha256": "b5a5491b50bb350a6a21fd16af0ff61e6b1bfa0301fd7cb726140aab9d59aa07",
+      "allocated_at_utc": "2026-12-21T20:53:00Z",
+      "reason": "RC4 6.0 candidate update: live entity-render telemetry fix + AdaptiveLodController parity (79376ed)"
     },
     {
       "component": "modpack",
@@ -303,7 +303,7 @@
       "commit_sha": "6c48463a",
       "content_sha256": "3fede6d952b337cbaf76ee9a93a0940a26813edccc33ae103d376520eaedb54e",
       "allocated_at_utc": "2026-12-19T14:39:00Z",
-      "reason": "Pack v1.0.12 / CF v1.0.7 release: 17 NPC fixes & features — player-job pinning against autoEmploy (#1), nested TFC shapeless crafting & grain threshing (#2), all knapping types rock/clay/fire_clay/leather/flint (#3), CharcoalForge & all lightable blocks verification (#4), Firmalife drying mat/string ticksLeft readiness (#5), multi-NPC shared-input chest reservations (#6), daily morning stow of all unneeded items (#7), downed/bleed-out persistence & no downed regen (#8), immediate bed-claim for exhausted no-bed settlers (#9), Quarry ore-anchor & tunnel mine support beams (#10), Guild Leader watch-action-X-times subordinate teaching (#11), role-scoped low-food withdrawal & vinegar barrel re-seal (#12), Crucible/BlastFurnace/CharcoalForge/Bloomery/Oven MetalReadiness (#13), ServeAdapter pot jar/bowl scooping (#14), industrial Create/GTCEu/Ad Astra MachineReadiness (#15), autonomous Fishing (#16), and Water Barrel Hauling / Rainwater Fillup Area Barrel-Swap (#17)"
+      "reason": "Pack v1.0.12 / CF v1.0.7 release: 17 NPC fixes & features \u2014 player-job pinning against autoEmploy (#1), nested TFC shapeless crafting & grain threshing (#2), all knapping types rock/clay/fire_clay/leather/flint (#3), CharcoalForge & all lightable blocks verification (#4), Firmalife drying mat/string ticksLeft readiness (#5), multi-NPC shared-input chest reservations (#6), daily morning stow of all unneeded items (#7), downed/bleed-out persistence & no downed regen (#8), immediate bed-claim for exhausted no-bed settlers (#9), Quarry ore-anchor & tunnel mine support beams (#10), Guild Leader watch-action-X-times subordinate teaching (#11), role-scoped low-food withdrawal & vinegar barrel re-seal (#12), Crucible/BlastFurnace/CharcoalForge/Bloomery/Oven MetalReadiness (#13), ServeAdapter pot jar/bowl scooping (#14), industrial Create/GTCEu/Ad Astra MachineReadiness (#15), autonomous Fishing (#16), and Water Barrel Hauling / Rainwater Fillup Area Barrel-Swap (#17)"
     },
     {
       "component": "dingaloos-gregtech-adjustments",
@@ -349,6 +349,24 @@
       "content_sha256": "609d3b7552def04dc1b90347f24d773bf283d354415d88b5a75059fd7744316e",
       "allocated_at_utc": "2026-12-20T16:59:00Z",
       "reason": "Pack v1.0.13 (Launcher v1.1.3) live rollout with Dingaloo's NPCs v1.0.8 (fb0823ff), Dingaloo's GregTech Adjustments v1.0.3 (ab78867), Option A3 FTB Chunks disablement & ftbxaerocompat removal, and Steam 'n' Rails / Firmalife automation realism server configs"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.9",
+      "branch": "main",
+      "commit_sha": "ff74ec5f",
+      "content_sha256": "f032e9002ee33b2829d28fca2d34a68c0e333397c8d4fd6e7c2b08ccdd616760",
+      "allocated_at_utc": "2026-12-21T20:53:00Z",
+      "reason": "DingBox 6.0 RC4 candidate freeze (E8C/E8P/B-25C/B-500M + ADAPT 7 fixes + 12 registered 6.0 testmod scenarios; 3,582/3,582 JUnit PASS, 3/3 static checks PASS)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.14",
+      "branch": "main",
+      "commit_sha": "66ce59f",
+      "content_sha256": "f032e9002ee33b2829d28fca2d34a68c0e333397c8d4fd6e7c2b08ccdd616760",
+      "allocated_at_utc": "2026-12-21T20:53:00Z",
+      "reason": "DingBox 6.0 RC4 pack candidate freeze (Pack v1.0.14, Launcher v1.1.8, dingaloos-npcs v1.0.9 ff74ec5f, dingaloos-optimizations v1.0.3 79376ed)"
     }
   ]
 }

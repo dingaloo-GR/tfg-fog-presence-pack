@@ -114,6 +114,24 @@
         "loading.gateEmiRemiReadiness": false,
         "loading.gateDistantHorizonsNearbyCache": false
       }
+    },
+    {
+      "id": "distant-horizons-server",
+      "category": "server-lod-cpu-cap",
+      "fileName": "DistantHorizons.toml",
+      "sourcePath": "versioned-overrides/open-access-and-configs/config/DistantHorizons.toml",
+      "targetDeploymentPath": "config/DistantHorizons.toml",
+      "sourceSha256": "5B384B27870B5E2267DCE66E716D44FE427E2064AF0452193BA200AD1BB66821",
+      "keySettings": {
+        "common.worldGenerator.chunkGeneratorMode": "SURFACE",
+        "common.multiThreading.numberOfThreads": 1,
+        "common.multiThreading.threadRunTimeRatio": "0.15",
+        "common.multiThreading.threadPriority": 3,
+        "server.generationRequestRateLimit": 2,
+        "server.maxGenerationRequestDistance": 4096,
+        "server.syncOnLoadRateLimit": 6,
+        "server.maxSyncOnLoadRequestDistance": 4096
+      }
     }
   ],
   "disabledMods": [
