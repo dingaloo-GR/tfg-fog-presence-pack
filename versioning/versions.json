@@ -40,10 +40,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "branch": "main",
-      "commit_sha": "26167fc3",
-      "content_sha256": "c27abe4cca1422926cf0d071922adc58380ed3e85d7a4be157d242f1a8fbdf76",
+      "commit_sha": "aa767872",
+      "content_sha256": "90fab57b72949d6494981a6b37ea92fc11e38219087fe816c8a10b411a71a64a",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -66,10 +66,10 @@
     "dingaloos-gregtech-adjustments": {
       "repo": "dingaloos-gregtech-adjustments",
       "mod_id": "dingaloos_gregtech_adjustments",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "branch": "main",
-      "commit_sha": "ab78867",
-      "content_sha256": "5e4cb19981afcd811ce15ab4013a57f30c0dd4a59d1455ccb7e25851e596edf0",
+      "commit_sha": "dc46636",
+      "content_sha256": "529bf4c60d1e69decf2b52c509136f8ff9b5728ff9b6207933e5410f34db09c6",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -92,14 +92,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.15",
-      "client_bundle_version": "1.0.15",
-      "server_bundle_version": "1.0.15",
+      "version": "1.0.16",
+      "client_bundle_version": "1.0.16",
+      "server_bundle_version": "1.0.16",
       "launcher_version": "1.1.9",
       "launcher_sha256": "e53e15ca858cfbdec8d6f31d6061ae7e82124a337092f2119a142dad114dde7e",
       "branch": "main",
-      "commit_sha": "0903740",
-      "content_sha256": "c27abe4cca1422926cf0d071922adc58380ed3e85d7a4be157d242f1a8fbdf76",
+      "commit_sha": "2f3ddf6",
+      "content_sha256": "90fab57b72949d6494981a6b37ea92fc11e38219087fe816c8a10b411a71a64a",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -385,6 +385,33 @@
       "content_sha256": "c27abe4cca1422926cf0d071922adc58380ed3e85d7a4be157d242f1a8fbdf76",
       "allocated_at_utc": "2026-12-22T04:08:15Z",
       "reason": "Pack v1.0.15 (Launcher v1.1.9) release: dingaloos-npcs v1.0.10 (26167fc3), canonical server DistantHorizons.toml, patched GTCEu repair_info/repair_material locales"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.11",
+      "branch": "main",
+      "commit_sha": "aa767872",
+      "content_sha256": "90fab57b72949d6494981a6b37ea92fc11e38219087fe816c8a10b411a71a64a",
+      "allocated_at_utc": "2026-12-22T05:37:00Z",
+      "reason": "Pack v1.0.16 / CF v1.0.11 release: Spark-profiled NPC tick hotspot optimizations (AreaRun.look, JobService, Work.skipped, NpcEntity.tick) + 4x Nation Land Limit (base 36->144, per-citizen 2->8) + +25% of base (+36 chunks) per joined player (3,600/3,600 active JUnit PASS, 0 failures)"
+    },
+    {
+      "component": "dingaloos-gregtech-adjustments",
+      "version": "1.0.4",
+      "branch": "main",
+      "commit_sha": "dc46636",
+      "content_sha256": "529bf4c60d1e69decf2b52c509136f8ff9b5728ff9b6207933e5410f34db09c6",
+      "allocated_at_utc": "2026-12-22T05:37:00Z",
+      "reason": "Pack v1.0.16 / CF v1.0.4 release: Spark-profiled Tier1DegradationHandler & AutomationWearHandler chunk-scanning optimizations (37/37 JUnit PASS, 0 failures)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.0.16",
+      "branch": "main",
+      "commit_sha": "2f3ddf6",
+      "content_sha256": "90fab57b72949d6494981a6b37ea92fc11e38219087fe816c8a10b411a71a64a",
+      "allocated_at_utc": "2026-12-22T05:37:00Z",
+      "reason": "Pack v1.0.16 (Launcher v1.1.9) release: dingaloos-npcs v1.0.11 (aa767872), dingaloos-gregtech-adjustments v1.0.4 (dc46636), canonical server immersive_optimization.json (enableBlockEntities=false) and 4x nation territory caps"
     }
   ]
 }
