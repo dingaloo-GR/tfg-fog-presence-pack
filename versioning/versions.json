@@ -42,8 +42,8 @@
       "mod_id": "dingaloos_npcs",
       "version": "1.0.9",
       "branch": "main",
-      "commit_sha": "e837fd92",
-      "content_sha256": "88138a94c6268115564915685a4cdad5b71e8e125c3093b1dce545a7dfdd31da",
+      "commit_sha": "af593ea5",
+      "content_sha256": "722346466f18cc9431d335f32bf7bccff7c8bca4a60ec5987e2311aced886503",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -81,7 +81,7 @@
       "mod_id": "dingaloos_optimizations",
       "version": "1.0.3",
       "branch": "main",
-      "commit_sha": "e1a23d3",
+      "commit_sha": "eeeae9d9",
       "content_sha256": "335f3298a2dcb1d58bc1db920c010e07a5624f475ff2d02d72c1ab1e8c418378",
       "role": "CLIENT_OPTIONAL_IGNORE_VERSION",
       "required_on_server": false,
@@ -95,11 +95,11 @@
       "version": "1.0.14",
       "client_bundle_version": "1.0.14",
       "server_bundle_version": "1.0.14",
-      "launcher_version": "1.1.8",
-      "launcher_sha256": "7befd8ff075c025134cf0048a5445e9bb0e99cea96482a28343424a01ed15b5d",
+      "launcher_version": "1.1.9",
+      "launcher_sha256": "e53e15ca858cfbdec8d6f31d6061ae7e82124a337092f2119a142dad114dde7e",
       "branch": "main",
-      "commit_sha": "66ce59f",
-      "content_sha256": "f032e9002ee33b2829d28fca2d34a68c0e333397c8d4fd6e7c2b08ccdd616760",
+      "commit_sha": "ac35a478",
+      "content_sha256": "722346466f18cc9431d335f32bf7bccff7c8bca4a60ec5987e2311aced886503",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -210,10 +210,10 @@
       "component": "dingaloos-optimizations",
       "version": "1.0.3",
       "branch": "main",
-      "commit_sha": "79376ed",
-      "content_sha256": "b5a5491b50bb350a6a21fd16af0ff61e6b1bfa0301fd7cb726140aab9d59aa07",
-      "allocated_at_utc": "2026-12-21T20:53:00Z",
-      "reason": "RC4 6.0 candidate update: live entity-render telemetry fix + AdaptiveLodController parity (79376ed)"
+      "commit_sha": "eeeae9d9",
+      "content_sha256": "335f3298a2dcb1d58bc1db920c010e07a5624f475ff2d02d72c1ab1e8c418378",
+      "allocated_at_utc": "2026-12-22T01:40:00Z",
+      "reason": "Pack v1.0.14 / CF v1.0.3 release: live entity-render telemetry fix, AdaptiveLodController parity, and HybridFramePacer + RenderSystemMixin Windows 11 60 FPS frame pacing fix (59.92 FPS verified)"
     },
     {
       "component": "modpack",
@@ -354,19 +354,19 @@
       "component": "dingaloos-npcs",
       "version": "1.0.9",
       "branch": "main",
-      "commit_sha": "ff74ec5f",
-      "content_sha256": "f032e9002ee33b2829d28fca2d34a68c0e333397c8d4fd6e7c2b08ccdd616760",
-      "allocated_at_utc": "2026-12-21T20:53:00Z",
-      "reason": "DingBox 6.0 RC4 candidate freeze (E8C/E8P/B-25C/B-500M + ADAPT 7 fixes + 12 registered 6.0 testmod scenarios; 3,582/3,582 JUnit PASS, 3/3 static checks PASS)"
+      "commit_sha": "af593ea5",
+      "content_sha256": "722346466f18cc9431d335f32bf7bccff7c8bca4a60ec5987e2311aced886503",
+      "allocated_at_utc": "2026-12-22T01:40:00Z",
+      "reason": "Pack v1.0.14 / CF v1.0.9 release: DingBox 6.0 expansion + P0 NewPlayerSpawnService chunk-probe cap & CombatService.armed inventory-revision fix (3,587/3,587 JUnit PASS, 104/104 GameTests PASS, 12/12 6.0 scenarios PASS, B-25C 25/25 conserved PASS)"
     },
     {
       "component": "modpack",
       "version": "1.0.14",
       "branch": "main",
-      "commit_sha": "66ce59f",
-      "content_sha256": "f032e9002ee33b2829d28fca2d34a68c0e333397c8d4fd6e7c2b08ccdd616760",
-      "allocated_at_utc": "2026-12-21T20:53:00Z",
-      "reason": "DingBox 6.0 RC4 pack candidate freeze (Pack v1.0.14, Launcher v1.1.8, dingaloos-npcs v1.0.9 ff74ec5f, dingaloos-optimizations v1.0.3 79376ed)"
+      "commit_sha": "ac35a478",
+      "content_sha256": "722346466f18cc9431d335f32bf7bccff7c8bca4a60ec5987e2311aced886503",
+      "allocated_at_utc": "2026-12-22T01:40:00Z",
+      "reason": "Pack v1.0.14 (Launcher v1.1.9) release: dingaloos-npcs v1.0.9 (af593ea5), dingaloos-optimizations v1.0.3 (eeeae9d9), Resolution B blockrunner.json road-speed hierarchy, and tuned server DistantHorizons.toml CPU caps"
     }
   ]
 }
