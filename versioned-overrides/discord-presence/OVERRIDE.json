@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "discord-presence",
+  "name": "Discord Rich Presence says Dingaloo's Civilization (CraftPresence)",
+  "slice": "feat/6.1.1-discord",
+  "status": "staged-ready",
+  "targetModpack": {
+    "name": "Dingaloo's Civilization with TerraFirmaGreg-Modern",
+    "author": "DingBox Games",
+    "version": "0.13.21",
+    "basePack": "TerraFirmaGreg-Modern 0.13.21",
+    "basePackAuthors": "Exception, Xikaro",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "loaderVersion": "47.4.13"
+  },
+  "policy": {
+    "liveServerUntouched": true,
+    "secretsExcluded": true,
+    "notes": "Client only. Config-only change of the Discord status."
+  },
+  "documentedOverrides": [
+    {
+      "id": "craftpresence",
+      "category": "discord-presence",
+      "fileName": "craftpresence.json",
+      "sourcePath": "versioned-overrides/discord-presence/config/craftpresence.json",
+      "targetDeploymentPath": "config/craftpresence.json",
+      "keySettings": {
+        "generalSettings.clientId": "1182610212121743470",
+        "displaySettings.presenceData.appName": "Dingaloo's Civilization"
+      },
+      "notes": "Not in the server pack. The updater treats this file as the pack's own."
+    }
+  ],
+  "saveAndRegistryCompatibility": {
+    "registryIdsAdded": [],
+    "registryIdsModified": [],
+    "notes": "Config only."
+  },
+  "rollbackSteps": [
+    "Restore config/craftpresence.json from the v1.1.0 player pack."
+  ]
+}

@@ -2,6 +2,7 @@
 
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import subprocess
 import tempfile
 import threading
 import unittest
+import zipfile
 
 SCRIPT = Path(__file__).resolve().parent / "Update-Pack.cmd"
 MODS = ("dingaloos_npcs", "dingaloos_gregtech_adjustments", "dingaloos_technology", "dingaloos_optimizations")
@@ -47,9 +49,17 @@ class Channels(unittest.TestCase):
         self.files["/repos/t/p/releases/latest"] = json.dumps(latest).encode()
         self.files["/repos/t/p/releases?per_page=30"] = json.dumps(listed).encode()
 
-    def release(self, version, **flags):
+    def release(self, version, extra=(), **flags):
         content = {f"{m}-{version}.jar": f"{m} {version}".encode() for m in MODS}
         lines = [f"version {version}", "cf 1:1"] + [f"file {hashlib.sha256(b).hexdigest()} mods/{n}" for n, b in content.items()]
+        for path, data in extra:   # other pack files; the updater takes them from the player zip
+            lines.append(f"file {hashlib.sha256(data).hexdigest()} {path}")
+        if extra:
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                for path, data in extra:
+                    z.writestr("overrides/" + path, data)
+            content["pack.zip"] = buf.getvalue()
         content["fogpack-index.txt"] = "\n".join(lines).encode()
         assets = []
         for name, data in content.items():
@@ -90,6 +100,24 @@ class Channels(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(self.npcs(unstable), ["dingaloos_npcs-1.1.0.jar"])
         self.assertEqual(self.npcs(stable), ["dingaloos_npcs-1.0.9.jar"])
+
+    def test_pack_owned_settings_are_replaced_even_if_changed_here(self):
+        owned, other = "config/craftpresence.json", "config/other.json"
+        latest = self.release("1.0.20", extra=[(owned, b"new"), (other, b"new")])
+        self.files["/repos/t/p/releases/latest"] = json.dumps(latest).encode()
+        for name, record in (("first run", None), ("changed here", "old")):
+            with self.subTest(name):
+                root = self.profile(STABLE, "1.0.9") if record is None else self.instances / STABLE
+                (root / "config").mkdir(exist_ok=True)
+                for rel in (owned, other):
+                    (root / rel).write_bytes(b"mine")
+                if record:
+                    lines = ["version 1.0.9", "cf 1:1"] + [f"file {hashlib.sha256(b'old').hexdigest()} {r}" for r in (owned, other)]
+                    (root / "pack-updater" / "installed.txt").write_text("\n".join(lines))
+                code, out = self.run_updater()
+                self.assertEqual(code, 0, out)
+                self.assertEqual((root / owned).read_bytes(), b"new")
+                self.assertEqual((root / other).read_bytes(), b"mine")
 
     def test_the_wrong_kind_of_profile_is_never_touched(self):
         stable = self.profile(STABLE, "1.0.9", "stable")
