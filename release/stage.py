@@ -223,7 +223,7 @@ def launcher_manifest(rel: Release, versions: dict, title: str, text: str, playe
 
 
 def server_readme(rel: Release, title: str, versions: dict) -> str:
-    up, comps = versions["upstream"], versions["components"]
+    up = versions["upstream"]
     mods = "\n".join(f"    * {rel.jars[m].name}" for m in SERVER_MODS)
     return f"""{title} - Server Pack v{rel.version}
 Base: {up['modpack']} {up['modpack_version']} (Minecraft {up['minecraft_version']}, Forge {up['forge_version']})
@@ -232,7 +232,6 @@ Unofficial: not made, endorsed or supported by the TerraFirmaGreg team.
 Contents:
 - mods/: Dingaloo's mods for the server
 {mods}
-  (dingaloos_optimizations {comps['dingaloos-optimizations']['version']} is client only and left out.)
 - config/, defaultconfigs/, kubejs/: server settings and scripts
 - LICENSE, THIRD_PARTY_NOTICES.md, licenses/
 

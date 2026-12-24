@@ -56,7 +56,7 @@ If either `watching` or `presence` is detected in `manifest.template.json`, `ver
 - Forbidden/removed mods (`watching`, `presence`).
 
 ### Explicitly Exempt (Never Trigger Incompatibility)
-- `dingaloos_optimizations` (`displayTest = "IGNORE_ALL_VERSION"`): optional client-only performance mod; any version or absence on client/server is always compatible.
+- `dingaloos_optimizations` (`displayTest = "IGNORE_ALL_VERSION"`): optional performance mod; any version or absence on client/server is always compatible. Since 1.0.5 (pack 1.1.1) it also shortens the server's ticks, so the server pack ships it.
 - Optional client presentation/performance settings:
   - `dingaloos_optimizations` presets (`STANDARD`, `PERFORMANCE`, `ULTRA`), LOD, and telemetry settings.
   - `dingaloos_npcs` client-only preferences (`ClientConfig` preset/view distance/HUD cadence, `NpcConfig.Client` voice volume, mood icons, bed names, expressive poses, kingdom tab).

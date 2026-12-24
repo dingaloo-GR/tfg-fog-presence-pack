@@ -342,7 +342,7 @@ health() { # folder with the expected jars, schema the save must have been conve
   active || stop_here "the server is not running"
   check_jars "$1"
   if grep -q 'SAFE MODE' "$LOG"; then grep -A3 'SAFE MODE' "$LOG" | head -n 8; stop_here "the NPC mod could not read the save"; fi
-  errors="$(grep -iE '(dingaloos_npcs|dingaloos_gregtech_adjustments|dingaloos_technology|com\.dingaloo|\[co\.di\.)' "$LOG" | grep -E '/(ERROR|FATAL)\]|Exception' || true)"
+  errors="$(grep -iE '(dingaloos_npcs|dingaloos_gregtech_adjustments|dingaloos_technology|dingaloos_optimizations|com\.dingaloo|\[co\.di\.)' "$LOG" | grep -E '/(ERROR|FATAL)\]|Exception' || true)"
   [ -z "$errors" ] || { echo "$errors" | head -n 20; stop_here "errors from Dingaloo's mods"; }
   say "  ok no errors from Dingaloo's mods"
   if [ -n "$2" ]; then
@@ -353,7 +353,6 @@ health() { # folder with the expected jars, schema the save must have been conve
   mods="$($RCON "forge mods" || true)"
   for jar in "$1"/*.jar; do
     id="$(basename "$jar" .jar)"; ver="${id##*-}"; id="${id%-*}"
-    if [ "$id" = dingaloos_optimizations ]; then continue; fi
     if echo "$mods" | grep -qF "$id-$ver.jar" || echo "$mods" | grep -F "$id" | grep -qF "$ver" || grep -qE "$id[ :-]+v?${ver//./\\.}([^0-9.]|\.jar|$)" "$LOG"; then
       say "  ok running $id $ver"
     else say "  NOT CONFIRMED: $id $ver is in the mods folder, but the server did not name it"; unsure=1; fi

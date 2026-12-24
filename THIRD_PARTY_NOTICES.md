@@ -55,7 +55,7 @@ All four first-party Forge mods are original works developed by **DingBox Games*
 |---|---|---|---|
 | `dingaloos_npcs` | `dingaloos-npcs` | `MIT` (`LICENSE`), recordings excluded | Original Java code, procedural textures/models (`tools/art/*.py`) and narrative packs. The recorded OGG voice/effect files are **not** MIT (section 0). Vanilla textures/sounds are referenced by `ResourceLocation` only. |
 | `dingaloos_technology` | `dingaloos-technology` | `MIT` (`LICENSE`) + `CC0-1.0` audio | Original Java code, procedural textures (`tools/gen_textures.py`), models/recipes (`tools/gen_assets.py`), and 58 `CC0 1.0` instrument samples listed in §3 below. |
-| `dingaloos_optimizations` | `dingaloos-optimizations` | `MIT` (`LICENSE`) | Client-only (`IGNORE_ALL_VERSION`), original Java code, zero third-party assets. |
+| `dingaloos_optimizations` | `dingaloos-optimizations` | `MIT` (`LICENSE`) | Optional on either side (`IGNORE_ALL_VERSION`), original Java code, zero third-party assets. |
 | `dingaloos_gregtech_adjustments` | `dingaloos-gregtech-adjustments` | `MIT` (`LICENSE`) | Original Java code referencing `tfgcore-0.9.38` via `compileOnly` (never shaded). |
 
 ---

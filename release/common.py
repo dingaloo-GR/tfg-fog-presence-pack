@@ -23,7 +23,7 @@ import check_release_channels as crc  # noqa: E402
 CONFIG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 MODS = tuple(crc.FIRST_PARTY)  # component names
 CHANNELS = WORKSPACE / "vps-ops" / "channels"  # the server-setup tools; only ever read from here
-SERVER_MODS = tuple(m for m in MODS if m != "dingaloos-optimizations")  # that one is client only
+SERVER_MODS = MODS  # since 1.1.1 dingaloos-optimizations too: it makes the server's ticks shorter. Players may still leave it out
 
 
 class Stop(Exception):
