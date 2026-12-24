@@ -53,10 +53,16 @@
     {
       "targetDeploymentPath": "config/ftbquests/quests/chapters/tips__transportation.snbt",
       "notes": "Replaces the custom icon \"ftbchunks:textures/faces/minecraft/horse.png\" on quest 1594C2564FC7982D (task 39B185B16CC5E612) with \"minecraft:saddle\"."
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/options.txt",
+      "upstreamSha256": "37E1330288C57F39A7F5164E542A68AF41B51315F7735DB0A0FC547F4EDD3073",
+      "patchedSha256": "81528B1802D4E5A5A1E0C4FADBCD591A001BF69DEDC5EB59B06553755E743557",
+      "notes": "default_gui_scale 3 -> -1, so FancyMenu no longer rewrites options.txt before the modded keys are loaded, which put FTB Chunks' map back on M. Everything else is the file as FancyMenu 3.11.1 itself completes it with its defaults."
     }
   ],
   "rollbackSteps": [
     "Re-add CurseForge projectID 1357724 (fileID 9387327) to manifest.template.json.",
-    "Restore baseline defaultconfigs/ftbchunks-world.snbt and stock config/ftbquests/quests/chapters/tips__transportation.snbt from TerraFirmaGreg-Modern 0.13.21."
+    "Restore baseline defaultconfigs/ftbchunks-world.snbt and stock config/ftbquests/quests/chapters/tips__transportation.snbt and config/fancymenu/options.txt from TerraFirmaGreg-Modern 0.13.21."
   ]
 }
