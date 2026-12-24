@@ -47,6 +47,7 @@
     "SERVER_README.txt",
     "licenses/*",
     "config/fancymenu/customizablemenus.txt",
+    "config/fancymenu/options.txt",
     "config/fancymenu/customization/dingbox_stamp_*.txt",
     "config/fancymenu/customization/gui_loading_screen.txt",
     "config/fancymenu/customization/gui_main_menu.txt",

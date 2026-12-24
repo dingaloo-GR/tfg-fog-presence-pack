@@ -41,7 +41,7 @@ In accordance with **`LGPL-3.0`** (see `LICENSE`, with the GPL-3.0 text it build
 5. **Main Menu Attribution (`versioned-overrides/branding-and-compliance/`, `BRD-01`):** Preserved all upstream TFG main menus, loading screens, logos, panoramas, and credits unchanged; added only a one-line lower-corner FancyMenu text element (`Dingaloo's Mods by DingBox Games`), also shown on the startup, world loading, joining and disconnected screens.
 6. **Optional Onboarding Questbook (`versioned-overrides/dingaloo-quests/`, `4.0-08-001`, `UX-01`):** Preserved all 18 upstream TFG chapters unchanged and appended the optional `Dingaloo's Mods` chapter group (`3` chapters, `32` quests).
 7. **Automation realism (`versioned-overrides/automation-realism-configs/`):** Steam 'n' Rails trains need fuel; Firmalife machines need real power.
-8. **FTB Chunks (`versioned-overrides/ftbchunks-removal/`):** Removed `FTB Xaero Compat`, disabled FTB Chunks by config, adjusted one quest chapter.
+8. **FTB Chunks (`versioned-overrides/ftbchunks-removal/`):** Removed `FTB Xaero Compat`, disabled FTB Chunks by config, adjusted one quest chapter, turned off FancyMenu's default GUI scale (`config/fancymenu/options.txt`), which reset key bindings.
 9. **Road speed (`versioned-overrides/road-speed-hierarchy/`):** Changed `config/blockrunner.json` road speed multipliers.
 10. **GTCEu repair tooltip (`versioned-overrides/gtceu-repair-tooltip-fix/`):** Changed `kubejs/assets/gtceu/lang/` text.
 
