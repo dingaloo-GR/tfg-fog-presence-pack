@@ -1,21 +1,24 @@
-# BRD-01 Main Menu Two-Line Attribution Override (`branding-and-compliance`)
+# BRD-01 Menu and Loading Screen Stamp (`branding-and-compliance`)
 
-## Summary
+Adds one small stamp, **`Dingaloo's Mods by DingBox Games`**, on top of `TerraFirmaGreg-Modern 0.13.21` (by **Exception, Xikaro**, `LGPL-3.0`).
 
-Implements requirement **`BRD-01`** on top of **`TerraFirmaGreg-Modern 0.13.21`** (by **Exception, Xikaro**, licensed under `LGPL-3.0`):
+- Upstream artwork, logos, panoramas, buttons, tips, loading bar, layout and credits are unchanged.
+- The stamp is a non-interactive FancyMenu text element (`DingBox Attribution`) in the bottom-right corner: scale 0.8, opacity 0.65, with shadow. No links, adverts or claims of upstream ownership.
 
-- Preserves all upstream TerraFirmaGreg main menu layouts, loading screens, panoramas, logos, social/changelog buttons, Mojang copyright widget, and TFG version credits **completely unchanged**.
-- Adds a single non-interactive `text_v2` FancyMenu element (`DingBox Attribution`, `anchor_point = bottom-right`, `x = -168`, `y = -25`, `width = 164`, `height = 22`, `scale = 0.8`, `base_opacity = 0.65`, `shadow = true`) displaying two lines:
-  - `Dingaloo's Mods and Adjustments`
-  - `Developed by DingBox Games`
-- Contains no long dash, links, advertisements, commission CTAs, or claims of upstream ownership.
+| Screen | File |
+| --- | --- |
+| Main menu (both layouts) | `gui_main_menu.txt`, `gui_main_menu_beneath.txt` (upstream file plus the stamp) |
+| Game startup | `gui_loading_screen.txt` (upstream file plus the stamp) |
+| World loading and generation | `dingbox_stamp_level_loading_screen.txt` |
+| Entering a world, changing dimension | `dingbox_stamp_receiving_level_screen.txt` |
+| Joining a server | `dingbox_stamp_connect_screen.txt` |
+| Progress and "please wait" screens | `dingbox_stamp_progress_screen.txt`, `dingbox_stamp_generic_dirt_message_screen.txt` |
+| Disconnected | `dingbox_stamp_disconnected_screen.txt` |
 
-## Files
+`config/fancymenu/customizablemenus.txt` is the upstream list plus the last six screens. FancyMenu ignores a layout whose screen is not in that list, so the file has to ship with the layouts.
 
-- `config/fancymenu/customization/gui_main_menu.txt`
-- `config/fancymenu/customization/gui_main_menu_beneath.txt`
-- `OVERRIDE.json`
+All of these files must reach both the CurseForge pack and the launcher's `pack-manifest.json`. `versioning/check_release_channels.py` checks that.
 
 ## Rollback
 
-Restore stock `config/fancymenu/customization/gui_main_menu.txt` and `gui_main_menu_beneath.txt` from `TerraFirmaGreg-Modern 0.13.21`.
+See `rollbackSteps` in `OVERRIDE.json`.

@@ -1,6 +1,6 @@
 # Dingaloo's Mods FTB Quests Questbook (`dingaloo-quests`)
 
-Developed by **DingBox Games** for **Dingaloo's NPCs in TerraFirmaGreg `0.13.21`** (built upon **TerraFirmaGreg-Modern `0.13.21`** by **Exception, Xikaro**; Minecraft `1.20.1`, Forge `47.4.13`).
+Developed by **DingBox Games** for **Dingaloo's Civilization with TerraFirmaGreg-Modern `0.13.21`** (built upon **TerraFirmaGreg-Modern `0.13.21`** by **Exception, Xikaro**; Minecraft `1.20.1`, Forge `47.4.13`).
 
 Implements requirements **`4.0-08-001`** and **`UX-01`**.
 

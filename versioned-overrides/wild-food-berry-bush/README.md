@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This versioned override packages the existing TerraFirmaCraft (TFC) berry bush foraging/regrowth fix (`berry_bush_foraging_fix.js`) as a cleanly isolated, separately maintained pack-specific adjustment for **Dingaloo's NPCs in TerraFirmaGreg `0.13.21`** (developed by **DingBox Games**, based on **TerraFirmaGreg-Modern `0.13.21`** by **Exception, Xikaro**; Minecraft `1.20.1`, Forge `47.4.13`).
+This versioned override packages the existing TerraFirmaCraft (TFC) berry bush foraging/regrowth fix (`berry_bush_foraging_fix.js`) as a cleanly isolated, separately maintained pack-specific adjustment for **Dingaloo's Civilization with TerraFirmaGreg-Modern `0.13.21`** (developed by **DingBox Games**, based on **TerraFirmaGreg-Modern `0.13.21`** by **Exception, Xikaro**; Minecraft `1.20.1`, Forge `47.4.13`).
 
 In stock TFC, if a chunk was not loaded during a berry bush's `FLOWERING` month (or a bush was generated/updated in `HEALTHY`), `Lifecycle.HEALTHY.advanceTowards(FRUITING)` remains `HEALTHY` for the rest of the calendar year. This server-side KubeJS script checks loaded `BerryBushBlockEntity` instances in the 3×3 chunk neighborhood around each player every 40 ticks (2 seconds), transitions valid bushes to `FRUITING` when the current month is a fruiting month and local temperature is valid, and records `tfgForageFixHarvestedYear` in each bush's persistent BlockEntity NBT on harvest so bushes cannot be re-harvested infinitely within the same year.
 

@@ -1,6 +1,6 @@
 # FTB Xaero Compat Removal & FTB Chunks Disablement (`ftbchunks-removal`)
 
-Removes **FTB Xaero Compat** (CurseForge `1357724`, file `9387327`) from **Dingaloo's NPCs in TerraFirmaGreg `0.13.21`** so Xaero's World Map has zero FTB Chunks overlays or FTB claim buttons, while retaining **FTB Chunks (Forge)** (CurseForge `314906`, file `10218557`) for `TerraFirmaGreg-Core-Modern-0.9.34.jar` (`ServerTickHandlerMixin` unconditionally references `dev.ftb.mods.ftbchunks.api.FTBChunksAPI` at Forge `COMMON_SETUP`) and disabling FTB Chunks 100% via world config:
+Removes **FTB Xaero Compat** (CurseForge `1357724`, file `9387327`) from **Dingaloo's Civilization with TerraFirmaGreg-Modern `0.13.21`** so Xaero's World Map has zero FTB Chunks overlays or FTB claim buttons, while retaining **FTB Chunks (Forge)** (CurseForge `314906`, file `10218557`) for `TerraFirmaGreg-Core-Modern-0.9.34.jar` (`ServerTickHandlerMixin` unconditionally references `dev.ftb.mods.ftbchunks.api.FTBChunksAPI` at Forge `COMMON_SETUP`) and disabling FTB Chunks 100% via world config:
 
 - Removed: `ftbxaerocompat` (`1357724`, file `9387327`).
 - Retained (disabled via config): `ftbchunks` (`314906`, file `10218557`).

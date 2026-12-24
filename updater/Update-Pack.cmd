@@ -1,9 +1,11 @@
 <# : Batch part. PowerShell sees this block as a comment.
 @echo off
 setlocal
-title Dingaloo's NPCs in TerraFirmaGreg updater
+title Dingaloo's Civilization with TerraFirmaGreg-Modern updater
 set "DINGPACK_SELF=%~f0"
 set "DINGPACK_MODE="
+set "DINGPACK_CHANNEL="
+if /i "%~1"=="/unstable" set "DINGPACK_CHANNEL=unstable"
 if /i "%~1"=="/list" set "DINGPACK_MODE=list"
 if /i "%~1"=="/makeindex" (set "DINGPACK_MODE=makeindex" & set "DINGPACK_ZIP=%~f2")
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create([IO.File]::ReadAllText($env:DINGPACK_SELF)))"
@@ -14,12 +16,19 @@ exit /b %DINGPACK_RC%
 #>
 
 # ---------------------------------------------------------------------------
-# Dingaloo's NPCs in TerraFirmaGreg one-click updater (DingBox Games).
+# Dingaloo's Civilization with TerraFirmaGreg-Modern one-click updater
+# (Dingaloo's Mods by DingBox Games).
 # Finds the CurseForge profile, asks GitHub for the newest release of the pack
 # and updates only the files the pack itself ships. Your worlds, settings and
 # own mods are left alone; replaced files go to a backup folder, never deleted.
+# If an update fails or is cut off, the profile is put back as it was.
+# Update-FogPack.cmd /unstable  updates the Unstable profile the DingBox Launcher made, to the
+# newest release including pre-releases. Without it, that profile is left out.
 # Owner tools:  Update-Pack.cmd /list             (show the profiles it finds)
-#               Update-Pack.cmd /makeindex X.zip  (write pack-index.txt for a release)
+#               Update-Pack.cmd /makeindex X.zip  (write fogpack-index.txt for a release;
+#                                                   put the dingaloos_*.jar files next to the zip)
+# Releases attach this file as Update-FogPack.cmd: that name and fogpack-index.txt
+# are what copies already on players' PCs look for, so don't change them.
 # https://github.com/dingaloo-GR/tfg-fog-presence-pack#update-with-one-click
 # ---------------------------------------------------------------------------
 $ErrorActionPreference = 'Stop'
@@ -28,13 +37,21 @@ try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::S
 
 $Repo      = if ($env:DINGPACK_REPO) { $env:DINGPACK_REPO } else { 'dingaloo-GR/tfg-fog-presence-pack' }
 $Api       = if ($env:DINGPACK_API) { $env:DINGPACK_API } else { 'https://api.github.com' }
-$PackName  = "Dingaloo's NPCs in TerraFirmaGreg"
-$IndexName = 'pack-index.txt'             # optional release asset: lets us download only what changed
+$Unstable  = $env:DINGPACK_CHANNEL -eq 'unstable'
+$UnstableFolder = "Dingaloo's Civilization (Unstable)"   # as in the launcher (Defaults.UnstableProfileName)
+$PackName  = "Dingaloo's Civilization with TerraFirmaGreg-Modern"
+$Stamp     = "Dingaloo's Mods by DingBox Games"
+# Every name the pack has had. Profiles are found by these, so never remove one.
+$NamePatterns = @('*Dingaloo*', '*TerraFirmaGreg*Fog*Presence*')
+$IndexName  = 'fogpack-index.txt'         # release asset: lets us download only what changed
+$IndexNames = @($IndexName, 'pack-index.txt')
 $OurJar    = 'dingaloos_npcs-*.jar'
 $OurJars   = @('dingaloos_npcs-*.jar', 'dingaloos_gregtech_adjustments-*.jar', 'dingaloos_technology-*.jar', 'dingaloos_optimizations-*.jar')
+# Our own mods on CurseForge (project id -> jar name). The updater installs these itself.
+$OurProjects = @{ '1878177' = 'dingaloos_npcs-'; '1878269' = 'dingaloos_gregtech_adjustments-'; '1878224' = 'dingaloos_technology-'; '1878234' = 'dingaloos_optimizations-' }
 $Headers   = @{ 'User-Agent' = 'DingBoxPackUpdater'; 'Accept' = 'application/vnd.github+json' }
 # Paths in the profile folder that are never written, moved or deleted.
-$Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|pack-updater)/|^(options\.txt|optionsof\.txt|optionsshaders\.txt|servers\.dat)$'
+$Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|pack-updater|fogpack-updater|\.dingbox-launcher)/|^(options\.txt|optionsof\.txt|optionsshaders\.txt|servers\.dat)$'
 
 function Say([string]$Text, [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 function Done([string]$Text, [string]$Color = 'Yellow', [int]$Code = 1) { Write-Host ''; Write-Host $Text -ForegroundColor $Color; exit $Code }
@@ -52,6 +69,15 @@ function Join-Rel([string]$Root, [string]$Rel) { [IO.Path]::Combine($Root, $Rel.
 function Test-SafeRel([string]$Rel) { -not ($Rel -match '(^|/)\.\.(/|$)|:|^/|\\') }
 function Copy-To([string]$From, [string]$To) { [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($To)); [IO.File]::Copy($From, $To, $true) }
 function Move-To([string]$From, [string]$To) { [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($To)); [IO.File]::Move($From, $To) }
+# Copy beside the target first, then rename, so a cut-off copy never leaves half a file.
+function Install-File([string]$From, [string]$To) {
+    $part = "$To.dingpart"
+    Copy-To $From $part
+    if (Test-Path -LiteralPath $To -PathType Leaf) { [IO.File]::Delete($To) }
+    [IO.File]::Move($part, $To)
+}
+# True if the pack ships a jar of this one of our mods.
+function Test-ShipsJar($Ix, [string]$Prefix) { foreach ($k in $Ix.files.Keys) { if ($k -like "mods/$Prefix*.jar") { return $true } }; $false }
 
 # --- pack index: "cf project:file" lines and "file <sha256> <path under overrides/>" lines ---
 function New-Index { @{ tag = ''; version = ''; cf = @(); files = @{} } }
@@ -73,7 +99,9 @@ function Write-Index($Ix, [string]$Path) {
     $keys = [string[]]@($Ix.files.Keys); [Array]::Sort($keys, [StringComparer]::Ordinal)
     foreach ($k in $keys) { $lines.Add('file ' + $Ix.files[$k] + ' ' + $k) }
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Path))
-    [IO.File]::WriteAllLines($Path, $lines)
+    [IO.File]::WriteAllLines("$Path.dingpart", $lines)
+    if (Test-Path -LiteralPath $Path) { [IO.File]::Delete($Path) }
+    [IO.File]::Move("$Path.dingpart", $Path)
 }
 function Get-ZipIndex([string]$ZipPath) {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -112,10 +140,20 @@ function Save-FromZip([string]$ZipPath, $Wanted, [string]$Dest) {
 # --- downloads (checked against the SHA-256 GitHub publishes for each asset) ---
 function Save-Url([string]$Url, [string]$Dest, [string]$Sha) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Dest))
-    $wc = New-Object Net.WebClient
-    $wc.Headers['User-Agent'] = 'DingBoxPackUpdater'
-    try { $wc.DownloadFile($Url, $Dest) } finally { $wc.Dispose() }
-    if ($Sha -and (Get-Sha $Dest) -ne $Sha) { throw "The download of $([IO.Path]::GetFileName($Dest)) came out damaged (its checksum doesn't match)." }
+    for ($try = 1; ; $try++) {
+        try {
+            $wc = New-Object Net.WebClient
+            $wc.Headers['User-Agent'] = 'DingBoxPackUpdater'
+            try { $wc.DownloadFile($Url, $Dest) } finally { $wc.Dispose() }
+            if ($Sha -and (Get-Sha $Dest) -ne $Sha) { throw "The download of $([IO.Path]::GetFileName($Dest)) came out damaged (its checksum doesn't match)." }
+            return
+        } catch {
+            if (Test-Path -LiteralPath $Dest) { [IO.File]::Delete($Dest) }
+            if ($try -ge 3) { throw }
+            Say '  The download was interrupted. Trying again...' 'Yellow'
+            Start-Sleep -Seconds (3 * $try)
+        }
+    }
 }
 function Get-PackZip {
     if (-not $zipAsset) { throw 'The newest release has no pack .zip attached. Tell Dingaloo.' }
@@ -130,6 +168,32 @@ function Get-PackZip {
     $p
 }
 
+# --- undo: puts a profile back if an update failed or was cut off (power cut, closed window) ---
+# in-progress.txt holds the backup folder, then "add|replace|remove <path>" for each file. It exists
+# only while files are being changed. Returns $true if everything could be put back.
+function Undo-Update([string]$Inst, [string]$Journal) {
+    $lines = [IO.File]::ReadAllLines($Journal)
+    if (-not $lines -or $lines[-1] -ne 'end') { [IO.File]::Delete($Journal); return $true }   # cut off before any file was touched
+    $from = Join-Path (Join-Path $Inst 'pack-updater') $lines[0]
+    $ok = $true
+    foreach ($l in $lines) {
+        if ($l -notmatch '^(add|replace|remove) (.+)$') { continue }
+        $act = $Matches[1]; $rel = $Matches[2]
+        if ($rel -match $Protected -or -not (Test-SafeRel $rel)) { continue }
+        $path = Join-Rel $Inst $rel; $saved = Join-Rel $from $rel
+        try {
+            if (Test-Path -LiteralPath "$path.dingpart") { [IO.File]::Delete("$path.dingpart") }
+            if ($act -eq 'add') { if (Test-Path -LiteralPath $path -PathType Leaf) { [IO.File]::Delete($path) } }
+            elseif (Test-Path -LiteralPath $saved -PathType Leaf) {
+                if (Test-Path -LiteralPath $path -PathType Leaf) { [IO.File]::Delete($path) }
+                Move-To $saved $path
+            }
+        } catch { $ok = $false }
+    }
+    if ($ok) { [IO.File]::Delete($Journal) }
+    $ok
+}
+
 # --- finding the CurseForge profile ---
 function Get-InstanceRoots {
     if ($env:DINGPACK_INSTANCES) { return @($env:DINGPACK_INSTANCES) }   # testing: look only here
@@ -141,6 +205,11 @@ function Get-InstanceRoots {
         if ($root) { $roots += (Join-Path $root 'Instances') }
     } catch {}
     @($roots + (Join-Path $env:USERPROFILE 'curseforge\minecraft\Instances')) | Select-Object -Unique
+}
+# The Unstable channel's profile: the launcher writes the channel into its state file.
+function Test-UnstableProfile([string]$Dir) {
+    if ((Split-Path $Dir -Leaf) -eq $UnstableFolder) { return $true }
+    try { return (Get-Content -LiteralPath (Join-Path $Dir '.dingbox-launcher\state.json') -Raw -ErrorAction Stop | ConvertFrom-Json).channel -eq 'unstable' } catch { return $false }
 }
 function Read-Profile([string]$Dir) {
     $info = $null
@@ -181,11 +250,16 @@ function Find-Profiles {
         if ($seen[$d] -or -not (Test-Path -LiteralPath $d -PathType Container)) { continue }
         $seen[$d] = $true
         $p = Read-Profile $d
-        if ($p.Jars -or $p.Name -like '*Dingaloo*' -or $p.PackName -like '*Dingaloo*') { $p }
+        $known = [bool]$p.AllOurJars
+        foreach ($n in $NamePatterns) { if ($p.Name -like $n -or $p.PackName -like $n -or (Split-Path $d -Leaf) -like $n) { $known = $true } }
+        if ($known) { $p }
     }
 }
 function Select-Profile {
-    $found = @(Find-Profiles)
+    $all = @(Find-Profiles)
+    $found = @($all | Where-Object { (Test-UnstableProfile $_.Dir) -eq $Unstable })
+    if ($Unstable -and $found.Count -eq 0) { Done "I found no Unstable profile. Open the DingBox Launcher once with the Unstable channel: it makes one.`nYour other profiles stay on the Stable version. Nothing was changed." }
+    if ($found.Count -eq 0 -and $all.Count -gt 0) { Done "I only found the Unstable profile. Update it with the DingBox Launcher, or run me with /unstable.`nNothing was changed." }
     if ($found.Count -eq 1) { return $found[0] }
     if ($found.Count -gt 1) {
         Say "I found more than one profile that looks like ${PackName}:" 'White'
@@ -245,6 +319,8 @@ function Get-CurseForgeChanges($Info, $Old, $New, [string]$Dir) {
     if ($Info -and $Info.installedAddons) { foreach ($a in $Info.installedAddons) { $has['' + $a.addonID] = $a } }
     if ($was.Count -eq 0 -and $has.Count -eq 0) { return -1 }
     foreach ($c in $New.cf) { $k, $v = $c -split ':'; $want[$k] = $v }
+    # Our own mods come from the release itself, so they don't need the CurseForge app.
+    foreach ($k in $OurProjects.Keys) { if (Test-ShipsJar $New $OurProjects[$k]) { $was.Remove($k); $want.Remove($k) } }
     $n = 0
     foreach ($k in $want.Keys) {
         $installedId = [string]$has[$k].installedFile.id
@@ -261,6 +337,15 @@ function Get-CurseForgeChanges($Info, $Old, $New, [string]$Dir) {
         $n++
     }
     $n
+}
+# Stable: the "latest" release, which is never a pre-release. Unstable: the highest version, pre-release or not.
+function Get-NewestRelease {
+    if (-not $Unstable) { return Invoke-RestMethod -Uri "$Api/repos/$Repo/releases/latest" -Headers $Headers -TimeoutSec 30 }
+    $list = Invoke-RestMethod -Uri "$Api/repos/$Repo/releases?per_page=30" -Headers $Headers -TimeoutSec 30
+    $best = $list | Where-Object { -not $_.draft -and $_.tag_name -match '^v?\d+(\.\d+){1,3}$' -and @($_.assets | Where-Object { $IndexNames -contains $_.name }) } |
+        Sort-Object { [version]($_.tag_name -replace '^v', '') } | Select-Object -Last 1
+    if (-not $best) { throw 'GitHub lists no release I can use.' }
+    $best
 }
 function Show-Notes([string]$Body) {
     $lines = @()
@@ -280,18 +365,27 @@ function Show-List([string]$Title, $Items, [string]$Color = 'Gray') {
 
 # =========================== main ===========================
 $tmp = Join-Path $env:TEMP ('dingpack-update-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
-$applying = $false; $backup = ''
+$applying = $false; $updated = $false; $backup = ''
 try {
     Write-Host ''
-    Say "  $PackName updater (DingBox Games)" 'Cyan'
+    Say "  $PackName updater" 'Cyan'
     Say '  ------------------------------------------------' 'Cyan'
+    Say "  $Stamp" 'DarkGray'
+    if ($Unstable) { Say '  Unstable channel: the newest version, test versions included' 'Yellow' }
     Write-Host ''
 
     if ($env:DINGPACK_MODE -eq 'makeindex') {
         $ix = Get-ZipIndex $env:DINGPACK_ZIP
+        # The CurseForge zip lists our own mods by id only: take their jars from next to the zip.
+        foreach ($pat in $OurJars) {
+            if (Test-ShipsJar $ix ($pat -replace '\*\.jar$', '')) { continue }
+            $jar = @(Get-ChildItem -LiteralPath (Split-Path $env:DINGPACK_ZIP) -Filter $pat -File)
+            if ($jar.Count -ne 1) { throw "Put exactly one $pat next to the zip (found $($jar.Count))." }
+            $ix.files['mods/' + $jar[0].Name] = Get-Sha $jar[0].FullName
+        }
         $out = Join-Path (Split-Path $env:DINGPACK_ZIP) $IndexName
         Write-Index $ix $out
-        Done ("Wrote $out ($($ix.files.Count) files, $($ix.cf.Count) CurseForge mods).`nAttach it to the release next to the zip.") 'Green' 0
+        Done ("Wrote $out ($($ix.files.Count) files, $($ix.cf.Count) CurseForge mods).`nAttach it to the release with the zip, the four dingaloos_*.jar files and Update-FogPack.cmd.") 'Green' 0
     }
     if ($env:DINGPACK_MODE -eq 'list') {
         Say 'Looking in:'; Get-InstanceRoots | ForEach-Object { Say "  $_" 'DarkGray' }
@@ -306,7 +400,11 @@ try {
     $stateDir  = Join-Path $inst 'pack-updater'
     $stateFile = Join-Path $stateDir 'installed.txt'
     $old = $null
-    if (Test-Path -LiteralPath $stateFile) { $old = Read-Index $stateFile }
+    $journal = Join-Path $stateDir 'in-progress.txt'
+    # Copies of this updater from before the rename kept their record in fogpack-updater.
+    foreach ($f in $stateFile, (Join-Path $inst 'fogpack-updater\installed.txt')) {
+        if (-not $old -and (Test-Path -LiteralPath $f)) { $old = Read-Index $f }
+    }
     Say "Your profile: $($prof.Name)" 'White'
     Say "  $inst" 'DarkGray'
     Say ("  Dingaloo's NPCs: " + $(if ($prof.Jars) { ($prof.Jars | ForEach-Object { Get-JarVersion $_ }) -join ', ' } else { 'not installed' }))
@@ -316,10 +414,16 @@ try {
     # 2. Not while the game is running.
     Assert-GameClosed $inst
 
+    if (Test-Path -LiteralPath $journal) {
+        Say 'The last update was cut off before it finished. Putting your files back first...' 'Yellow'
+        if (-not (Undo-Update $inst $journal)) { throw "Some files are locked, so I couldn't put them all back. Restart your PC and run me again." }
+        $prof = Read-Profile $inst
+    }
+
     # 3. What's the newest release?
     Write-Host ''
     Say 'Checking GitHub for the newest version...'
-    try { $rel = Invoke-RestMethod -Uri "$Api/repos/$Repo/releases/latest" -Headers $Headers -TimeoutSec 30 }
+    try { $rel = Get-NewestRelease }
     catch {
         Done ("I couldn't reach GitHub to check for updates.`n" +
               "Check that you're online, wait a minute and run me again. Nothing was changed.`n" +
@@ -328,18 +432,28 @@ try {
     $tag = [string]$rel.tag_name
     $latestVersion = $tag -replace '^v', ''
     $assets = @{}; foreach ($a in $rel.assets) { $assets[$a.name] = $a }
-    $zipAsset = @($rel.assets | Where-Object { $_.name -like '*.zip' })[0]
+    # The player pack only: releases also carry a server pack and script bundles.
+    $zipAsset = @($rel.assets | Where-Object { $_.name -like '*.zip' -and $_.name -notmatch 'server|^kubejs-' })[0]
+    $zipUrl = if ($zipAsset) { $zipAsset.browser_download_url } else { [string]$rel.html_url }
     Say "  Newest version: $latestVersion"
 
     if ($old -and $old.tag -eq $tag) { $new = $old }
-    elseif ($assets[$IndexName]) {
-        $f = Join-Path $tmp $IndexName
-        Save-Url $assets[$IndexName].browser_download_url $f (Get-AssetSha $assets[$IndexName])
-        $new = Read-Index $f
-    } else {
-        $z = Get-PackZip
-        Say 'Reading the pack (this takes a minute)...'
-        $new = Get-ZipIndex $z
+    else {
+        $ixAsset = @($IndexNames | Where-Object { $assets[$_] } | ForEach-Object { $assets[$_] })[0]
+        if ($ixAsset) {
+            $f = Join-Path $tmp $ixAsset.name
+            Save-Url $ixAsset.browser_download_url $f (Get-AssetSha $ixAsset)
+            $new = Read-Index $f
+        } else {
+            $z = Get-PackZip
+            Say 'Reading the pack (this takes a minute)...'
+            $new = Get-ZipIndex $z
+        }
+        foreach ($pat in $OurJars) {   # an index without our own jars: take them from the release
+            if (Test-ShipsJar $new ($pat -replace '\*\.jar$', '')) { continue }
+            $a = @($rel.assets | Where-Object { $_.name -like $pat -and (Get-AssetSha $_) })[0]
+            if ($a) { $new.files['mods/' + $a.name] = Get-AssetSha $a }
+        }
     }
     $new.tag = $tag
 
@@ -351,13 +465,13 @@ try {
         else { Say "The new version ($latestVersion) adds, removes or updates $cf of the pack's CurseForge mods." 'Yellow' }
         Say 'Those have to be installed by the CurseForge app itself, so I won''t update this profile halfway.' 'Yellow'
         Say 'Nothing was changed. Do this instead (about 5 minutes):' 'White'
-        Say "  1. Download the new pack: $($zipAsset.browser_download_url)"
+        Say "  1. Download the new pack: $zipUrl"
         Say "  2. In CurseForge go to Minecraft, click 'Create Custom Profile', then"
         Say "     'import a previously exported profile', and pick that zip."
         Say "  3. Open your OLD profile's folder (right-click it -> Open Folder) and copy"
         Say "     'saves', 'xaero' and 'options.txt' into the NEW profile's folder."
         Say '  4. Play the new profile. Next time, run me again and pick the new one.'
-        if ((Read-Host "`nType y and press Enter to open the download now (or just press Enter)") -match '^\s*y') { Start-Process $zipAsset.browser_download_url }
+        if ((Read-Host "`nType y and press Enter to open the download now (or just press Enter)") -match '^\s*y') { Start-Process $zipUrl }
         exit 1
     }
 
@@ -386,7 +500,8 @@ try {
             # first run (no record of the last update): only mods are updated, settings are left alone
         } elseif ($disk) {
             $isOurJar = $false
-            foreach ($pat in $OurJars) { if ($rp -like "mods/$pat") { $isOurJar = $true; break } }
+            # an old copy of a mod the pack still ships under another version; never the only copy
+            foreach ($pat in $OurJars) { if ($rp -like "mods/$pat" -and (Test-ShipsJar $new ($pat -replace '\*\.jar$', ''))) { $isOurJar = $true; break } }
             if ($isOurJar -or ($was -and $disk -eq $was)) { $act = 'remove' }   # the pack dropped or re-versioned it
         }
         if ($act) { $todo.Add([pscustomobject]@{ Rel = $rp; Action = $act; Sha = $want }) }
@@ -419,15 +534,20 @@ try {
     $stamp  = Get-Date -Format 'yyyy-MM-dd HH.mm.ss'
     $backup = Join-Path $stateDir "backup $stamp"
     $keptDir = Join-Path $stateDir "pack settings not applied $stamp"
+    # Write down the plan first, so a cut-off update can be undone next time.
+    [void][IO.Directory]::CreateDirectory($stateDir)
+    $plan = @("backup $stamp") + @($todo | Where-Object { $_.Action -ne 'keep' } | ForEach-Object { "$($_.Action) $($_.Rel)" }) + 'end'
+    [IO.File]::WriteAllLines($journal, [string[]]$plan)
     $applying = $true
     foreach ($t in $todo) {
         $path = Join-Rel $inst $t.Rel
         if ($t.Action -eq 'keep') { Copy-To (Join-Rel $stage $t.Rel) (Join-Rel $keptDir $t.Rel); continue }
         if (Test-Path -LiteralPath $path -PathType Leaf) { Move-To $path (Join-Rel $backup $t.Rel) }
-        if ($t.Action -ne 'remove') { Copy-To (Join-Rel $stage $t.Rel) $path }
+        if ($t.Action -ne 'remove') { Install-File (Join-Rel $stage $t.Rel) $path }
     }
+    [IO.File]::Delete($journal)   # every file is in place
+    $applying = $false; $updated = $true
     Write-Index $new $stateFile
-    $applying = $false
 
     # 8. Tell him what happened.
     $gone  = @($todo | Where-Object { $_.Rel -like "mods/$OurJar" -and $_.Action -ne 'add' } | ForEach-Object { Get-JarVersion ($_.Rel -replace '^mods/') })
@@ -452,7 +572,13 @@ try {
     Write-Host ''
     Write-Host 'Something went wrong, so I stopped:' -ForegroundColor Red
     Write-Host ('  ' + $_.Exception.Message) -ForegroundColor Red
-    if ($applying) { Write-Host "  The update was only partly done. Files it replaced are in: $backup" -ForegroundColor Yellow }
+    if ($applying) {
+        $undone = $false
+        try { $undone = Undo-Update $inst $journal } catch {}
+        if ($undone) { Write-Host '  I put your files back as they were, so the profile still works on the old version.' -ForegroundColor Yellow }
+        else { Write-Host "  Some files are locked, so I couldn't put them all back yet. Restart your PC and run me again to finish.`n  The old files are in: $backup" -ForegroundColor Yellow }
+    }
+    elseif ($updated) { Write-Host '  The new files are in place. Run me once more to finish.' }
     else { Write-Host '  Nothing in your profile was changed.' }
     Write-Host '  Run me again in a minute. If it keeps happening, send Dingaloo a screenshot of this window.'
     exit 1

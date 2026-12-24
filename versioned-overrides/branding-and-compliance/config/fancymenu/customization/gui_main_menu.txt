@@ -1421,7 +1421,7 @@ element {
 
 element {
   interactable = false
-  source = |||%n%&fDingaloo's Mods and Adjustments&r%n%&7Developed by DingBox Games&r%n%|||
+  source = Dingaloo's Mods by DingBox Games
   source_mode = direct
   shadow = true
   scale = 0.8

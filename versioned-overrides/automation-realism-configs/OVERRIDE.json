@@ -5,7 +5,7 @@
   "slice": "feat/automation-realism-configs",
   "status": "staged-ready",
   "targetModpack": {
-    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "name": "Dingaloo's Civilization with TerraFirmaGreg-Modern",
     "author": "DingBox Games",
     "version": "0.13.21",
     "basePack": "TerraFirmaGreg-Modern 0.13.21",

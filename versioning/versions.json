@@ -1,9 +1,15 @@
 {
   "schema_version": 1,
   "pack_id": "dingaloos-npcs-tfg",
-  "pack_name": "Dingaloo's NPCs in TerraFirmaGreg",
+  "pack_name": "Dingaloo's Civilization with TerraFirmaGreg-Modern",
+  "legacy_pack_names": [
+    "Dingaloo's Civilization",
+    "Dingaloo's NPCs in TerraFirmaGreg",
+    "Dingaloo's NPCs in TerraFirmGreg",
+    "TerraFirmaGreg: Modern - Fog & Presence"
+  ],
   "milestone": "6.0",
-  "release_channel": "pre-alpha",
+  "release_channel": "alpha",
   "upstream": {
     "modpack": "TerraFirmaGreg-Modern",
     "modpack_version": "0.13.21",
@@ -40,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.15",
+      "version": "1.0.16",
       "branch": "main",
-      "commit_sha": "e531b3e7",
-      "content_sha256": "cd2a901b5630be97e89eff2b8d87e30b954b6a7ee0e2f62dffa747a5240057f2",
+      "commit_sha": "0c25f595",
+      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -66,10 +72,10 @@
     "dingaloos-gregtech-adjustments": {
       "repo": "dingaloos-gregtech-adjustments",
       "mod_id": "dingaloos_gregtech_adjustments",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "branch": "main",
-      "commit_sha": "dc46636",
-      "content_sha256": "529bf4c60d1e69decf2b52c509136f8ff9b5728ff9b6207933e5410f34db09c6",
+      "commit_sha": "4e384fdd",
+      "content_sha256": "bd09ae7c334a7bbebee5265a5b5409dd769c3bc5812bd0cc9eac9c0238de31c6",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -79,10 +85,10 @@
     "dingaloos-optimizations": {
       "repo": "dingaloos-optimizations",
       "mod_id": "dingaloos_optimizations",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "branch": "main",
-      "commit_sha": "eeeae9d9",
-      "content_sha256": "335f3298a2dcb1d58bc1db920c010e07a5624f475ff2d02d72c1ab1e8c418378",
+      "commit_sha": "cf90dfd1",
+      "content_sha256": "704fb0c47517b30c2ce3e4ec6a9982b0860aec6683edda21651980022995148b",
       "role": "CLIENT_OPTIONAL_IGNORE_VERSION",
       "required_on_server": false,
       "required_on_client": false,
@@ -92,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.0.20",
-      "client_bundle_version": "1.0.20",
-      "server_bundle_version": "1.0.20",
-      "launcher_version": "1.1.10",
-      "launcher_sha256": "69665596fa65a71dce9060a717ebb403bb9a8b35e185d5ae998dbeac32fc230c",
+      "version": "1.1.0",
+      "client_bundle_version": "1.1.0",
+      "server_bundle_version": "1.1.0",
+      "launcher_version": "1.1.12",
+      "launcher_sha256": "0d07528b47cf4155eb41f5974082bf487d1671ec99a55be0c92d21a5bfb1fafa",
       "branch": "main",
-      "commit_sha": "ba797af",
-      "content_sha256": "cd2a901b5630be97e89eff2b8d87e30b954b6a7ee0e2f62dffa747a5240057f2",
+      "commit_sha": "e5d332a",
+      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -303,7 +309,7 @@
       "commit_sha": "6c48463a",
       "content_sha256": "3fede6d952b337cbaf76ee9a93a0940a26813edccc33ae103d376520eaedb54e",
       "allocated_at_utc": "2026-12-19T14:39:00Z",
-      "reason": "Pack v1.0.12 / CF v1.0.7 release: 17 NPC fixes & features — player-job pinning against autoEmploy (#1), nested TFC shapeless crafting & grain threshing (#2), all knapping types rock/clay/fire_clay/leather/flint (#3), CharcoalForge & all lightable blocks verification (#4), Firmalife drying mat/string ticksLeft readiness (#5), multi-NPC shared-input chest reservations (#6), daily morning stow of all unneeded items (#7), downed/bleed-out persistence & no downed regen (#8), immediate bed-claim for exhausted no-bed settlers (#9), Quarry ore-anchor & tunnel mine support beams (#10), Guild Leader watch-action-X-times subordinate teaching (#11), role-scoped low-food withdrawal & vinegar barrel re-seal (#12), Crucible/BlastFurnace/CharcoalForge/Bloomery/Oven MetalReadiness (#13), ServeAdapter pot jar/bowl scooping (#14), industrial Create/GTCEu/Ad Astra MachineReadiness (#15), autonomous Fishing (#16), and Water Barrel Hauling / Rainwater Fillup Area Barrel-Swap (#17)"
+      "reason": "Pack v1.0.12 / CF v1.0.7 release: 17 NPC fixes & features \u2014 player-job pinning against autoEmploy (#1), nested TFC shapeless crafting & grain threshing (#2), all knapping types rock/clay/fire_clay/leather/flint (#3), CharcoalForge & all lightable blocks verification (#4), Firmalife drying mat/string ticksLeft readiness (#5), multi-NPC shared-input chest reservations (#6), daily morning stow of all unneeded items (#7), downed/bleed-out persistence & no downed regen (#8), immediate bed-claim for exhausted no-bed settlers (#9), Quarry ore-anchor & tunnel mine support beams (#10), Guild Leader watch-action-X-times subordinate teaching (#11), role-scoped low-food withdrawal & vinegar barrel re-seal (#12), Crucible/BlastFurnace/CharcoalForge/Bloomery/Oven MetalReadiness (#13), ServeAdapter pot jar/bowl scooping (#14), industrial Create/GTCEu/Ad Astra MachineReadiness (#15), autonomous Fishing (#16), and Water Barrel Hauling / Rainwater Fillup Area Barrel-Swap (#17)"
     },
     {
       "component": "dingaloos-gregtech-adjustments",
@@ -484,6 +490,42 @@
       "content_sha256": "cd2a901b5630be97e89eff2b8d87e30b954b6a7ee0e2f62dffa747a5240057f2",
       "allocated_at_utc": "2026-12-23T01:45:00Z",
       "reason": "Pack v1.0.20 (Launcher v1.1.10) release: dingaloos-npcs v1.0.15 (e531b3e7)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.16",
+      "branch": "main",
+      "commit_sha": "0c25f595",
+      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
+      "allocated_at_utc": "2026-12-24T14:26:52Z",
+      "reason": "Pack v1.1.0 (6.1)"
+    },
+    {
+      "component": "dingaloos-gregtech-adjustments",
+      "version": "1.0.5",
+      "branch": "main",
+      "commit_sha": "4e384fdd",
+      "content_sha256": "bd09ae7c334a7bbebee5265a5b5409dd769c3bc5812bd0cc9eac9c0238de31c6",
+      "allocated_at_utc": "2026-12-24T14:26:52Z",
+      "reason": "Pack v1.1.0 (6.1)"
+    },
+    {
+      "component": "dingaloos-optimizations",
+      "version": "1.0.4",
+      "branch": "main",
+      "commit_sha": "cf90dfd1",
+      "content_sha256": "704fb0c47517b30c2ce3e4ec6a9982b0860aec6683edda21651980022995148b",
+      "allocated_at_utc": "2026-12-24T14:26:52Z",
+      "reason": "Pack v1.1.0 (6.1)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.1.0",
+      "branch": "main",
+      "commit_sha": "e5d332a",
+      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
+      "allocated_at_utc": "2026-12-24T14:26:52Z",
+      "reason": "Pack v1.1.0 (6.1)"
     }
   ]
 }

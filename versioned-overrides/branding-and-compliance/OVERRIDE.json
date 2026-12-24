@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "branding-and-compliance",
-  "name": "BRD-01 Main Menu Two-Line Attribution Override",
+  "name": "BRD-01 Menu and Loading Screen Attribution Stamp",
   "slice": "P0-COMPLIANCE-BRD01",
   "status": "staged-ready",
   "targetModpack": {
-    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "name": "Dingaloo's Civilization with TerraFirmaGreg-Modern",
     "author": "DingBox Games",
     "version": "0.13.21",
     "basePack": "TerraFirmaGreg-Modern 0.13.21",
@@ -15,30 +15,82 @@
     "loaderVersion": "47.4.13"
   },
   "policy": {
-    "requirement": "BRD-01",
+    "requirement": "BRD-01, 6.1 E2",
     "preserveUpstreamTfgMenusLoadingLogosCredits": true,
     "attributionLines": [
-      "Dingaloo's Mods and Adjustments",
-      "Developed by DingBox Games"
+      "Dingaloo's Mods by DingBox Games"
     ],
     "noLongDash": true,
     "noLinksAdsOrCtas": true,
     "anchorPoint": "bottom-right",
-    "interactable": false
+    "interactable": false,
+    "displayTitle": "Dingaloo's Civilization with TerraFirmaGreg-Modern",
+    "stampedScreens": [
+      "title_screen",
+      "drippy_loading_overlay",
+      "level_loading_screen",
+      "receiving_level_screen",
+      "connect_screen",
+      "progress_screen",
+      "generic_dirt_message_screen",
+      "disconnected_screen"
+    ]
   },
   "patchedFiles": [
     {
+      "targetDeploymentPath": "config/fancymenu/customizablemenus.txt",
+      "upstreamSha256": "F2874636C89AEB8C1942A4B5B3B6DDE515E88CD37862F0A0A463AC06EA0DB505",
+      "patchedSha256": "E12F1D546C3EA50C6834456B1356E671171BA29B0D08F21F7187C1D60C659F60"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/dingbox_stamp_connect_screen.txt",
+      "upstreamSha256": null,
+      "patchedSha256": "82262B3DED439615593CFD4189E89A627093927B204C937268CB31049D8E20DF"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/dingbox_stamp_disconnected_screen.txt",
+      "upstreamSha256": null,
+      "patchedSha256": "3C49FC4AA1DA2FBFEF893929683EB74D495F0C5DAB73AE4562AC6756A7C8A64F"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/dingbox_stamp_generic_dirt_message_screen.txt",
+      "upstreamSha256": null,
+      "patchedSha256": "AB986C9DE8AECCADD4E3596A51F35B9807DD229C3D8A8A9D9094F9133F970E8C"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/dingbox_stamp_level_loading_screen.txt",
+      "upstreamSha256": null,
+      "patchedSha256": "7CB061BC63AFF02931B5A90B25DE851B4CB7439910C3FBC716DE9E084C8384B6"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/dingbox_stamp_progress_screen.txt",
+      "upstreamSha256": null,
+      "patchedSha256": "D1289F1C107978733C05DF077B131F78BDF7A0EDBBA97F9A713CF7811F4DB576"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/dingbox_stamp_receiving_level_screen.txt",
+      "upstreamSha256": null,
+      "patchedSha256": "0B33A4E226DAF7A0BE319D2842A8F88EAD4344EA3BE6BF2D5B25BB9B1760BBD8"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/customization/gui_loading_screen.txt",
+      "upstreamSha256": "C785A0FBCE4CAFA0D8C4FD379CF11D525091AE5A80B163CBD6AB9FC360DBD421",
+      "patchedSha256": "E1F5622E7F31738D8C2F2F8DEC201ADF2FDAF5E8AFB99FCD4D6ECC0B69C06998"
+    },
+    {
       "targetDeploymentPath": "config/fancymenu/customization/gui_main_menu.txt",
       "upstreamSha256": "E7FBDE1BE731A01F0FC29852B15C517C4E849948E336651BF701CE1D29B372EC",
-      "patchedSha256": "F2BD0CA5887EE8C067911E495C2BEBE4DCC71ABC469B324CABE7228D3A6FCC44"
+      "patchedSha256": "7EA15392A58B7FD59FDF240DC015B120558333C1B8CF62B5A581AA33B76DBBB0"
     },
     {
       "targetDeploymentPath": "config/fancymenu/customization/gui_main_menu_beneath.txt",
       "upstreamSha256": "2B290F2E0D5B226ABBB3F86DC43D6C3A67CD1663125559591995CF2241A77AC7",
-      "patchedSha256": "2BF99D36FFD6EF4C0BC0049ACBD4791B0D3310C6B724791D35896E5379CB6E97"
+      "patchedSha256": "30647408763C9BE2B2AD633654C5535FEF7C66736EF16CC702FB84E88128D025"
     }
   ],
   "rollbackSteps": [
-    "Restore stock config/fancymenu/customization/gui_main_menu.txt and gui_main_menu_beneath.txt from TerraFirmaGreg-Modern 0.13.21."
-  ]
+    "Restore stock gui_main_menu.txt, gui_main_menu_beneath.txt and gui_loading_screen.txt (config/fancymenu/customization/) and config/fancymenu/customizablemenus.txt from TerraFirmaGreg-Modern 0.13.21.",
+    "Delete config/fancymenu/customization/dingbox_stamp_*.txt."
+  ],
+  "hashNote": "patchedSha256 is the SHA-256 of the file with LF line endings, as shipped in the pack."
 }

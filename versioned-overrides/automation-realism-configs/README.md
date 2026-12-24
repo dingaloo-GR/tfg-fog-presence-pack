@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Adds two server-side automation realism config overrides for **Dingaloo's NPCs in TerraFirmaGreg `0.13.21`** (based on **TerraFirmaGreg-Modern `0.13.21`**; Minecraft `1.20.1`, Forge `47.4.13`), preserving all other upstream TFG defaults verbatim.
+Adds two server-side automation realism config overrides for **Dingaloo's Civilization with TerraFirmaGreg-Modern `0.13.21`** (based on **TerraFirmaGreg-Modern `0.13.21`**; Minecraft `1.20.1`, Forge `47.4.13`), preserving all other upstream TFG defaults verbatim.
 
 ## Included Overrides
 

@@ -1,6 +1,6 @@
 # Versioning & Client/Server Compatibility Policy (`VER-01` & `VER-02`)
 
-This document defines the canonical versioning and compatibility contract for **Dingaloo's NPCs in TerraFirmaGreg** (developed by **DingBox Games**).
+This document defines the canonical versioning and compatibility contract for **Dingaloo's Civilization with TerraFirmaGreg-Modern** (developed by **DingBox Games**).
 
 ---
 
@@ -90,16 +90,26 @@ python versioning/allocate_version.py bump dingaloos-npcs \
 
 ## 5. Unified Modpack Release Tagging & Independent Per-Mod JAR Policy (Starting `v1.0.14`)
 
-Starting with **`v1.0.14`**, every release follows two strict rules:
+Starting with **`v1.0.14`**, every release follows these strict rules:
 
 1. **Unified high-level modpack version everywhere:**
-   - GitHub Release tag (`v1.0.14`), GitHub Release title (`Dingaloo's Civilization v1.0.14`), `pack-manifest.json` (`packVersion: "1.0.14"`), `versioning/versions.json` (`components.modpack.version`, `client_bundle_version`, `server_bundle_version`), `DingBoxLauncher` UI, and CurseForge Client + Linked Server Pack (`1.0.14`) MUST all carry the exact same version string.
-   - Do **not** overwrite the legacy `v1.0` GitHub Release for ongoing releases; publish a real immutable GitHub Release tagged `v<pack_version>` (e.g., `v1.0.14`, `v1.0.15`, ...) marked as **Latest**.
+   - GitHub Release tag (`v1.0.14`), GitHub Release title (`<pack_name> v1.0.14`), `pack-manifest.json` (`packVersion: "1.0.14"`), `versioning/versions.json` (`components.modpack.version`, `client_bundle_version`, `server_bundle_version`), `DingBoxLauncher` UI, and CurseForge Client + Linked Server Pack (`1.0.14`) MUST all carry the exact same version string.
+   - Do **not** overwrite the legacy `v1.0` GitHub Release for ongoing releases; publish a real immutable GitHub Release tagged `v<pack_version>` (e.g., `v1.0.14`, `v1.0.15`, ...). From `v1.1.0` on it is published as a **pre-release** and becomes **Latest** only once the stable server runs it (`RELEASE_CHANNELS.md` in the workspace root, R7).
    - `DingBoxLauncher` (`v1.1.4+`) resolves `https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/latest/download/pack-manifest.json` (and also supports GitHub's `/releases/latest` API), automatically following each new versioned tag.
 2. **Independent per-mod JAR versioning:**
    - Each of the 4 first-party mods (`dingaloos-npcs`, `dingaloos-gregtech-adjustments`, `dingaloos-technology`, `dingaloos-optimizations`) owns its own independent version in `versioning/versions.json` and its repo's `gradle.properties` (`mod_version`).
    - A mod's version only increments when that mod's code/assets actually change. Unchanged mods keep their existing version and JAR filename.
    - Both `DingBoxLauncher` (`v1.1.4+`) and `updater/Update-Pack.cmd` automatically remove/backup older versioned JARs matching any of the 4 first-party prefixes (`dingaloos_npcs-*.jar`, `dingaloos_gregtech_adjustments-*.jar`, `dingaloos_technology-*.jar`, `dingaloos_optimizations-*.jar`) when installing a newly versioned JAR, preventing duplicate JARs in `mods/`.
+
+3. **Every release attaches the updater files, and every channel matches (from 6.1):**
+   - Copies of the one-click updater on players' PCs look in the **latest** release for `fogpack-index.txt`, the player pack zip and the first-party JARs, and the README links to `Update-FogPack.cmd` there. Releases `v1.0.14` to `v1.0.17` had none of the updater files and no player pack zip, so the updater could not work with them.
+   - Put everything to attach in one folder and run the check. It must end with `READY`:
+     ```bash
+     python versioning/check_release_channels.py --release-dir <folder> --stage --published <existing tags>
+     ```
+   - The scripts in `release/` do all of this in order; see [`docs/RELEASE_RUNBOOK.md`](../docs/RELEASE_RUNBOOK.md).
+   - Attach **all four** first-party JARs, also the unchanged ones.
+   - The pack was renamed in 6.1. `pack_name` in `versions.json` is the display title and `legacy_pack_names` lists the older ones. `pack_id`, artifact prefixes, project ids and folder names did not change. Never remove a legacy name: the updater and launcher find existing profiles by them.
 
 ### One-Time `v1.0` Bridge Step (During `v1.0.14` Rollout Only)
 
@@ -109,4 +119,4 @@ Because historical releases prior to `v1.0.14` overwrote the `v1.0` GitHub Relea
 2. **One-time bridge:** Upload `DingBoxLauncher.exe` (`v1.1.4`) and the `v1.0.14` `pack-manifest.json` onto the legacy `v1.0` GitHub Release **once**.
    - Existing `v1.1.3` users already default to `/releases/latest/download/pack-manifest.json` and will pick up `v1.0.14` + OTA self-update to `v1.1.4` directly.
    - Any user whose `settings.json` was manually pinned to `/releases/download/v1.0/pack-manifest.json` will OTA self-update to `v1.1.4` via the bridge, and `v1.1.4` (`SettingsStore.Load()`) automatically migrates their saved URL to `/releases/latest/download/pack-manifest.json`.
-3. Starting with `v1.0.15` onward, never touch the legacy `v1.0` release again — only publish `v<pack_version>` as Latest.
+3. Starting with `v1.0.15` onward, never touch the legacy `v1.0` release again — only publish `v<pack_version>` (from `v1.1.0` on as a pre-release first, see above).

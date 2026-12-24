@@ -1,11 +1,11 @@
-Dingaloo's NPCs in TerraFirmaGreg — Modpack Repository License & Attribution Notice
+Dingaloo's Civilization with TerraFirmaGreg-Modern — Modpack Repository License & Attribution Notice
 Copyright (c) 2026 DingBox Games
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
 1. First-Party & Derivative Modpack Scope
 -----------------------------------------
-"Dingaloo's NPCs in TerraFirmaGreg" is an unofficial derivative modpack developed by
+"Dingaloo's Civilization with TerraFirmaGreg-Modern" is an unofficial derivative modpack developed by
 DingBox Games for Minecraft 1.20.1 (Forge 47.4.13), built upon TerraFirmaGreg-Modern 0.13.21.
 
 - First-party companion mods (`dingaloos_npcs`, `dingaloos_technology`,
@@ -14,6 +14,7 @@ DingBox Games for Minecraft 1.20.1 (Forge 47.4.13), built upon TerraFirmaGreg-Mo
   `versioned-overrides/dingaloo-quests/`, `versioned-overrides/wild-food-berry-bush/`,
   `versioned-overrides/*/tools/`, `updater/Update-Pack.cmd`, and `versioning/`) are
   Copyright (c) 2026 DingBox Games and licensed under the **MIT License** (text below).
+  Voice and sound recordings are excluded; see section 4.
 - Modified and derivative TerraFirmaGreg-Modern scripts, configurations, and FancyMenu
   overrides remain licensed under **LGPL-3.0** in accordance with upstream
   TerraFirmaGreg-Modern (Section 2 & LGPL-3.0 text below).
@@ -37,7 +38,7 @@ include:
     TerraFirmaCraft oak chests (versioned-overrides/lootr-removal-static-chests/)
   - Server open-access and gameplay config overrides (versioned-overrides/open-access-and-configs/)
   - Wild berry bush foraging/regrowth script (versioned-overrides/wild-food-berry-bush/)
-  - Subtle two-line lower-corner FancyMenu attribution preserving TFG branding and
+  - Pack display name and subtle one-line lower-corner FancyMenu attribution preserving TFG branding and
     credits intact (versioned-overrides/branding-and-compliance/)
 
 Original first-party overrides, packaging tools, and documentation authored by DingBox
@@ -59,6 +60,20 @@ embedded within or modifying upstream LGPL-3.0 files, which remain under LGPL-3.
   licensed by their respective authors. Each remains governed by its own respective license
   (including All Rights Reserved, MIT, LGPL-2.1/3.0, GPL-3.0, DSMSLv3.1, Complementary
   License Agreement, CC BY-NC-SA 4.0, CC BY-NC-ND 4.0, etc.).
+
+4. Voice and Sound Recordings: NOT Covered by the MIT License
+-------------------------------------------------------------
+The recorded audio of Dingaloo's NPCs, `assets/dingaloos_npcs/sounds/**/*.ogg` inside
+`dingaloos_npcs-*.jar` (`src/main/resources/assets/dingaloos_npcs/sounds/` in the mod's
+source), is excluded from the MIT License below and from every other licence grant in this
+file. This applies even where another file, such as the mod's own LICENSE, puts its audio
+under MIT.
+
+Recordings made by friends of DingBox Games remain the property of the people who recorded
+them and are used with their permission. You may hear them as part of the mod. You may not
+copy them out, change them, reuse them or share them on their own without the speaker's
+permission. The files are not labelled by speaker, so treat every file under that path as
+excluded; DingBox Games' own recordings there are likewise not offered under MIT.
 
 ================================================================================
 
@@ -85,6 +100,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
+
+The GNU General Public License v3.0, which the LGPL-3.0 below builds on and which covers
+Create: Steam Powered, is in licenses/GPL-3.0.txt. The MIT License above covers only
+DingBox Games' own work. Files shipped inside the pack, their licences and the other
+licence texts in licenses/ are listed in THIRD_PARTY_NOTICES.md.
 
 GNU LESSER GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007

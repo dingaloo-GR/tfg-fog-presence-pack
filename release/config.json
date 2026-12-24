@@ -1,0 +1,58 @@
+{
+  "_about": "Settings of the release chain. See docs/RELEASE_RUNBOOK.md. No secrets in here.",
+  "release": { "version": "1.1.0", "channel": "alpha" },
+  "github_repo": "dingaloo-GR/tfg-fog-presence-pack",
+  "github_account": "dingaloo-GR",
+  "curseforge_pack_project": 1877686,
+  "curseforge_files": {
+    "_about": "The newest file of each mod on CurseForge. The GitHub player zip names it only if the jar is the same; otherwise it carries the jar itself. Update after a version was uploaded to CurseForge (work/curseforge.json).",
+    "dingaloos-npcs": { "file_id": 10539562, "sha256": "cd2a901b5630be97e89eff2b8d87e30b954b6a7ee0e2f62dffa747a5240057f2" },
+    "dingaloos-gregtech-adjustments": { "file_id": 10518110, "sha256": "529bf4c60d1e69decf2b52c509136f8ff9b5728ff9b6207933e5410f34db09c6" },
+    "dingaloos-technology": { "file_id": 10351056, "sha256": "9b6e43795916e56615e673e7d97467a3c2ea3eb58767c7fa149d9b1f7e34aebc" },
+    "dingaloos-optimizations": { "file_id": 10517798, "sha256": "335f3298a2dcb1d58bc1db920c010e07a5624f475ff2d02d72c1ab1e8c418378" }
+  },
+  "ssh_host": "dingbox-vps",
+  "nightly_window": {
+    "_about": "Server time. stop_at: all servers stop. locked_from: the window's script starts and takes its lock (dingbox-nightly.timer). An update never starts from margin_minutes before locked_from until the window is over. See RELEASE_CHANNELS.md section 3 and vps-ops/channels/.",
+    "stop_at": "03:00",
+    "locked_from": "01:50",
+    "margin_minutes": 45
+  },
+  "base": {
+    "_about": "The previous release. The new pack is this one plus everything the pack tree changes. After each release, point this at the new release folder.",
+    "version": "1.0.20",
+    "dir": "C:/Users/Ding/New Minecraft Vibes/.orchestrator/release/previous-v1.0.20",
+    "player_zip": "Dingaloos-Civilization-1.0.20-CF.zip",
+    "server_zip": "Dingaloos-Civilization-Server-1.0.20.zip",
+    "sha256": {
+      "Dingaloos-Civilization-1.0.20-CF.zip": "d138953b18ded3a3cf0d36561417f3a19a2fc2327df93341fcdd0ec20d21b79f",
+      "Dingaloos-Civilization-Server-1.0.20.zip": "44f756f70ea1331bb2bbdef4c3226f59daaad181f56c1166d2220667a4d0a7be",
+      "pack-manifest.json": "aa304963d25886b645923cccde8cdd4e79a0d935018e331f13fecbe800bcb449"
+    }
+  },
+  "not_in_player_pack": [
+    "config/DistantHorizons.toml"
+  ],
+  "not_in_server_pack": [
+    "config/fancymenu/*",
+    "config/dingaloos_optimizations-client.toml",
+    "kubejs/assets/*"
+  ],
+  "never_sent_to_live_server": [
+    "config/DistantHorizons.toml"
+  ],
+  "expected_changes": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "SERVER_README.txt",
+    "licenses/*",
+    "config/fancymenu/customizablemenus.txt",
+    "config/fancymenu/customization/dingbox_stamp_*.txt",
+    "config/fancymenu/customization/gui_loading_screen.txt",
+    "config/fancymenu/customization/gui_main_menu.txt",
+    "config/fancymenu/customization/gui_main_menu_beneath.txt",
+    "config/ftbquests/quests/chapters/tips__transportation.snbt",
+    "config/ftbbackups2.json"
+  ],
+  "save_conversion": { "from_schema": 4, "to_schema": 5 }
+}

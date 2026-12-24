@@ -5,7 +5,7 @@
   "slice": "U1-1",
   "status": "staged-merged-0.13.21",
   "targetModpack": {
-    "name": "Dingaloo's NPCs in TerraFirmaGreg",
+    "name": "Dingaloo's Civilization with TerraFirmaGreg-Modern",
     "author": "DingBox Games",
     "version": "0.13.21",
     "basePack": "TerraFirmaGreg-Modern 0.13.21",
@@ -71,11 +71,11 @@
       "fileName": "playerrevive.json",
       "sourcePath": "server/config/playerrevive.json",
       "targetDeploymentPath": "config/playerrevive.json",
-      "sourceSha256": "034BAC3752CEF1B6055F5600DFF29313564B779556F6F7743B821C023E1F5343",
+      "sourceSha256": "D48A716F320484C12B0D6F6889909D932E28CAF975FAE21B8B8C8759B156C0CB",
       "keySettings": {
         "banPlayerAfterDeath": false,
         "bleedInSingleplayer": false,
-        "bleeding.bleedTime": 1200,
+        "bleeding.bleedTime": 6000,
         "bleeding.affectHunger": true,
         "bleeding.remainingHunger": 6,
         "bleeding.bleedingHealth": 10,
