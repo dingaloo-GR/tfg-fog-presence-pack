@@ -52,6 +52,9 @@ $OurProjects = @{ '1878177' = 'dingaloos_npcs-'; '1878269' = 'dingaloos_gregtech
 $Headers   = @{ 'User-Agent' = 'DingBoxPackUpdater'; 'Accept' = 'application/vnd.github+json' }
 # Paths in the profile folder that are never written, moved or deleted.
 $Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|pack-updater|fogpack-updater|\.dingbox-launcher)/|^(options\.txt|optionsof\.txt|optionsshaders\.txt|servers\.dat)$'
+# Settings that belong to the pack: a new pack version replaces them even if the file changed on this PC
+# (the game rewrites them), and also on the first run. The old file goes to the backup folder.
+$PackOwned  = @('config/craftpresence.json')
 
 function Say([string]$Text, [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 function Done([string]$Text, [string]$Color = 'Yellow', [int]$Code = 1) { Write-Host ''; Write-Host $Text -ForegroundColor $Color; exit $Code }
@@ -482,6 +485,7 @@ try {
     foreach ($k in $new.files.Keys) { if ($k.StartsWith('mods/') -or ($baseline -and $baseline[$k] -ne $new.files[$k])) { [void]$check.Add($k) } }
     if ($baseline) { foreach ($k in $baseline.Keys) { if (-not $new.files.ContainsKey($k)) { [void]$check.Add($k) } } }
     foreach ($j in $prof.AllOurJars) { [void]$check.Add('mods/' + $j) }
+    foreach ($k in $PackOwned) { if (-not $baseline -and $new.files.ContainsKey($k)) { [void]$check.Add($k) } }
 
     $todo = New-Object System.Collections.Generic.List[object]
     foreach ($rp in $check) {
@@ -495,7 +499,8 @@ try {
         if ($want) {
             if ($disk -eq $want) { continue }
             if ($isMod -and -not $disk -and (Test-Path -LiteralPath "$path.disabled")) { continue }   # you disabled it in CurseForge
-            if ($isMod -or ($baseline -and (-not $disk -or $disk -eq $was))) { $act = if ($disk) { 'replace' } else { 'add' } }
+            $ours = ($PackOwned -contains $rp) -and $was -ne $want   # the pack changed one of its own settings
+            if ($isMod -or $ours -or ($baseline -and (-not $disk -or $disk -eq $was))) { $act = if ($disk) { 'replace' } else { 'add' } }
             elseif ($baseline) { $act = 'keep' }    # you changed it and so did the pack: keep yours
             # first run (no record of the last update): only mods are updated, settings are left alone
         } elseif ($disk) {

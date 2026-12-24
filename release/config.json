@@ -34,6 +34,7 @@
     "config/DistantHorizons.toml"
   ],
   "not_in_server_pack": [
+    "config/craftpresence.json",
     "config/fancymenu/*",
     "config/dingaloos_optimizations-client.toml",
     "kubejs/assets/*"
@@ -46,6 +47,7 @@
     "THIRD_PARTY_NOTICES.md",
     "SERVER_README.txt",
     "licenses/*",
+    "config/craftpresence.json",
     "config/fancymenu/customizablemenus.txt",
     "config/fancymenu/customization/dingbox_stamp_*.txt",
     "config/fancymenu/customization/gui_loading_screen.txt",
