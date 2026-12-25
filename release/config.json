@@ -56,7 +56,10 @@
     "config/fancymenu/customization/gui_main_menu_beneath.txt",
     "config/ftbquests/quests/chapters/tips__transportation.snbt",
     "config/ftbbackups2.json",
-    "config/fml.toml"
+    "config/fml.toml",
+    "config/smoothboot.json",
+    "config/dingaloos_optimizations-client.toml",
+    "kubejs/server_scripts/berry_bush_foraging_fix.js"
   ],
   "save_conversion": null
 }

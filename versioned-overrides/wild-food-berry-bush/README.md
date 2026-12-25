@@ -11,9 +11,9 @@ In stock TFC, if a chunk was not loaded during a berry bush's `FLOWERING` month 
 - **Slice:** `J01A` (bounded first implementation slice per `Dingaloos_NPCs_3.0_Java_Specification_v0.69.md`)
 - **Source:** `server/kubejs/server_scripts/berry_bush_foraging_fix.js` (read-only extraction; live server untouched)
 - **Target Deployment Path:** `kubejs/server_scripts/berry_bush_foraging_fix.js`
-- **SHA-256:** `096C736AE69EECDD9CB18D82A5BAAAB012D6149C5848BB6FBEF65FDF2B440AB4`
-- **Byte Length:** `4892` bytes (`LF` line endings)
-- **Registry / Save ID Changes:** None (byte-identical to the live script; preserves existing `tfgForageFixHarvestedYear` persistent NBT key)
+- **SHA-256:** `7B11F071F95ED24508211C00762899391F3AB946212A98678C2E25E63E5FF701`
+- **Byte Length:** `5016` bytes (`LF` line endings)
+- **Registry / Save ID Changes:** None (since 1.1.1 it no longer waits for land that is still being made, which stopped the server for up to two seconds; preserves existing `tfgForageFixHarvestedYear` persistent NBT key)
 - **Future Migration Target:** `Dingaloo's Gregtech Adjustments`
 
 ## Single-Active-Implementation Policy
@@ -29,7 +29,7 @@ In stock TFC, if a chunk was not loaded during a berry bush's `FLOWERING` month 
 2. Back up any existing `<instance>/kubejs/server_scripts/berry_bush_foraging_fix.js` before replacing it.
 3. Verify no duplicate berry bush foraging script or Java replacement is active in the target instance.
 4. Copy `kubejs/server_scripts/berry_bush_foraging_fix.js` from this directory to `<instance>/kubejs/server_scripts/berry_bush_foraging_fix.js`.
-5. Verify SHA-256 parity (`096C736AE69EECDD9CB18D82A5BAAAB012D6149C5848BB6FBEF65FDF2B440AB4`) and run `/kubejs reload server_scripts` (or perform a scheduled server restart).
+5. Verify SHA-256 parity (`7B11F071F95ED24508211C00762899391F3AB946212A98678C2E25E63E5FF701`) and run `/kubejs reload server_scripts` (or perform a scheduled server restart).
 
 ## Deactivation & Rollback Procedure
 

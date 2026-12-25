@@ -40,7 +40,7 @@ The defaults in `release/config.json` are set to **1.1.1** on the base 1.1.0. Wh
 
 - npcs **1.0.17**, gregtech-adjustments **1.0.6**, optimizations **1.0.5**, technology unchanged, launcher **1.1.13**. Patch notes: `docs/6.1.1/PATCH_NOTES_v1.1.1.md`.
 - **The optimizations jar goes to the server too** (it makes the server's ticks shorter). Players may still leave it out.
-- The live update needs `--overwrite-live config/fml.toml` (mods load one after the other).
+- The live update needs `--overwrite-live config/fml.toml` (mods load one after the other) and `--overwrite-live config/smoothboot.json` (3 threads make land instead of 31, on a server with 5 cores).
 - No save conversion: the format stays 5. So the line `ok save converted` does not appear.
 
 ## Before you start
