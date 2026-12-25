@@ -21,7 +21,7 @@ This directory documents the staged open-access multiplayer rules and server-sid
 | File | Live Source Path | Target Deployment Path | Source SHA-256 | Key Staged Settings |
 | --- | --- | --- | --- | --- |
 | `tfc-server.toml` | `server/defaultconfigs/tfc-server.toml` | `defaultconfigs/tfc-server.toml` | `A434EE62EE2A71E92E97F958B274D2C010B1C1EB4F322834EA5494664E20E430` | `foodDecayModifier = 0.5` (50% food decay rate), `foodDecayStackWindow = 6` |
-| `dingaloos_optimizations-client.toml` | `launcher/release-v1.0/payload/config/dingaloos_optimizations-client.toml` | `config/dingaloos_optimizations-client.toml` | `75B583A4A721FBFFC664E76A77545F59AF6B924AFF973DF80E2F4DE1EC32F41E` | `performancePreset = "STANDARD"`, `managedLoadingMode = "DISABLED"`, `gateEmiRemiReadiness = false`, `gateDistantHorizonsNearbyCache = false` |
+| `dingaloos_optimizations-client.toml` | `versioned-overrides/open-access-and-configs/config/dingaloos_optimizations-client.toml` | `config/dingaloos_optimizations-client.toml` | `C1C445ED373C4C2EF4DDEA509B76058AE94B830ABCF43A251334C5D29A8215BE` | `performancePreset = "STANDARD"`, `managedLoadingMode = "DISABLED"`, `gateEmiRemiReadiness = false`, `gateDistantHorizonsNearbyCache = false` |
 
 ### 3. Disabled Server Mods (Baseline Parity)
 
