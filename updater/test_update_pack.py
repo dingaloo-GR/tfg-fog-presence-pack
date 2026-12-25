@@ -93,6 +93,7 @@ class Channels(unittest.TestCase):
         self.assertEqual(self.npcs(stable), ["dingaloos_npcs-1.0.20.jar"])
         self.assertEqual(self.npcs(unstable), ["dingaloos_npcs-1.1.0.jar"])
         self.assertNotIn("/repos/t/p/releases?per_page=30", self.asked)
+        self.assertIn("Newest version: 1.0.20", out)  # before 1.1.0: no "Alpha"
 
     def test_unstable_takes_the_newest_prerelease_and_leaves_stable_alone(self):
         stable, unstable = self.profile(STABLE, "1.0.9"), self.profile("Own name of Dingaloo", "1.0.20", "unstable")
@@ -100,6 +101,7 @@ class Channels(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(self.npcs(unstable), ["dingaloos_npcs-1.1.0.jar"])
         self.assertEqual(self.npcs(stable), ["dingaloos_npcs-1.0.9.jar"])
+        self.assertIn("Done! Your profile is now on Alpha 1.1.0.", out)
 
     def test_pack_owned_settings_are_replaced_even_if_changed_here(self):
         owned, other = "config/craftpresence.json", "config/other.json"

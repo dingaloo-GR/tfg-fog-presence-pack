@@ -1,6 +1,6 @@
-# Dingaloo's Civilization — Pack v1.1.1
+# Dingaloo's Civilization with TerraFirmaGreg-Modern — Alpha 1.1.1
 
-Alpha 1.1.1 finishes what 1.1.0 left open: guards now protect guarded areas, settlers drive boats, carts, minecarts and aircraft on a timetable, and the mailbox has an inbox and parcels. Settlers also find their way much better, and the server runs more smoothly with many players. It is a pre-release for the unstable server.
+Alpha 1.1.1 finishes what Alpha 1.1.0 left open: guards now protect guarded areas, settlers drive boats, carts, minecarts and aircraft on a timetable, and the mailbox has an inbox and parcels. Settlers also find their way much better, and the server runs more smoothly with many players. It is a pre-release for the unstable server.
 
 **Mod & Launcher Updates:**
 - **Dingaloo's NPCs:** 1.0.16 -> **1.0.17**

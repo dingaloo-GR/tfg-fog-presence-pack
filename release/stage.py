@@ -14,7 +14,7 @@ import re
 import shutil
 import zipfile
 
-from common import CONFIG, MODS, REPO, SERVER_MODS, Release, Stop, crc, file_version, on_curseforge, say, server_addresses, sha, sha_file, write_json
+from common import CONFIG, MODS, REPO, SERVER_MODS, Release, Stop, crc, file_version, label, on_curseforge, say, server_addresses, sha, sha_file, write_json
 from prepare import summary
 
 GAME_FOLDERS = ("config", "defaultconfigs", "kubejs")
@@ -194,7 +194,7 @@ def launcher_manifest(rel: Release, versions: dict, title: str, text: str, playe
     # This release's own exe, not releases/latest: for a pre-release that is an older exe, which fails the checksum.
     pm["launcher"].update(version=file_version(launcher), sha256=sha_file(launcher), size=launcher.stat().st_size, downloadUrl=here + "DingBoxLauncher.exe")
     if pm["launcher"]["version"] != rel.base_manifest()["launcher"]["version"]:
-        pm["launcher"]["releaseNotes"] = f"Launcher v{pm['launcher']['version']}: see the notes of pack {rel.tag}."
+        pm["launcher"]["releaseNotes"] = f"Launcher v{pm['launcher']['version']}: see the notes of {label(rel.version, rel.channel)}."
 
     files = {f["path"]: f for f in pm["files"] if not f["path"].startswith("mods/dingaloos_")}
     gone = [f["path"] for f in pm["files"] if f["path"].startswith("mods/dingaloos_")]
@@ -225,7 +225,7 @@ def launcher_manifest(rel: Release, versions: dict, title: str, text: str, playe
 def server_readme(rel: Release, title: str, versions: dict) -> str:
     up = versions["upstream"]
     mods = "\n".join(f"    * {rel.jars[m].name}" for m in SERVER_MODS)
-    return f"""{title} - Server Pack v{rel.version}
+    return f"""{title} - Server Pack, {label(rel.version, rel.channel)}
 Base: {up['modpack']} {up['modpack_version']} (Minecraft {up['minecraft_version']}, Forge {up['forge_version']})
 Unofficial: not made, endorsed or supported by the TerraFirmaGreg team.
 

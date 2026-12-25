@@ -35,6 +35,12 @@ def say(text: str = "") -> None:
     print(text.encode(enc, "replace").decode(enc), flush=True)
 
 
+def label(version: str, channel: str) -> str:
+    """"Alpha 1.1.1", for text people read. Versions in files, tags and names stay bare."""
+    stage = {"alpha": "Alpha", "pre-alpha": "Pre-Alpha", "development": "Development"}.get(channel)
+    return f"{stage} {version}" if stage else version
+
+
 def sha_file(path: Path) -> str:
     return crc.sha_file(path)
 

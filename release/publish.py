@@ -15,7 +15,7 @@ import urllib.request
 import uuid
 import zipfile
 
-from common import CONFIG, MODS, REPO, Outward, Release, Stop, confirm, crc, git, local, on_curseforge, say, sha_file, stable_approval, write_json
+from common import CONFIG, MODS, REPO, Outward, Release, Stop, confirm, crc, git, label, local, on_curseforge, say, sha_file, stable_approval, write_json
 from stage import curseforge_zip
 
 CF_HOST = "minecraft.curseforge.com"
@@ -100,7 +100,7 @@ def github(rel: Release, args) -> None:
         who = local(["gh", "api", "user", "--jq", ".login"])
         if who != CONFIG["github_account"]:
             raise Stop(f"gh is signed in as {who}, not {CONFIG['github_account']}")
-    title = f"{rel.versions()['pack_name']} {rel.tag}"
+    title = f"{rel.versions()['pack_name']} - {label(rel.version, rel.channel)}"
     assets = sorted((p for p in rel.assets.iterdir()), key=lambda p: p.name.lower())
     say("1. Push main and the tag")
     out.run(["git", "-C", str(REPO), "push", "origin", "main"])
@@ -314,9 +314,10 @@ def cf_pack(rel: Release, args) -> None:
         title = json.loads(z.read("manifest.json"))["name"]
     cf, project = CurseForge(execute), CONFIG["curseforge_pack_project"]
     ids = cf.game_versions()
+    shown = label(rel.version, rel.channel)
     common = {"changelog": notes_of(rel), "changelogType": "markdown", "releaseType": HELD_BACK}
     parent = send_once(rel, cf, "pack", "player", project,
-                       {**common, "displayName": f"{title} {rel.tag}", "gameVersions": [ids["1.20.1"], ids["Forge"]]}, pack)
+                       {**common, "displayName": f"{title} - {shown}", "gameVersions": [ids["1.20.1"], ids["Forge"]]}, pack)
     send_once(rel, cf, "pack", "server", project,
-              {**common, "displayName": f"{title} Server {rel.tag}", "parentFileID": parent or "<id of the player pack>"}, rel.assets / rel.server_zip)
+              {**common, "displayName": f"{title} Server - {shown}", "parentFileID": parent or "<id of the player pack>"}, rel.assets / rel.server_zip)
     say(f"\nCF-PACK {'OK, held back from players (alpha). When CurseForge has approved it, the owner confirms that in the review window' if execute else 'DRY RUN DONE'}")
