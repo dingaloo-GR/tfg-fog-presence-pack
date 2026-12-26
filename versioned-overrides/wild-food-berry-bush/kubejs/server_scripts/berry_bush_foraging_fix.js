@@ -56,8 +56,9 @@ PlayerEvents.tick(event => {
 
     for (let dx = -1; dx <= 1; dx++) {
         for (let dz = -1; dz <= 1; dz++) {
-            if (!level.hasChunk(pChunkX + dx, pChunkZ + dz)) continue;
-            const chunk = level.getChunk(pChunkX + dx, pChunkZ + dz);
+            // Not hasChunk and getChunk: the first says yes to land that is still being made, the second then stops the server until it is.
+            const chunk = level.getChunkSource().getChunkNow(pChunkX + dx, pChunkZ + dz);
+            if (!chunk) continue;
             const blockEntities = chunk.getBlockEntities().values().toArray();
 
             for (let i = 0; i < blockEntities.length; i++) {

@@ -367,8 +367,7 @@ def main() -> int:
                 "the server pack must ship config/ftbbackups2.json with \"enabled\": false; the nightly window makes the only backup")
         missing = [n for n in notice_files() if n not in names]
         r.check(not missing, "server pack includes the licence files", "server pack lacks " + ", ".join(missing))
-        optional = comps["dingaloos-optimizations"]["artifact_prefix"]  # client only
-        compare(r, "Dingaloo's mods", inside, {p: h for p, h in jar_sha.items() if optional not in p}, "the server pack", "the release")
+        compare(r, "Dingaloo's mods", inside, dict(jar_sha), "the server pack", "the release")
 
     if pack and (folder / INDEX_ASSET).is_file():
         r.section("Updater index")

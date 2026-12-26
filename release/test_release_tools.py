@@ -398,7 +398,7 @@ class Channels(unittest.TestCase):
         self.old = "dingaloos-technology"  # the one CurseForge has already
         known = {m: {"file_id": 100 + i, "sha256": common.sha_file(base / "assets" / jars[m]) if m == self.old else "other"} for i, m in enumerate(common.MODS)}
         self.rel = common.Release.__new__(common.Release)
-        self.rel.__dict__.update(version="9.9", tag="v9.9", rehearsal=False, out=base, work=base / "work", assets=base / "assets", jars=jars,
+        self.rel.__dict__.update(version="9.9", tag="v9.9", channel="alpha", rehearsal=False, out=base, work=base / "work", assets=base / "assets", jars=jars,
                                  player_zip="P-9.9.zip", cf_zip="P-9.9-CF.zip", server_zip="S-9.9.zip", versions=lambda: {"pack_name": "Pack"})
         ours = common.crc.FIRST_PARTY
         with zipfile.ZipFile(self.rel.assets / self.rel.player_zip, "w") as z:

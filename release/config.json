@@ -20,20 +20,21 @@
   },
   "base": {
     "_about": "The previous release. The new pack is this one plus everything the pack tree changes. After each release, point this at the new release folder.",
-    "version": "1.0.20",
-    "dir": "C:/Users/Ding/New Minecraft Vibes/.orchestrator/release/previous-v1.0.20",
-    "player_zip": "Dingaloos-Civilization-1.0.20-CF.zip",
-    "server_zip": "Dingaloos-Civilization-Server-1.0.20.zip",
+    "version": "1.1.0",
+    "dir": "C:/Users/Ding/New Minecraft Vibes/modpack/repo/release/out/v1.1.0/assets",
+    "player_zip": "Dingaloos-Civilization-1.1.0.zip",
+    "server_zip": "Dingaloos-Civilization-Server-1.1.0.zip",
     "sha256": {
-      "Dingaloos-Civilization-1.0.20-CF.zip": "d138953b18ded3a3cf0d36561417f3a19a2fc2327df93341fcdd0ec20d21b79f",
-      "Dingaloos-Civilization-Server-1.0.20.zip": "44f756f70ea1331bb2bbdef4c3226f59daaad181f56c1166d2220667a4d0a7be",
-      "pack-manifest.json": "aa304963d25886b645923cccde8cdd4e79a0d935018e331f13fecbe800bcb449"
+      "Dingaloos-Civilization-1.1.0.zip": "40df30cbfdd379d4668120ded01eb19561ce05135dd693ee13a6de92dc763635",
+      "Dingaloos-Civilization-Server-1.1.0.zip": "4cbc10ccc8446f33c5684bbf51f0bdf251d31609b42903f8667faa6ca9fef090",
+      "pack-manifest.json": "f1d3d886351ae1ced8f781d36ce1dde8a5f5a25bceb078edbad13979f08ce83a"
     }
   },
   "not_in_player_pack": [
     "config/DistantHorizons.toml"
   ],
   "not_in_server_pack": [
+    "config/craftpresence.json",
     "config/fancymenu/*",
     "config/dingaloos_optimizations-client.toml",
     "kubejs/assets/*"
@@ -46,14 +47,20 @@
     "THIRD_PARTY_NOTICES.md",
     "SERVER_README.txt",
     "licenses/*",
+    "config/craftpresence.json",
     "config/fancymenu/customizablemenus.txt",
+    "config/fancymenu/options.txt",
     "config/fancymenu/customization/dingbox_stamp_*.txt",
     "config/fancymenu/customization/gui_loading_screen.txt",
     "config/fancymenu/customization/gui_main_menu.txt",
     "config/fancymenu/customization/gui_main_menu_beneath.txt",
     "config/ftbquests/quests/chapters/tips__transportation.snbt",
     "config/ftbbackups2.json",
+    "config/fml.toml",
+    "config/smoothboot.json",
+    "config/dingaloos_optimizations-client.toml",
+    "kubejs/server_scripts/berry_bush_foraging_fix.js",
     "config/dingaloos_versioning_manifest.json"
   ],
-  "save_conversion": { "from_schema": 4, "to_schema": 5 }
+  "save_conversion": null
 }

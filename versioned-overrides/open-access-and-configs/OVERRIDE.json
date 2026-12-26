@@ -105,9 +105,9 @@
       "id": "dingaloos-optimizations-client",
       "category": "client-loading-and-performance",
       "fileName": "dingaloos_optimizations-client.toml",
-      "sourcePath": "launcher/release-v1.0/payload/config/dingaloos_optimizations-client.toml",
+      "sourcePath": "versioned-overrides/open-access-and-configs/config/dingaloos_optimizations-client.toml",
       "targetDeploymentPath": "config/dingaloos_optimizations-client.toml",
-      "sourceSha256": "75B583A4A721FBFFC664E76A77545F59AF6B924AFF973DF80E2F4DE1EC32F41E",
+      "sourceSha256": "C1C445ED373C4C2EF4DDEA509B76058AE94B830ABCF43A251334C5D29A8215BE",
       "keySettings": {
         "preset.performancePreset": "STANDARD",
         "loading.managedLoadingMode": "DISABLED",

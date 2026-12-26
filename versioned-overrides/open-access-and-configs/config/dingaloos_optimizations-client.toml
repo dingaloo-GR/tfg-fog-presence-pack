@@ -34,14 +34,15 @@
 	#Warm bounded nearby Distant Horizons 3.3.3 LOD cells around spawn (soft-coupled; N/A if absent).
 	gateDistantHorizonsNearbyCache = false
 	#Hard timeout in milliseconds for the EMI/REMI recipe-index readiness phase.
-	#Range: 1000 ~ 120000
-	emiTimeoutMs = 20000
+	#The pack's 200,000 recipes take 36 to 47 seconds after joining.
+	#Range: 90000 ~ 180000
+	emiTimeoutMs = 90000
 	#Hard timeout in milliseconds for the Distant Horizons nearby LOD cache phase.
 	#Range: 1000 ~ 120000
 	dhTimeoutMs = 12000
 	#Hard global ceiling in milliseconds across all blocking loading phases (guarantees no join softlock).
-	#Range: 2000 ~ 180000
-	globalLoadingTimeoutMs = 30000
+	#Range: 120000 ~ 240000
+	globalLoadingTimeoutMs = 120000
 	#Maximum bounded retries per phase if a probe reports a recoverable error.
 	#Range: 0 ~ 5
 	maxRetriesPerPhase = 1
@@ -129,3 +130,7 @@
 	#Range: 0.0 ~ 50.0
 	benchmarkSyntheticPressureMs = 0.0
 
+#Hardware-aware dynamic load speed: how many threads Distant Horizons may use, by how well frames are doing.
+[dynamic_load_speed]
+	#The launcher's "Include Dingaloo's Optimizations" sets this line. It has to be here: if it is missing, the launcher writes it into another section, where it counts for nothing.
+	enableDynamicLoadSpeed = true

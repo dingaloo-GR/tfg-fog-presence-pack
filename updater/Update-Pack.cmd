@@ -52,6 +52,9 @@ $OurProjects = @{ '1878177' = 'dingaloos_npcs-'; '1878269' = 'dingaloos_gregtech
 $Headers   = @{ 'User-Agent' = 'DingBoxPackUpdater'; 'Accept' = 'application/vnd.github+json' }
 # Paths in the profile folder that are never written, moved or deleted.
 $Protected = '^(saves|screenshots|xaero|journeymap|logs|crash-reports|pack-updater|fogpack-updater|\.dingbox-launcher)/|^(options\.txt|optionsof\.txt|optionsshaders\.txt|servers\.dat)$'
+# Settings that belong to the pack: a new pack version replaces them even if the file changed on this PC
+# (the game rewrites them), and also on the first run. The old file goes to the backup folder.
+$PackOwned  = @('config/craftpresence.json')
 
 function Say([string]$Text, [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 function Done([string]$Text, [string]$Color = 'Yellow', [int]$Code = 1) { Write-Host ''; Write-Host $Text -ForegroundColor $Color; exit $Code }
@@ -347,6 +350,10 @@ function Get-NewestRelease {
     if (-not $best) { throw 'GitHub lists no release I can use.' }
     $best
 }
+# Only for messages: "Alpha 1.1.1". Releases before 1.1.0 came out without the word.
+function Get-Label([string]$Version) {
+    if ($Version -match '^\d+(\.\d+){1,3}$' -and [version]$Version -ge [version]'1.1.0') { "Alpha $Version" } else { $Version }
+}
 function Show-Notes([string]$Body) {
     $lines = @()
     foreach ($l in ($Body -split "`r?`n")) {
@@ -354,7 +361,7 @@ function Show-Notes([string]$Body) {
         $t = (($l -replace '\*\*|`|^#+\s*', '') -replace '\[([^\]]+)\]\([^)]+\)', '$1').Trim()
         if ($t -and $t -notmatch "^What's new") { $lines += $t }
     }
-    if ($lines) { Say ''; Say "What's new in ${latestVersion}:" 'White'; $lines | Select-Object -First 12 | ForEach-Object { Say "  $_" } }
+    if ($lines) { Say ''; Say "What's new in $(Get-Label $latestVersion):" 'White'; $lines | Select-Object -First 12 | ForEach-Object { Say "  $_" } }
 }
 function Show-List([string]$Title, $Items, [string]$Color = 'Gray') {
     if (-not $Items) { return }
@@ -408,8 +415,8 @@ try {
     Say "Your profile: $($prof.Name)" 'White'
     Say "  $inst" 'DarkGray'
     Say ("  Dingaloo's NPCs: " + $(if ($prof.Jars) { ($prof.Jars | ForEach-Object { Get-JarVersion $_ }) -join ', ' } else { 'not installed' }))
-    if ($old -and $old.tag) { Say "  Last updated to: $($old.tag -replace '^v', '')" }
-    elseif ($prof.PackVersion) { Say "  Installed from pack version: $($prof.PackVersion)" }
+    if ($old -and $old.tag) { Say "  Last updated to: $(Get-Label ($old.tag -replace '^v', ''))" }
+    elseif ($prof.PackVersion) { Say "  Installed from pack version: $(Get-Label $prof.PackVersion)" }
 
     # 2. Not while the game is running.
     Assert-GameClosed $inst
@@ -435,7 +442,7 @@ try {
     # The player pack only: releases also carry a server pack and script bundles.
     $zipAsset = @($rel.assets | Where-Object { $_.name -like '*.zip' -and $_.name -notmatch 'server|^kubejs-' })[0]
     $zipUrl = if ($zipAsset) { $zipAsset.browser_download_url } else { [string]$rel.html_url }
-    Say "  Newest version: $latestVersion"
+    Say "  Newest version: $(Get-Label $latestVersion)"
 
     if ($old -and $old.tag -eq $tag) { $new = $old }
     else {
@@ -462,7 +469,7 @@ try {
     if ($cf -ne 0) {
         Write-Host ''
         if ($cf -lt 0) { Say "I can't tell which CurseForge mods this profile has (its minecraftinstance.json is missing)," 'Yellow' }
-        else { Say "The new version ($latestVersion) adds, removes or updates $cf of the pack's CurseForge mods." 'Yellow' }
+        else { Say "The new version ($(Get-Label $latestVersion)) adds, removes or updates $cf of the pack's CurseForge mods." 'Yellow' }
         Say 'Those have to be installed by the CurseForge app itself, so I won''t update this profile halfway.' 'Yellow'
         Say 'Nothing was changed. Do this instead (about 5 minutes):' 'White'
         Say "  1. Download the new pack: $zipUrl"
@@ -482,6 +489,7 @@ try {
     foreach ($k in $new.files.Keys) { if ($k.StartsWith('mods/') -or ($baseline -and $baseline[$k] -ne $new.files[$k])) { [void]$check.Add($k) } }
     if ($baseline) { foreach ($k in $baseline.Keys) { if (-not $new.files.ContainsKey($k)) { [void]$check.Add($k) } } }
     foreach ($j in $prof.AllOurJars) { [void]$check.Add('mods/' + $j) }
+    foreach ($k in $PackOwned) { if (-not $baseline -and $new.files.ContainsKey($k)) { [void]$check.Add($k) } }
 
     $todo = New-Object System.Collections.Generic.List[object]
     foreach ($rp in $check) {
@@ -495,7 +503,8 @@ try {
         if ($want) {
             if ($disk -eq $want) { continue }
             if ($isMod -and -not $disk -and (Test-Path -LiteralPath "$path.disabled")) { continue }   # you disabled it in CurseForge
-            if ($isMod -or ($baseline -and (-not $disk -or $disk -eq $was))) { $act = if ($disk) { 'replace' } else { 'add' } }
+            $ours = ($PackOwned -contains $rp) -and $was -ne $want   # the pack changed one of its own settings
+            if ($isMod -or $ours -or ($baseline -and (-not $disk -or $disk -eq $was))) { $act = if ($disk) { 'replace' } else { 'add' } }
             elseif ($baseline) { $act = 'keep' }    # you changed it and so did the pack: keep yours
             # first run (no record of the last update): only mods are updated, settings are left alone
         } elseif ($disk) {
@@ -509,7 +518,7 @@ try {
 
     if ($todo.Count -eq 0) {
         Write-Index $new $stateFile
-        Done "You're up to date ($latestVersion). Nothing to do - have fun!" 'Green' 0
+        Done "You're up to date ($(Get-Label $latestVersion)). Nothing to do - have fun!" 'Green' 0
     }
 
     # 6. Fetch and check every new file before touching the profile.
@@ -554,7 +563,7 @@ try {
     $added = @($todo | Where-Object { $_.Rel -like "mods/$OurJar" -and $_.Action -ne 'remove' } | ForEach-Object { Get-JarVersion ($_.Rel -replace '^mods/') })
     $other = @($todo | Where-Object { $_.Rel -notlike "mods/$OurJar" })
     Write-Host ''
-    Say "Done! Your profile is now on $latestVersion." 'Green'
+    Say "Done! Your profile is now on $(Get-Label $latestVersion)." 'Green'
     if ($added) { Say ("  Dingaloo's NPCs: " + $(if ($gone) { ($gone -join ', ') + ' -> ' } else { '' }) + ($added -join ', ')) 'White' }
     Show-List 'Added:'    @($other | Where-Object Action -eq 'add'     | ForEach-Object Rel)
     Show-List 'Updated:'  @($other | Where-Object Action -eq 'replace' | ForEach-Object Rel)

@@ -41,7 +41,7 @@ In accordance with **`LGPL-3.0`** (see `LICENSE`, with the GPL-3.0 text it build
 5. **Main Menu Attribution (`versioned-overrides/branding-and-compliance/`, `BRD-01`):** Preserved all upstream TFG main menus, loading screens, logos, panoramas, and credits unchanged; added only a one-line lower-corner FancyMenu text element (`Dingaloo's Mods by DingBox Games`), also shown on the startup, world loading, joining and disconnected screens.
 6. **Optional Onboarding Questbook (`versioned-overrides/dingaloo-quests/`, `4.0-08-001`, `UX-01`):** Preserved all 18 upstream TFG chapters unchanged and appended the optional `Dingaloo's Mods` chapter group (`3` chapters, `32` quests).
 7. **Automation realism (`versioned-overrides/automation-realism-configs/`):** Steam 'n' Rails trains need fuel; Firmalife machines need real power.
-8. **FTB Chunks (`versioned-overrides/ftbchunks-removal/`):** Removed `FTB Xaero Compat`, disabled FTB Chunks by config, adjusted one quest chapter.
+8. **FTB Chunks (`versioned-overrides/ftbchunks-removal/`):** Removed `FTB Xaero Compat`, disabled FTB Chunks by config, adjusted one quest chapter, turned off FancyMenu's default GUI scale (`config/fancymenu/options.txt`), which reset key bindings.
 9. **Road speed (`versioned-overrides/road-speed-hierarchy/`):** Changed `config/blockrunner.json` road speed multipliers.
 10. **GTCEu repair tooltip (`versioned-overrides/gtceu-repair-tooltip-fix/`):** Changed `kubejs/assets/gtceu/lang/` text.
 
@@ -55,7 +55,7 @@ All four first-party Forge mods are original works developed by **DingBox Games*
 |---|---|---|---|
 | `dingaloos_npcs` | `dingaloos-npcs` | `MIT` (`LICENSE`), recordings excluded | Original Java code, procedural textures/models (`tools/art/*.py`) and narrative packs. The recorded OGG voice/effect files are **not** MIT (section 0). Vanilla textures/sounds are referenced by `ResourceLocation` only. |
 | `dingaloos_technology` | `dingaloos-technology` | `MIT` (`LICENSE`) + `CC0-1.0` audio | Original Java code, procedural textures (`tools/gen_textures.py`), models/recipes (`tools/gen_assets.py`), and 58 `CC0 1.0` instrument samples listed in §3 below. |
-| `dingaloos_optimizations` | `dingaloos-optimizations` | `MIT` (`LICENSE`) | Client-only (`IGNORE_ALL_VERSION`), original Java code, zero third-party assets. |
+| `dingaloos_optimizations` | `dingaloos-optimizations` | `MIT` (`LICENSE`) | Optional on either side (`IGNORE_ALL_VERSION`), original Java code, zero third-party assets. |
 | `dingaloos_gregtech_adjustments` | `dingaloos-gregtech-adjustments` | `MIT` (`LICENSE`) | Original Java code referencing `tfgcore-0.9.38` via `compileOnly` (never shaded). |
 
 ---

@@ -23,7 +23,7 @@ import check_release_channels as crc  # noqa: E402
 CONFIG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 MODS = tuple(crc.FIRST_PARTY)  # component names
 CHANNELS = WORKSPACE / "vps-ops" / "channels"  # the server-setup tools; only ever read from here
-SERVER_MODS = tuple(m for m in MODS if m != "dingaloos-optimizations")  # that one is client only
+SERVER_MODS = MODS  # since 1.1.1 dingaloos-optimizations too: it makes the server's ticks shorter. Players may still leave it out
 
 
 class Stop(Exception):
@@ -33,6 +33,12 @@ class Stop(Exception):
 def say(text: str = "") -> None:
     enc = sys.stdout.encoding or "utf-8"
     print(text.encode(enc, "replace").decode(enc), flush=True)
+
+
+def label(version: str, channel: str) -> str:
+    """"Alpha 1.1.1", for text people read. Versions in files, tags and names stay bare."""
+    stage = {"alpha": "Alpha", "pre-alpha": "Pre-Alpha", "development": "Development"}.get(channel)
+    return f"{stage} {version}" if stage else version
 
 
 def sha_file(path: Path) -> str:

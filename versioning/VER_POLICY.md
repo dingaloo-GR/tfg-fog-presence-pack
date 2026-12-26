@@ -56,7 +56,7 @@ If either `watching` or `presence` is detected in `manifest.template.json`, `ver
 - Forbidden/removed mods (`watching`, `presence`).
 
 ### Explicitly Exempt (Never Trigger Incompatibility)
-- `dingaloos_optimizations` (`displayTest = "IGNORE_ALL_VERSION"`): optional client-only performance mod; any version or absence on client/server is always compatible.
+- `dingaloos_optimizations` (`displayTest = "IGNORE_ALL_VERSION"`): optional performance mod; any version or absence on client/server is always compatible. Since 1.0.5 (pack 1.1.1) it also shortens the server's ticks, so the server pack ships it.
 - Optional client presentation/performance settings:
   - `dingaloos_optimizations` presets (`STANDARD`, `PERFORMANCE`, `ULTRA`), LOD, and telemetry settings.
   - `dingaloos_npcs` client-only preferences (`ClientConfig` preset/view distance/HUD cadence, `NpcConfig.Client` voice volume, mood icons, bed names, expressive poses, kingdom tab).
@@ -93,7 +93,7 @@ python versioning/allocate_version.py bump dingaloos-npcs \
 Starting with **`v1.0.14`**, every release follows these strict rules:
 
 1. **Unified high-level modpack version everywhere:**
-   - GitHub Release tag (`v1.0.14`), GitHub Release title (`<pack_name> v1.0.14`), `pack-manifest.json` (`packVersion: "1.0.14"`), `versioning/versions.json` (`components.modpack.version`, `client_bundle_version`, `server_bundle_version`), `DingBoxLauncher` UI, and CurseForge Client + Linked Server Pack (`1.0.14`) MUST all carry the exact same version string.
+   - GitHub Release tag (`v1.0.14`), GitHub Release title (`<pack_name> - Alpha <pack_version>` from `v1.1.1` on), `pack-manifest.json` (`packVersion: "1.0.14"`), `versioning/versions.json` (`components.modpack.version`, `client_bundle_version`, `server_bundle_version`), `DingBoxLauncher` UI, and CurseForge Client + Linked Server Pack (`1.0.14`) MUST all carry the exact same version string.
    - Do **not** overwrite the legacy `v1.0` GitHub Release for ongoing releases; publish a real immutable GitHub Release tagged `v<pack_version>` (e.g., `v1.0.14`, `v1.0.15`, ...). From `v1.1.0` on it is published as a **pre-release** and becomes **Latest** only once the stable server runs it (`RELEASE_CHANNELS.md` in the workspace root, R7).
    - `DingBoxLauncher` (`v1.1.4+`) resolves `https://github.com/dingaloo-GR/tfg-fog-presence-pack/releases/latest/download/pack-manifest.json` (and also supports GitHub's `/releases/latest` API), automatically following each new versioned tag.
 2. **Independent per-mod JAR versioning:**

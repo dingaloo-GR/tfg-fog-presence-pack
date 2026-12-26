@@ -17,9 +17,9 @@
   "payload": {
     "overrideRelativePath": "kubejs/server_scripts/berry_bush_foraging_fix.js",
     "targetDeploymentPath": "kubejs/server_scripts/berry_bush_foraging_fix.js",
-    "sourcePath": "server/kubejs/server_scripts/berry_bush_foraging_fix.js",
-    "sourceSha256": "096C736AE69EECDD9CB18D82A5BAAAB012D6149C5848BB6FBEF65FDF2B440AB4",
-    "byteLength": 4892,
+    "sourcePath": "versioned-overrides/wild-food-berry-bush/kubejs/server_scripts/berry_bush_foraging_fix.js",
+    "sourceSha256": "7B11F071F95ED24508211C00762899391F3AB946212A98678C2E25E63E5FF701",
+    "byteLength": 5016,
     "lineEndings": "LF"
   },
   "singleActiveImplementationPolicy": {
@@ -33,7 +33,7 @@
     "persistentNbtKeys": [
       "tfgForageFixHarvestedYear"
     ],
-    "notes": "Byte-identical extraction of the live KubeJS server script. Zero gameplay, save, or registry ID changes."
+    "notes": "The KubeJS server script of the pack; since 1.1.1 it does not wait for land that is still being made. Zero gameplay, save, or registry ID changes."
   },
   "futureMigration": {
     "targetMod": "Dingaloo's Gregtech Adjustments",
@@ -42,6 +42,6 @@
   "rollbackSteps": [
     "If not yet deployed (J01A staged state): no live server change occurred; simply delete the j01a/wild-food-override worktree and branch (git worktree remove ../wt-j01a && git branch -D j01a/wild-food-override).",
     "If deployed to a server instance: restore the prior backup of kubejs/server_scripts/berry_bush_foraging_fix.js (or remove the deployed file if reverting to stock TFC behavior) and reload KubeJS server scripts (/kubejs reload server_scripts) or restart the server.",
-    "Verify SHA-256 of the active server script matches 096C736AE69EECDD9CB18D82A5BAAAB012D6149C5848BB6FBEF65FDF2B440AB4 and confirm only one active implementation exists."
+    "Verify SHA-256 of the active server script matches 7B11F071F95ED24508211C00762899391F3AB946212A98678C2E25E63E5FF701 and confirm only one active implementation exists."
   ]
 }

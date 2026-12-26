@@ -34,6 +34,15 @@ The pack has its own number. Each mod has its own too, and gets the next patch n
 
 Client and server need the same NPC, technology and GregTech versions, so GitHub and the unstable server belong in one sitting.
 
+### For 1.1.1
+
+The defaults in `release/config.json` are set to **1.1.1** on the base 1.1.0. Where this file says 1.1.0, read 1.1.1. What is different this time:
+
+- npcs **1.0.17**, gregtech-adjustments **1.0.6**, optimizations **1.0.5**, technology unchanged, launcher **1.1.13**. Patch notes: `docs/6.1.1/PATCH_NOTES_v1.1.1.md`.
+- **The optimizations jar goes to the server too** (it makes the server's ticks shorter). Players may still leave it out.
+- The live update needs `--overwrite-live config/fml.toml` (mods load one after the other) and `--overwrite-live config/smoothboot.json` (1 thread makes land instead of 31: on a server with 5 cores, more of them slow the game down each time players walk into new land).
+- No save conversion: the format stays 5. So the line `ok save converted` does not appear.
+
 ## Before you start
 
 1. All 6.1 branches are merged into `main` in every repository, with nothing uncommitted. The pack's `main` holds server settings that 6.1 lacks (backup times, 5 minute revive); without the merge a release would undo them. In `versions.json` keep `main`'s versions and history, and 6.1's title, `legacy_pack_names` and `alpha`.
