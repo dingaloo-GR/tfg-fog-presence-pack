@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "branch": "main",
-      "commit_sha": "0c25f595",
-      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
+      "commit_sha": "2245bbd6",
+      "content_sha256": "c1b2ba04dfb32bbd9f248a91b9e547692bc9a3db6ec9710491690fc636fd443a",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -72,10 +72,10 @@
     "dingaloos-gregtech-adjustments": {
       "repo": "dingaloos-gregtech-adjustments",
       "mod_id": "dingaloos_gregtech_adjustments",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "branch": "main",
-      "commit_sha": "4e384fdd",
-      "content_sha256": "bd09ae7c334a7bbebee5265a5b5409dd769c3bc5812bd0cc9eac9c0238de31c6",
+      "commit_sha": "924f4929",
+      "content_sha256": "a2a5ca2e02c98f71158b8f30cd0b49cfd61eca3de50eca88ef1aa54f47e36ce3",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -85,10 +85,10 @@
     "dingaloos-optimizations": {
       "repo": "dingaloos-optimizations",
       "mod_id": "dingaloos_optimizations",
-      "version": "1.0.4",
+      "version": "1.0.6",
       "branch": "main",
-      "commit_sha": "cf90dfd1",
-      "content_sha256": "704fb0c47517b30c2ce3e4ec6a9982b0860aec6683edda21651980022995148b",
+      "commit_sha": "ae17726a",
+      "content_sha256": "63a8c9f1e7ba83f84778f264e01c691f8a4501326b5a25621d5b067cdfbfd9f5",
       "role": "CLIENT_OPTIONAL_IGNORE_VERSION",
       "required_on_server": false,
       "required_on_client": false,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.1.0",
-      "client_bundle_version": "1.1.0",
-      "server_bundle_version": "1.1.0",
-      "launcher_version": "1.1.12",
-      "launcher_sha256": "0d07528b47cf4155eb41f5974082bf487d1671ec99a55be0c92d21a5bfb1fafa",
+      "version": "1.1.1",
+      "client_bundle_version": "1.1.1",
+      "server_bundle_version": "1.1.1",
+      "launcher_version": "1.1.13",
+      "launcher_sha256": "5db463c5ff0c4370cf0887b040c78b720cc9f925ef10cc6a13d59815df924647",
       "branch": "main",
-      "commit_sha": "e5d332a",
-      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
+      "commit_sha": "1ffcff6",
+      "content_sha256": "c1b2ba04dfb32bbd9f248a91b9e547692bc9a3db6ec9710491690fc636fd443a",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -526,6 +526,42 @@
       "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
       "allocated_at_utc": "2026-12-24T14:26:52Z",
       "reason": "Pack v1.1.0 (6.1)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.17",
+      "branch": "main",
+      "commit_sha": "2245bbd6",
+      "content_sha256": "c1b2ba04dfb32bbd9f248a91b9e547692bc9a3db6ec9710491690fc636fd443a",
+      "allocated_at_utc": "2026-12-26T20:46:42Z",
+      "reason": "Alpha 1.1.1 (6.1.1)"
+    },
+    {
+      "component": "dingaloos-gregtech-adjustments",
+      "version": "1.0.6",
+      "branch": "main",
+      "commit_sha": "924f4929",
+      "content_sha256": "a2a5ca2e02c98f71158b8f30cd0b49cfd61eca3de50eca88ef1aa54f47e36ce3",
+      "allocated_at_utc": "2026-12-26T20:46:42Z",
+      "reason": "Alpha 1.1.1 (6.1.1)"
+    },
+    {
+      "component": "dingaloos-optimizations",
+      "version": "1.0.6",
+      "branch": "main",
+      "commit_sha": "ae17726a",
+      "content_sha256": "63a8c9f1e7ba83f84778f264e01c691f8a4501326b5a25621d5b067cdfbfd9f5",
+      "allocated_at_utc": "2026-12-26T20:46:42Z",
+      "reason": "Alpha 1.1.1 (6.1.1)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.1.1",
+      "branch": "main",
+      "commit_sha": "1ffcff6",
+      "content_sha256": "c1b2ba04dfb32bbd9f248a91b9e547692bc9a3db6ec9710491690fc636fd443a",
+      "allocated_at_utc": "2026-12-26T20:46:42Z",
+      "reason": "Alpha 1.1.1 (6.1.1)"
     }
   ]
 }
