@@ -19,6 +19,7 @@ from prepare import summary
 
 GAME_FOLDERS = ("config", "defaultconfigs", "kubejs")
 OWN_JAR = re.compile(r"mods/dingaloos_[^/]+\.jar")
+VERSIONS_IN_PACK = "config/dingaloos_versioning_manifest.json"  # versions.json as the settler mod looks for it in a game folder
 
 
 def matches(rel: str, patterns: list[str]) -> bool:
@@ -132,6 +133,11 @@ def stage(rel: Release) -> None:
         names = set(z.namelist())
         new_server = {k: blend(z.read(k) if k in names else None, p.read_bytes()) for k, p in server.items()}
     new_server["SERVER_README.txt"] = server_readme(rel, title, versions).encode("utf-8")
+    # The settler mod reads this file on both sides (VersioningService: config/dingaloos_versioning_manifest.json) and takes the pack
+    # version it shows and compares at join from it. Without the file both sides fall back to pack 1.0. The same bytes go to both
+    # packs, so a client and a server of one release always agree.
+    shipped_versions = crc.lf(rel.versions_json.read_bytes())
+    new_player[VERSIONS_IN_PACK] = new_server[VERSIONS_IN_PACK] = shipped_versions
     new_server.update({f"mods/{jars[m].name}": jars[m].read_bytes() for m in SERVER_MODS})
 
     # Player zip: mod list from the previous release. A mod of ours that CurseForge does not have goes in as a file:

@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.16",
+      "version": "1.0.20",
       "branch": "main",
-      "commit_sha": "0c25f595",
-      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
+      "commit_sha": "05190893",
+      "content_sha256": "fea3fd7b67c70ada86f0cf3cdb6a7e35a7653a61d5aac4f89c9bb4c87005bfb1",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.1.0",
-      "client_bundle_version": "1.1.0",
-      "server_bundle_version": "1.1.0",
-      "launcher_version": "1.1.12",
-      "launcher_sha256": "0d07528b47cf4155eb41f5974082bf487d1671ec99a55be0c92d21a5bfb1fafa",
+      "version": "1.2.0",
+      "client_bundle_version": "1.2.0",
+      "server_bundle_version": "1.2.0",
+      "launcher_version": "1.1.13",
+      "launcher_sha256": "5db463c5ff0c4370cf0887b040c78b720cc9f925ef10cc6a13d59815df924647",
       "branch": "main",
-      "commit_sha": "e5d332a",
-      "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
+      "commit_sha": "bbeda11",
+      "content_sha256": "fea3fd7b67c70ada86f0cf3cdb6a7e35a7653a61d5aac4f89c9bb4c87005bfb1",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -526,6 +526,24 @@
       "content_sha256": "9d9c5b0e41698c14c5b54313c387be9d557ede63c8b23ee0f5f17611e048d56a",
       "allocated_at_utc": "2026-12-24T14:26:52Z",
       "reason": "Pack v1.1.0 (6.1)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.20",
+      "branch": "main",
+      "commit_sha": "05190893",
+      "content_sha256": "fea3fd7b67c70ada86f0cf3cdb6a7e35a7653a61d5aac4f89c9bb4c87005bfb1",
+      "allocated_at_utc": "2026-12-26T14:31:24Z",
+      "reason": "Pack v1.2.0 (6.2 Foundation provisional freeze)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.2.0",
+      "branch": "main",
+      "commit_sha": "bbeda11",
+      "content_sha256": "fea3fd7b67c70ada86f0cf3cdb6a7e35a7653a61d5aac4f89c9bb4c87005bfb1",
+      "allocated_at_utc": "2026-12-26T14:31:24Z",
+      "reason": "Pack v1.2.0 (6.2 Foundation provisional freeze)"
     }
   ]
 }

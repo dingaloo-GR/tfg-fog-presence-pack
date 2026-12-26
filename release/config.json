@@ -52,7 +52,8 @@
     "config/fancymenu/customization/gui_main_menu.txt",
     "config/fancymenu/customization/gui_main_menu_beneath.txt",
     "config/ftbquests/quests/chapters/tips__transportation.snbt",
-    "config/ftbbackups2.json"
+    "config/ftbbackups2.json",
+    "config/dingaloos_versioning_manifest.json"
   ],
   "save_conversion": { "from_schema": 4, "to_schema": 5 }
 }
