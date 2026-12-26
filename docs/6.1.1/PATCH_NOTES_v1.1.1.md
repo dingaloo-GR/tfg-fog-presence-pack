@@ -5,7 +5,7 @@ Alpha 1.1.1 finishes what Alpha 1.1.0 left open: guards now protect guarded area
 **Mod & Launcher Updates:**
 - **Dingaloo's NPCs:** 1.0.16 -> **1.0.17**
 - **Dingaloo's GregTech Adjustments:** 1.0.5 -> **1.0.6**
-- **Dingaloo's Optimizations:** 1.0.4 -> **1.0.5**
+- **Dingaloo's Optimizations:** 1.0.4 -> **1.0.6**
 - **Dingaloo's Technology:** 1.0.0 (unchanged)
 - **DingBox Launcher:** 1.1.12 -> **1.1.13**
 
@@ -18,6 +18,8 @@ Alpha 1.1.1 finishes what Alpha 1.1.0 left open: guards now protect guarded area
 - **A guild and its shop each keep their own books.** The shop needs a second ledger at the guild's desk, and its own accountant. One settler may keep both.
 - **A ledger book is full after 30 written days.** Use a blank Book on the ledger to go on. Without one, no page is written, and after three days the guild or business stops.
 - **Music needs instruments.** Settlers no longer make music out of thin air. Give your musicians an instrument, and they keep it.
+- **Old transport routes** recorded before this version must be driven once more, with the same stops, before a settler can drive them.
+- **Leftover Organizer jobs from before** are switched off and must be taught again; teaching the Organizer by talking now works.
 - **New land must touch land you already have,** and the number of towns is limited: the capital, one more for every 2 players and one more for every 10 settlers. Towns you already have stay.
 
 ## New
@@ -44,10 +46,11 @@ Alpha 1.1.1 finishes what Alpha 1.1.0 left open: guards now protect guarded area
 - **An accountant who misses two days in a row is replaced** by the settlers themselves.
 - **Emptied water barrels** in a drop-off area are taken back and filled again.
 - **Discord** shows "Dingaloo's Civilization" while you play.
-- **Performance:** the server needs less time for land near many players. Plants grow and animals appear exactly as fast as before.
+- **Performance:** chunk loading, creature spawning, chunk saving, and server terrain-generation threads (`smoothboot.json`) have been tuned across two optimization rounds so the server needs much less time near many players. Plants grow and animals appear at the same rate as before; creatures at the edge of sight may appear up to 0.25 s later, and chunks may save a moment later.
 
 ## Fixed
 
+- **Teaching the Organizer by talking** now assigns the job cleanly; leftover Organizer jobs from before that nobody held are switched off so they can be taught again.
 - **Reviving a downed settler** no longer needs a relog.
 - **Wells of one block are fine.** Settlers drink there by hand and go on working. To fill a jug they still need a larger well.
 - Settlers find ways round dead ends, walls and long detours, and notice when a way opens again. They get off ladders with a chest, slab or bed at the top.
