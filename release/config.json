@@ -1,6 +1,6 @@
 {
   "_about": "Settings of the release chain. See docs/RELEASE_RUNBOOK.md. No secrets in here.",
-  "release": { "version": "1.2.0", "channel": "alpha" },
+  "release": { "version": "1.2.1", "channel": "alpha" },
   "github_repo": "dingaloo-GR/tfg-fog-presence-pack",
   "github_account": "dingaloo-GR",
   "curseforge_pack_project": 1877686,
@@ -20,14 +20,14 @@
   },
   "base": {
     "_about": "The previous release. The new pack is this one plus everything the pack tree changes. After each release, point this at the new release folder.",
-    "version": "1.1.1",
-    "dir": "C:/Users/Ding/New Minecraft Vibes/modpack/repo/release/out/v1.1.1/assets",
-    "player_zip": "Dingaloos-Civilization-1.1.1.zip",
-    "server_zip": "Dingaloos-Civilization-Server-1.1.1.zip",
+    "version": "1.2.0",
+    "dir": "C:/Users/Ding/New Minecraft Vibes/modpack/repo/release/out/v1.2.0/assets",
+    "player_zip": "Dingaloos-Civilization-1.2.0.zip",
+    "server_zip": "Dingaloos-Civilization-Server-1.2.0.zip",
     "sha256": {
-      "Dingaloos-Civilization-1.1.1.zip": "e1654b1e000ce7991e5079edd4d106a1e7afe152ef8d0e11596b75c5f47ddf5f",
-      "Dingaloos-Civilization-Server-1.1.1.zip": "b282959080acb704a8667fbe715634eb4cf3fc5ee64864a54305ecb7d72ff04a",
-      "pack-manifest.json": "2751c6c6833471afba463e795e6c3f13e82b5b2abf2d8f97e5f9a497b7005ba9"
+      "Dingaloos-Civilization-1.2.0.zip": "6e417d4dbb0f8cf8690860b2d41c165ececbd569abe6311e16ba3bfc5429f7a3",
+      "Dingaloos-Civilization-Server-1.2.0.zip": "5490151f1f6c6c0e0a734cafa23dedcea95a2c9bc9716d37d6093fa84a1b8bef",
+      "pack-manifest.json": "a40f041cfc9dda636e4cd952d8c9cccf573ac47afc80460d57d218cff27ee6ba"
     }
   },
   "not_in_player_pack": [
