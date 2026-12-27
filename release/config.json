@@ -1,6 +1,6 @@
 {
   "_about": "Settings of the release chain. See docs/RELEASE_RUNBOOK.md. No secrets in here.",
-  "release": { "version": "1.1.1", "channel": "alpha" },
+  "release": { "version": "1.2.0", "channel": "alpha" },
   "github_repo": "dingaloo-GR/tfg-fog-presence-pack",
   "github_account": "dingaloo-GR",
   "curseforge_pack_project": 1877686,
@@ -20,14 +20,14 @@
   },
   "base": {
     "_about": "The previous release. The new pack is this one plus everything the pack tree changes. After each release, point this at the new release folder.",
-    "version": "1.1.0",
-    "dir": "C:/Users/Ding/New Minecraft Vibes/modpack/repo/release/out/v1.1.0/assets",
-    "player_zip": "Dingaloos-Civilization-1.1.0.zip",
-    "server_zip": "Dingaloos-Civilization-Server-1.1.0.zip",
+    "version": "1.1.1",
+    "dir": "C:/Users/Ding/New Minecraft Vibes/modpack/repo/release/out/v1.1.1/assets",
+    "player_zip": "Dingaloos-Civilization-1.1.1.zip",
+    "server_zip": "Dingaloos-Civilization-Server-1.1.1.zip",
     "sha256": {
-      "Dingaloos-Civilization-1.1.0.zip": "40df30cbfdd379d4668120ded01eb19561ce05135dd693ee13a6de92dc763635",
-      "Dingaloos-Civilization-Server-1.1.0.zip": "4cbc10ccc8446f33c5684bbf51f0bdf251d31609b42903f8667faa6ca9fef090",
-      "pack-manifest.json": "f1d3d886351ae1ced8f781d36ce1dde8a5f5a25bceb078edbad13979f08ce83a"
+      "Dingaloos-Civilization-1.1.1.zip": "e1654b1e000ce7991e5079edd4d106a1e7afe152ef8d0e11596b75c5f47ddf5f",
+      "Dingaloos-Civilization-Server-1.1.1.zip": "b282959080acb704a8667fbe715634eb4cf3fc5ee64864a54305ecb7d72ff04a",
+      "pack-manifest.json": "2751c6c6833471afba463e795e6c3f13e82b5b2abf2d8f97e5f9a497b7005ba9"
     }
   },
   "not_in_player_pack": [
@@ -59,7 +59,8 @@
     "config/fml.toml",
     "config/smoothboot.json",
     "config/dingaloos_optimizations-client.toml",
-    "kubejs/server_scripts/berry_bush_foraging_fix.js"
+    "kubejs/server_scripts/berry_bush_foraging_fix.js",
+    "config/dingaloos_versioning_manifest.json"
   ],
   "save_conversion": null
 }

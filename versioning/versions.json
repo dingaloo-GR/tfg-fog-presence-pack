@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.17",
+      "version": "1.0.20",
       "branch": "main",
-      "commit_sha": "2245bbd6",
-      "content_sha256": "c1b2ba04dfb32bbd9f248a91b9e547692bc9a3db6ec9710491690fc636fd443a",
+      "commit_sha": "f7cc4768",
+      "content_sha256": "ecde1efbcabaa191b1b9dcc6d0e666e392fa6ffaae25a8748bdc05b7ffb1d4cf",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.1.1",
-      "client_bundle_version": "1.1.1",
-      "server_bundle_version": "1.1.1",
+      "version": "1.2.0",
+      "client_bundle_version": "1.2.0",
+      "server_bundle_version": "1.2.0",
       "launcher_version": "1.1.13",
       "launcher_sha256": "5db463c5ff0c4370cf0887b040c78b720cc9f925ef10cc6a13d59815df924647",
       "branch": "main",
-      "commit_sha": "1ffcff6",
-      "content_sha256": "c1b2ba04dfb32bbd9f248a91b9e547692bc9a3db6ec9710491690fc636fd443a",
+      "commit_sha": "951ecf4",
+      "content_sha256": "ecde1efbcabaa191b1b9dcc6d0e666e392fa6ffaae25a8748bdc05b7ffb1d4cf",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -562,6 +562,24 @@
       "content_sha256": "c1b2ba04dfb32bbd9f248a91b9e547692bc9a3db6ec9710491690fc636fd443a",
       "allocated_at_utc": "2026-12-26T20:46:42Z",
       "reason": "Alpha 1.1.1 (6.1.1)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.20",
+      "branch": "main",
+      "commit_sha": "f7cc4768",
+      "content_sha256": "ecde1efbcabaa191b1b9dcc6d0e666e392fa6ffaae25a8748bdc05b7ffb1d4cf",
+      "allocated_at_utc": "2026-12-27T04:38:44Z",
+      "reason": "Pack v1.2.0 (6.2 Foundation converged-c7)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.2.0",
+      "branch": "main",
+      "commit_sha": "951ecf4",
+      "content_sha256": "ecde1efbcabaa191b1b9dcc6d0e666e392fa6ffaae25a8748bdc05b7ffb1d4cf",
+      "allocated_at_utc": "2026-12-27T04:38:44Z",
+      "reason": "Pack v1.2.0 (6.2 Foundation converged-c7)"
     }
   ]
 }
