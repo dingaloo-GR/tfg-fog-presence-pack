@@ -60,6 +60,7 @@
     "config/smoothboot.json",
     "config/dingaloos_optimizations-client.toml",
     "kubejs/server_scripts/berry_bush_foraging_fix.js",
+    "kubejs/server_scripts/main_server_script.js",
     "config/dingaloos_versioning_manifest.json"
   ],
   "save_conversion": null
