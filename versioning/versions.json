@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.20",
+      "version": "1.0.21",
       "branch": "main",
-      "commit_sha": "c8e87b6e",
-      "content_sha256": "ecde1efbcabaa191b1b9dcc6d0e666e392fa6ffaae25a8748bdc05b7ffb1d4cf",
+      "commit_sha": "fc1a4304",
+      "content_sha256": "8b6f087a0124672701f92629cfa239dc5148c5992fc222ef9c281d9fa5fd0882",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.2.1",
-      "client_bundle_version": "1.2.1",
-      "server_bundle_version": "1.2.1",
+      "version": "1.2.2",
+      "client_bundle_version": "1.2.2",
+      "server_bundle_version": "1.2.2",
       "launcher_version": "1.1.13",
       "launcher_sha256": "5db463c5ff0c4370cf0887b040c78b720cc9f925ef10cc6a13d59815df924647",
       "branch": "main",
-      "commit_sha": "60a6425",
-      "content_sha256": "ecde1efbcabaa191b1b9dcc6d0e666e392fa6ffaae25a8748bdc05b7ffb1d4cf",
+      "commit_sha": "845d47f",
+      "content_sha256": "8b6f087a0124672701f92629cfa239dc5148c5992fc222ef9c281d9fa5fd0882",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -589,6 +589,24 @@
       "content_sha256": "ecde1efbcabaa191b1b9dcc6d0e666e392fa6ffaae25a8748bdc05b7ffb1d4cf",
       "allocated_at_utc": "2026-12-27T13:50:27Z",
       "reason": "Pack v1.2.1 (Hotfix KubeJS main_server_script.js)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.21",
+      "branch": "main",
+      "commit_sha": "fc1a4304",
+      "content_sha256": "8b6f087a0124672701f92629cfa239dc5148c5992fc222ef9c281d9fa5fd0882",
+      "allocated_at_utc": "2026-12-28T00:46:39Z",
+      "reason": "Pack v1.2.2 (Alpha 1.2.2: O(1) sealed-barrel + quota-throttling perf fix, Gathering Guild Part A)"
+    },
+    {
+      "component": "modpack",
+      "version": "1.2.2",
+      "branch": "main",
+      "commit_sha": "845d47f",
+      "content_sha256": "8b6f087a0124672701f92629cfa239dc5148c5992fc222ef9c281d9fa5fd0882",
+      "allocated_at_utc": "2026-12-28T00:46:39Z",
+      "reason": "Pack v1.2.2 (Alpha 1.2.2: O(1) sealed-barrel + quota-throttling perf fix, Gathering Guild Part A)"
     }
   ]
 }
