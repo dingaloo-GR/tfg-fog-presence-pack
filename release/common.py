@@ -233,6 +233,18 @@ def on_curseforge(mod: str, digest: str) -> int | None:
     return known["file_id"] if known["sha256"] == digest else None
 
 
+def has_r10_exception(version: str) -> bool:
+    """True only when vps-ops/channels/state/exceptions.md has a recorded R10 exception naming this exact version."""
+    path = CHANNELS / "state" / "exceptions.md"
+    if not path.is_file():
+        return False
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return re.search(rf"(?m)^-\s*\*\*Named version:\*\*\s*`{re.escape(version)}`\s*$", text) is not None
+
+
 def stable_approval(rel: Release) -> str:
     """Reads the owner's Approve from the record of the review window; a Stop if there is none. Never writes it."""
     why = f"v{rel.version} is not approved for stable, and CurseForge gets approved versions only (RELEASE_CHANNELS.md R7)"
@@ -248,6 +260,8 @@ def stable_approval(rel: Release) -> str:
     if decision != "approved" or not at:
         raise Stop(f"{why}: the record says {decision or 'nothing'}. Only the owner approves, in the review window")
     if hours < soak:
+        if entry.get("r10_exception") is True and has_r10_exception(rel.version):
+            return f"v{rel.version} was approved by the owner for stable on {datetime.fromtimestamp(at):%Y-%m-%d %H:%M} (R10 exception; {hours:.1f} h on unstable)"
         raise Stop(f"{why}: the record says {hours:.1f} h on unstable, {soak} h are needed")
     return f"v{rel.version} was approved by the owner for stable on {datetime.fromtimestamp(at):%Y-%m-%d %H:%M}, after {hours:.1f} h on unstable"
 

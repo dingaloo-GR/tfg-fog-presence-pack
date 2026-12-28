@@ -137,7 +137,7 @@ def github(rel: Release, args) -> None:
 
 # --- CurseForge: stable versions only ---
 
-HELD_BACK = "alpha"  # CurseForge's own switch for "do not offer this yet". "release" is set by hand once the stable server runs it
+HELD_BACK = "alpha"  # CurseForge's own switch for "do not offer this yet". Flipped to "beta" by hand once approved and live on Stable (never "release" while in Alpha)
 
 class CurseForge:
     def __init__(self, execute: bool) -> None:
