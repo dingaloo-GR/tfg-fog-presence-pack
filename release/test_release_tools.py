@@ -379,6 +379,39 @@ class ServerUpdate(unittest.TestCase):
             self.assertEqual(code, 0, text)
         self.assertEqual({p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}, before)
 
+    def test_prunes_older_pre_v_backups_keeping_only_most_recent(self):
+        broot = self.root / "backups"
+        broot.mkdir(parents=True, exist_ok=True)
+        old1 = broot / "pre-v1.2.0-20261227-073927"
+        old2 = broot / "pre-v1.3.0-20261228-151659"
+        restic = broot / "restic-repo"
+        other = broot / "pre-0.13.21-fp16"
+        marker = broot / "last-nightly.json"
+        for d in (old1, old2, restic, other):
+            d.mkdir()
+            (d / "keep.txt").write_text("x", encoding="utf-8")
+        marker.write_text("{}", encoding="utf-8")
+        now = time.time()
+        common.os.utime(old1, (now - 7200, now - 7200))
+        common.os.utime(old2, (now - 3600, now - 3600))
+
+        # Dry run must delete nothing.
+        code, text = live.simulate(self.rel, UPDATE, dry=True, root=self.root)
+        self.assertEqual(code, 0, text)
+        self.assertTrue(old1.is_dir() and old2.is_dir() and restic.is_dir() and other.is_dir())
+
+        # Real update prunes old1 before precheck and prunes old2 after HEALTH OK, leaving only the new pre-v9.9-* copy.
+        code, text = self.run_script(UPDATE)
+        self.assertEqual(code, 0, text)
+        self.assertFalse(old1.exists())
+        self.assertFalse(old2.exists())
+        self.assertEqual(len(self.backups()), 1)
+        self.assertEqual(sorted(p.name for p in broot.glob("pre-v*")), [self.backups()[0].name])
+        # Non-pre-v* directories and files are never touched.
+        self.assertTrue((restic / "keep.txt").is_file())
+        self.assertTrue((other / "keep.txt").is_file())
+        self.assertTrue(marker.is_file())
+
 
 class Channels(unittest.TestCase):
     """The rules of RELEASE_CHANNELS.md, on an invented release folder and an invented approval record."""

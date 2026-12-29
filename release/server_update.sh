@@ -287,6 +287,23 @@ back_up() {
   say "BACKUP OK: ${got% *} files, $(( ${got#* } / 1048576 )) MB in $BACKUP/world"
 }
 
+prune_old_backups() { # keep only the single newest pre-v* rollback copy (or $1 if named); never touch restic-repo or other entries
+  local keep="${1:-}" d kept=0
+  [ -d "$BACKUP_ROOT" ] || return 0
+  while IFS= read -r d; do
+    [ -n "$d" ] || continue
+    d="${d%/}"
+    [ -d "$d" ] || continue
+    if [ -n "$keep" ]; then
+      [ "$d" != "$keep" ] || continue
+    elif [ "$kept" -eq 0 ]; then
+      kept=1; continue
+    fi
+    say "Pruning superseded pre-update backup $d (keep-only-most-recent policy)"
+    run $SUDO rm -rf -- "$d"
+  done < <(ls -1dt "$BACKUP_ROOT"/pre-v*/ 2>/dev/null || true)
+}
+
 install_files() {
   local list path f
   list="$(plan_files 2>/dev/null)" || stop_here "a setting changed on the server meanwhile; run precheck"
@@ -416,7 +433,7 @@ fi
 
 case "$ACTION" in
   precheck) precheck ;;
-  update) precheck; if [ "$NO_WAIT" = 0 ]; then wait_until_empty; fi; stop_server; back_up; install_files; start_server; health "$STAGING/files/mods" "$FROM_SCHEMA"; say "UPDATE DONE. Copy for a rollback: $BACKUP" ;;
+  update) prune_old_backups; precheck; if [ "$NO_WAIT" = 0 ]; then wait_until_empty; fi; stop_server; back_up; install_files; start_server; health "$STAGING/files/mods" "$FROM_SCHEMA"; prune_old_backups "$BACKUP"; say "UPDATE DONE. Copy for a rollback: $BACKUP" ;;
   health) health "$STAGING/files/mods" "$FROM_SCHEMA" ;;
   rollback) roll_back ;;
   *) echo "unknown action $ACTION" >&2; exit 2 ;;
