@@ -86,10 +86,75 @@
       "targetDeploymentPath": "config/fancymenu/customization/gui_main_menu_beneath.txt",
       "upstreamSha256": "2B290F2E0D5B226ABBB3F86DC43D6C3A67CD1663125559591995CF2241A77AC7",
       "patchedSha256": "30647408763C9BE2B2AD633654C5535FEF7C66736EF16CC702FB84E88128D025"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/assets/icons/icon16x16.png",
+      "upstreamSha256": "2D548F1022C8030DECC44C470A68CC65BB37202FD925B97BF19F426C397B035B",
+      "patchedSha256": "DD341616FF36AE9E0153B9311AE8390A065891D874DB57AFAAF5E58E47C626B9"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/assets/icons/icon32x32.png",
+      "upstreamSha256": "57B920BB8E7A5C6AA327EB5111B95FD93947A3E047A813A5A8CF58EE33595FB8",
+      "patchedSha256": "DF49BE2DEF8D60619773D70711C710F08583FB4E900111C397394477BB230307"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/assets/icons/icon64x64.png",
+      "upstreamSha256": "B51C6A6C397E05498AEF60E332446F2FDC22643FC986CF3E70DAE2AA454D2145",
+      "patchedSha256": "525FD65280DB07EFB9F4A0F56FAAC1D26D188F49C85DB132A0A8BE3078BEAF9F"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/assets/icons/icon128x128.png",
+      "upstreamSha256": "C9FA01F1E31E2F03E2AABEB8AB123483BDD848A8C5A8B8BFF1C3FF4759045F51",
+      "patchedSha256": "1274097CEA349E28308FAF43DFE969CF47DC4FEB3988140CCECE9A4B65AFA343"
+    },
+    {
+      "targetDeploymentPath": "config/fancymenu/assets/icons/macOS.icns",
+      "upstreamSha256": "A5F39E0411F4710A85F67E19FD84385515B93E880BF50FE9A52381C3D8E003FB",
+      "patchedSha256": "D4BCA2F1818AB8B3EF598C0CC44E864A5575822CB615A41EB533B9A371CBECA2"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/en_us/other.json",
+      "upstreamSha256": "7B7508FC07DFB2C4F675DB36D637BCF9BEB241BD427F4AA18567BDE844689414",
+      "patchedSha256": "5E29E2C2775444FA1144F096A8259EDB622CAED5D457E6CFC598147860CB1763"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/ja_jp/other.json",
+      "upstreamSha256": "228CF6CCCB584CCFB58CC5A33E0DC71C815F7CD4C1EF9C235AD35F150E2A128D",
+      "patchedSha256": "A6BB3F2B1F41FF572F3DBB7E70CF681D9BCEAADA6E0F2F5FD84448EA3929C92B"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/pl_pl/other.json",
+      "upstreamSha256": "0D6270B578D9CA1D45888CAF1CE2FAC01E152B02117E075ED2C990A8858BE1FD",
+      "patchedSha256": "92E282EAD7D05F7EAA6A8F1CFA5828DA8653CD184D673E2F009D233CAB485F67"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/pt_br/other.json",
+      "upstreamSha256": "4ECF7A3015D764827F838E7BB713B74DD47789BF46509C46C47062D34842459F",
+      "patchedSha256": "BA5CD995960ECA9D6D89F2D8019E8B29EADF4B6C09F230CBAB8788CD7D745760"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/ru_ru/other.json",
+      "upstreamSha256": "AC1B397EC827C98DD137FD447CAD6223E9BB7D5E5B10EE028B0FA6CA10B62992",
+      "patchedSha256": "9B9A9012949DF5310FE5EF793387E6E7C693A1EF2FD3A6E5C00D1FEC03633D76"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/uk_ua/other.json",
+      "upstreamSha256": "AA664C72FBE8FED7FA11906867A4A86890A54DBABDC369DBD4C1AE216D38D768",
+      "patchedSha256": "330FC7A25CE21CA1765203DC3044DFE48305EACD7060BA11C257F7ABB2CF3332"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/zh_cn/other.json",
+      "upstreamSha256": "DD2D92A70ABB9C8D01A8A7F827B2E9E032FD9E3703F4FFCE38F046E38F755A86",
+      "patchedSha256": "DD1C653E74B62B101604A337A8C4B182FF86632C92147A62DC2F47B6CF3FB7A9"
+    },
+    {
+      "targetDeploymentPath": "kubejs/assets/tfg/lang/zh_tw/other.json",
+      "upstreamSha256": "E85DA7F0EF50DB2E6D54738312900A08E5A95DFB903DD8AEA05A702E527C6F6F",
+      "patchedSha256": "36C46FFF7615ECABF98FCF038A2567A03F9046F5D91F27D9151E4C19547826B5"
     }
   ],
   "rollbackSteps": [
-    "Restore stock gui_main_menu.txt, gui_main_menu_beneath.txt and gui_loading_screen.txt (config/fancymenu/customization/) and config/fancymenu/customizablemenus.txt from TerraFirmaGreg-Modern 0.13.21.",
+    "Restore stock gui_main_menu.txt, gui_main_menu_beneath.txt, gui_loading_screen.txt, config/fancymenu/customizablemenus.txt, config/fancymenu/assets/icons/{icon16x16.png,icon32x32.png,icon64x64.png,icon128x128.png,macOS.icns}, and kubejs/assets/tfg/lang/*/other.json from TerraFirmaGreg-Modern 0.13.21.",
     "Delete config/fancymenu/customization/dingbox_stamp_*.txt."
   ],
   "hashNote": "patchedSha256 is the SHA-256 of the file with LF line endings, as shipped in the pack."
