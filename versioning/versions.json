@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.42",
+      "version": "1.0.43",
       "branch": "main",
-      "commit_sha": "a44f0738",
-      "content_sha256": "52d06b3b4b51093da72bf512fc8383c4717f4277692f292b1e23b30accf41af4",
+      "commit_sha": "76931a76",
+      "content_sha256": "0c8e5db60f34be59e56433c7fa99078ff56d527981c7edaab94a6881df5088cd",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.3.2",
-      "client_bundle_version": "1.3.2",
-      "server_bundle_version": "1.3.2",
+      "version": "1.3.4",
+      "client_bundle_version": "1.3.4",
+      "server_bundle_version": "1.3.4",
       "launcher_version": "1.1.13",
       "launcher_sha256": "5db463c5ff0c4370cf0887b040c78b720cc9f925ef10cc6a13d59815df924647",
       "branch": "main",
-      "commit_sha": "79a1cc8",
-      "content_sha256": "52d06b3b4b51093da72bf512fc8383c4717f4277692f292b1e23b30accf41af4",
+      "commit_sha": "367e2f4",
+      "content_sha256": "0c8e5db60f34be59e56433c7fa99078ff56d527981c7edaab94a6881df5088cd",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -661,6 +661,24 @@
       "content_sha256": "52d06b3b4b51093da72bf512fc8383c4717f4277692f292b1e23b30accf41af4",
       "allocated_at_utc": "2026-12-29T13:23:21Z",
       "reason": "Alpha 1.3.2 (Unstable): dingaloos-npcs 1.0.42 (conversation mutual stop/busy-deny, multi-step upfront pre-fetch, no unprompted V ground placement, JobPages blocker fix, Kingdom Ledger in-town & map sync, autonomous free-time scribe recording, OwnGear high-fill stow fix)"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.43",
+      "branch": "main",
+      "commit_sha": "76931a76",
+      "content_sha256": "0c8e5db60f34be59e56433c7fa99078ff56d527981c7edaab94a6881df5088cd",
+      "allocated_at_utc": "2026-12-29T22:39:40Z",
+      "reason": "Alpha 1.3.4 (Unstable): dingaloos-npcs 1.0.43 (player mine placement anywhere, station/partial intermediate reuse, prohibited-door containment, close work approach, HIGH-only 600b storage priority, CivicUiService NPE fix) + DingBox window title, CurseForge v3 icons, and 8-locale welcome chat"
+    },
+    {
+      "component": "modpack",
+      "version": "1.3.4",
+      "branch": "main",
+      "commit_sha": "367e2f4",
+      "content_sha256": "0c8e5db60f34be59e56433c7fa99078ff56d527981c7edaab94a6881df5088cd",
+      "allocated_at_utc": "2026-12-29T22:39:40Z",
+      "reason": "Alpha 1.3.4 (Unstable): dingaloos-npcs 1.0.43 (player mine placement anywhere, station/partial intermediate reuse, prohibited-door containment, close work approach, HIGH-only 600b storage priority, CivicUiService NPE fix) + DingBox window title, CurseForge v3 icons, and 8-locale welcome chat"
     }
   ]
 }
