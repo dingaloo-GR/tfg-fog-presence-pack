@@ -57,8 +57,8 @@
     {
       "targetDeploymentPath": "config/fancymenu/options.txt",
       "upstreamSha256": "37E1330288C57F39A7F5164E542A68AF41B51315F7735DB0A0FC547F4EDD3073",
-      "patchedSha256": "81528B1802D4E5A5A1E0C4FADBCD591A001BF69DEDC5EB59B06553755E743557",
-      "notes": "default_gui_scale 3 -> -1, so FancyMenu no longer rewrites options.txt before the modded keys are loaded, which put FTB Chunks' map back on M. Everything else is the file as FancyMenu 3.11.1 itself completes it with its defaults."
+      "patchedSha256": "8328F5D5814B685612251A0C1E1651CBDA3B79916B2A4269C1DFF29E94B73D95",
+      "notes": "default_gui_scale 3 -> -1 (so FancyMenu no longer rewrites options.txt before modded keys load) and custom_window_title -> 'Dingaloo's Civilization with TerraFirmaGreg-Modern' (1.3.3 branding)."
     }
   ],
   "rollbackSteps": [
