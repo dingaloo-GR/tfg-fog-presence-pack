@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.43",
+      "version": "1.0.44",
       "branch": "main",
-      "commit_sha": "76931a76",
-      "content_sha256": "0c8e5db60f34be59e56433c7fa99078ff56d527981c7edaab94a6881df5088cd",
+      "commit_sha": "db7ece76",
+      "content_sha256": "09c5b94eaacd119d3a8e8521b25608033a66e17e9c2b1c6bfdc648d386844664",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -59,10 +59,10 @@
     "dingaloos-technology": {
       "repo": "dingaloos-technology",
       "mod_id": "dingaloos_technology",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "branch": "main",
-      "commit_sha": "d5e5354",
-      "content_sha256": "9b6e43795916e56615e673e7d97467a3c2ea3eb58767c7fa149d9b1f7e34aebc",
+      "commit_sha": "f8eef3f1",
+      "content_sha256": "5cdda3d4974da753c7a49787fda821910e14af8ac8ae6decf5986ee5d2c2435c",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -72,10 +72,10 @@
     "dingaloos-gregtech-adjustments": {
       "repo": "dingaloos-gregtech-adjustments",
       "mod_id": "dingaloos_gregtech_adjustments",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "branch": "main",
-      "commit_sha": "924f4929",
-      "content_sha256": "a2a5ca2e02c98f71158b8f30cd0b49cfd61eca3de50eca88ef1aa54f47e36ce3",
+      "commit_sha": "61650a9c",
+      "content_sha256": "27b7cceec54531045b295fe574c1c198744587476f212ff95de183ae461ec894",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -85,10 +85,10 @@
     "dingaloos-optimizations": {
       "repo": "dingaloos-optimizations",
       "mod_id": "dingaloos_optimizations",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "branch": "main",
-      "commit_sha": "ae17726a",
-      "content_sha256": "63a8c9f1e7ba83f84778f264e01c691f8a4501326b5a25621d5b067cdfbfd9f5",
+      "commit_sha": "9f65fbfd",
+      "content_sha256": "25ace76ceac7ad59dbfd537798cd5f3f39caae44baa72e9996c7969341fd574c",
       "role": "CLIENT_OPTIONAL_IGNORE_VERSION",
       "required_on_server": false,
       "required_on_client": false,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.3.4",
-      "client_bundle_version": "1.3.4",
-      "server_bundle_version": "1.3.4",
+      "version": "1.4.0",
+      "client_bundle_version": "1.4.0",
+      "server_bundle_version": "1.4.0",
       "launcher_version": "1.1.13",
       "launcher_sha256": "5db463c5ff0c4370cf0887b040c78b720cc9f925ef10cc6a13d59815df924647",
       "branch": "main",
-      "commit_sha": "367e2f4",
-      "content_sha256": "0c8e5db60f34be59e56433c7fa99078ff56d527981c7edaab94a6881df5088cd",
+      "commit_sha": "e0c6129",
+      "content_sha256": "09c5b94eaacd119d3a8e8521b25608033a66e17e9c2b1c6bfdc648d386844664",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -679,6 +679,51 @@
       "content_sha256": "0c8e5db60f34be59e56433c7fa99078ff56d527981c7edaab94a6881df5088cd",
       "allocated_at_utc": "2026-12-29T22:39:40Z",
       "reason": "Alpha 1.3.4 (Unstable): dingaloos-npcs 1.0.43 (player mine placement anywhere, station/partial intermediate reuse, prohibited-door containment, close work approach, HIGH-only 600b storage priority, CivicUiService NPE fix) + DingBox window title, CurseForge v3 icons, and 8-locale welcome chat"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.44",
+      "branch": "main",
+      "commit_sha": "db7ece76",
+      "content_sha256": "09c5b94eaacd119d3a8e8521b25608033a66e17e9c2b1c6bfdc648d386844664",
+      "allocated_at_utc": "2026-12-30T20:29:16Z",
+      "reason": "Alpha 1.4.0 (Unstable): 1.3.5 + 6.4 perf/diagnostics foundation + inventory trash slot, per-town alerts, lectern scribe writing, 63-entry Field Guide overhaul, and cross-repo UX/perf fixes"
+    },
+    {
+      "component": "dingaloos-gregtech-adjustments",
+      "version": "1.0.7",
+      "branch": "main",
+      "commit_sha": "61650a9c",
+      "content_sha256": "27b7cceec54531045b295fe574c1c198744587476f212ff95de183ae461ec894",
+      "allocated_at_utc": "2026-12-30T20:29:16Z",
+      "reason": "Alpha 1.4.0 (Unstable): 1.3.5 + 6.4 perf/diagnostics foundation + inventory trash slot, per-town alerts, lectern scribe writing, 63-entry Field Guide overhaul, and cross-repo UX/perf fixes"
+    },
+    {
+      "component": "dingaloos-technology",
+      "version": "1.0.1",
+      "branch": "main",
+      "commit_sha": "f8eef3f1",
+      "content_sha256": "5cdda3d4974da753c7a49787fda821910e14af8ac8ae6decf5986ee5d2c2435c",
+      "allocated_at_utc": "2026-12-30T20:29:16Z",
+      "reason": "Alpha 1.4.0 (Unstable): 1.3.5 + 6.4 perf/diagnostics foundation + inventory trash slot, per-town alerts, lectern scribe writing, 63-entry Field Guide overhaul, and cross-repo UX/perf fixes"
+    },
+    {
+      "component": "dingaloos-optimizations",
+      "version": "1.0.7",
+      "branch": "main",
+      "commit_sha": "9f65fbfd",
+      "content_sha256": "25ace76ceac7ad59dbfd537798cd5f3f39caae44baa72e9996c7969341fd574c",
+      "allocated_at_utc": "2026-12-30T20:29:16Z",
+      "reason": "Alpha 1.4.0 (Unstable): 1.3.5 + 6.4 perf/diagnostics foundation + inventory trash slot, per-town alerts, lectern scribe writing, 63-entry Field Guide overhaul, and cross-repo UX/perf fixes"
+    },
+    {
+      "component": "modpack",
+      "version": "1.4.0",
+      "branch": "main",
+      "commit_sha": "e0c6129",
+      "content_sha256": "09c5b94eaacd119d3a8e8521b25608033a66e17e9c2b1c6bfdc648d386844664",
+      "allocated_at_utc": "2026-12-30T20:29:16Z",
+      "reason": "Alpha 1.4.0 (Unstable): 1.3.5 + 6.4 perf/diagnostics foundation + inventory trash slot, per-town alerts, lectern scribe writing, 63-entry Field Guide overhaul, and cross-repo UX/perf fixes"
     }
   ]
 }
