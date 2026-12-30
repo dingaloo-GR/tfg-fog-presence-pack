@@ -59,6 +59,7 @@
     "config/fancymenu/customization/gui_loading_screen.txt",
     "config/fancymenu/customization/gui_main_menu.txt",
     "config/fancymenu/customization/gui_main_menu_beneath.txt",
+    "config/ftbquests/quests/chapters/dingaloos_mods_*.snbt",
     "config/ftbquests/quests/chapters/tips__transportation.snbt",
     "config/ftbbackups2.json",
     "config/fml.toml",

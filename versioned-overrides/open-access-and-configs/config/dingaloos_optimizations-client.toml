@@ -7,40 +7,40 @@
 	#Target render distance in chunks when performancePreset is ULTRA (clamped to 4-6 chunks).
 	#Range: 4 ~ 6
 	ultraRenderDistanceChunks = 5
-	#When true, applies the selected preset's render distance, simulation distance, and entity distance scaling on world login.
-	applyPresetOnLogin = true
+	#When true, applies the selected preset's render distance, simulation distance, and entity distance scaling on world login. Disabled by default to preserve your Video Settings.
+	applyPresetOnLogin = false
 
-#Post-login deferred chunk/render warmup throttle to prevent initial terrain-mesh frame stalls.
+#Optional post-login deferred render-distance warmup (disabled by default to avoid triggering extra chunk-renderer reloads).
 [warmup]
-	#When true, begins world login at warmupStartRenderDistanceChunks and ramps render distance up gradually.
-	enableLoginWarmupThrottle = true
+	#When true, begins world login at warmupStartRenderDistanceChunks and restores the target render distance in a single step after warmupDurationTicksOverride.
+	enableLoginWarmupThrottle = false
 	#Initial render distance (in chunks) immediately after login before ramping up to the target distance.
 	#Range: 2 ~ 8
 	warmupStartRenderDistanceChunks = 4
 	#Minimum warmup window in client ticks (20 ticks/sec). Set to 0 to use the active preset's default.
 	#Range: 0 ~ 600
 	warmupDurationTicksOverride = 0
-	#Client ticks between each +1 chunk render-distance step during post-login warmup.
+	#Client ticks between render-distance steps when optional warmup is enabled.
 	#Range: 5 ~ 100
 	warmupStepIntervalTicks = 20
 
-#CLI-02 managed join readiness for EMI+REMI recipe indexing and Distant Horizons nearby LOD cache.
+#CLI-02 non-blocking join readiness for EMI+REMI recipe indexing and Distant Horizons (0 ms join freeze).
 [loading]
-	#SCREEN shows a non-softlocking readiness screen with Escape/Skip; OVERLAY shows a HUD banner; DISABLED turns off gating.
+	#OVERLAY tracks EMI/REMI & DH readiness in the background with a compact HUD pill (zero freeze); DISABLED turns off tracking. Legacy SCREEN is treated as OVERLAY.
 	#Allowed Values: SCREEN, OVERLAY, DISABLED
 	managedLoadingMode = "DISABLED"
-	#Wait for EMI 1.1.24 + REMI 4.9.3 recipe/search index readiness (soft-coupled; N/A if absent).
+	#Track EMI 1.1.24 + REMI 4.9.3 recipe/search index readiness in the background (non-blocking; early searches are safely null-guarded).
 	gateEmiRemiReadiness = false
-	#Warm bounded nearby Distant Horizons 3.3.3 LOD cells around spawn (soft-coupled; N/A if absent).
+	#Track Distant Horizons 3.3.3 world attach in the background (non-blocking; never stalls render thread).
 	gateDistantHorizonsNearbyCache = false
-	#Hard timeout in milliseconds for the EMI/REMI recipe-index readiness phase.
-	#The pack's 200,000 recipes take 36 to 47 seconds after joining.
+	#Hard timeout in milliseconds for passive EMI/REMI background readiness tracking (non-blocking).
+	#The pack's 200,000 recipes take 36 to 47 seconds after joining. A lower value than 90 seconds (older packs: 20) is put right.
 	#Range: 90000 ~ 180000
 	emiTimeoutMs = 90000
-	#Hard timeout in milliseconds for the Distant Horizons nearby LOD cache phase.
+	#Hard timeout in milliseconds for passive Distant Horizons background readiness tracking (non-blocking).
 	#Range: 1000 ~ 120000
-	dhTimeoutMs = 12000
-	#Hard global ceiling in milliseconds across all blocking loading phases (guarantees no join softlock).
+	dhTimeoutMs = 15000
+	#Hard global ceiling in milliseconds for passive background readiness tracking.
 	#Range: 120000 ~ 240000
 	globalLoadingTimeoutMs = 120000
 	#Maximum bounded retries per phase if a probe reports a recoverable error.
@@ -63,6 +63,39 @@
 	dhReadyFraction = 0.75
 	#Export structured JSON and CSV join-timing metrics for P5 before/after verification.
 	exportLoadingTimingLogs = true
+	#Slice TooManyRecipeViewers' synchronous JEI registerRecipes/onRuntimeAvailable Render-thread dispatches across frames to eliminate multi-second post-join freezes.
+	enableTmrvFrameSlicing = true
+	#Automatically recover EMI if its background reload thread exits prematurely ('World is null', error status, or half-synced tags/recipes mask) so players never need F3+T.
+	enableEmiStuckReloadRecovery = true
+
+#C4 pre-play join gate: after joining, a loading screen holds the player until recipe search works and nearby Distant Horizons terrain, chunks and entities are ready. It never blocks the game loop, every wait ends at hardTimeoutMs, and Retry and Disconnect are always on the screen. Independent of managedLoadingMode.
+[join_gate]
+	#Hold the player on the loading screen until the world is ready. Leave this off until the final test pass has shown it to be freeze-free.
+	enabled = false
+	#How long one attempt may take, in milliseconds.
+	#Range: 1000 ~ 900000
+	attemptTimeoutMs = 150000
+	#After this many milliseconds all automatic waiting ends, whatever is still missing.
+	#Range: 5000 ~ 900000
+	hardTimeoutMs = 300000
+	#Automatic retries before the player is asked what to do.
+	#Range: 0 ~ 5
+	maxAutoRetries = 1
+	#Pause before an automatic retry, in milliseconds.
+	#Range: 0 ~ 10000
+	retryBackoffMs = 1000
+	#When the player may continue although something is missing: AFTER_HARD_TIMEOUT, ON_FAILURE or NEVER. Unless NEVER, it is also offered as soon as the player is being hurt.
+	#Allowed Values: AFTER_HARD_TIMEOUT, ON_FAILURE, NEVER
+	degradedContinue = "AFTER_HARD_TIMEOUT"
+	#Chunks around the player that must be loaded and drawn.
+	#Range: 1 ~ 8
+	nearbyChunkRadius = 3
+	#Chunks around the player in which Distant Horizons is asked for terrain. Never more than the loaded area.
+	#Range: 1 ~ 8
+	dhChunkRadius = 4
+	#Share of those chunks for which Distant Horizons must have terrain.
+	#Range: 0.1 ~ 1.0
+	dhReadyFraction = 0.75
 
 #CLI-03 dense-NPC distance, projected-size, off-screen/occluded culling, and pressure-adaptive LOD budgets.
 [npc_lod]
@@ -130,7 +163,35 @@
 	#Range: 0.0 ~ 50.0
 	benchmarkSyntheticPressureMs = 0.0
 
-#Hardware-aware dynamic load speed: how many threads Distant Horizons may use, by how well frames are doing.
+#Hardware-aware dynamic load-speed scaling: ramps background & LOD loading speed up toward a safe hardware ceiling when frame times and GC headroom allow, and smoothly backs off under spikes (never triggers LevelRenderer.allChanged()).
 [dynamic_load_speed]
-	#The launcher's "Include Dingaloo's Optimizations" sets this line. It has to be here: if it is missing, the launcher writes it into another section, where it counts for nothing.
-	enableDynamicLoadSpeed = true
+	#Dynamically scale background/LOD loading speed based on detected CPU cores, JVM heap, live frame p95, and GC pause pressure.
+	#The launcher's "Include Dingaloo's Optimizations" sets this line in place; it must stay in [dynamic_load_speed] so the launcher never writes it to a stray section.
+	enableDynamicLoadSpeed = false
+	#When Distant Horizons is installed, apply dynamic safe worker-thread and CPU run-time ratio overrides via DH's public API (restored on disconnect).
+	applyDynamicSpeedToDistantHorizons = true
+	#Target frame time (ms) for dynamic load-speed headroom calculations (0 = inherit npc_lod.targetFrameTimeMs, default 16.67 ms).
+	#Range: 0.0 ~ 50.0
+	dynamicLoadTargetFrameTimeMs = 0.0
+	#Optional maximum CPU share percentage for background/LOD workers (0 = auto hardware-safe ceiling; hard-capped at 85% so 100% CPU saturation never occurs).
+	#Range: 0 ~ 85
+	dynamicLoadMaxCpuPercent = 0
+
+#6.4 CP-1 extended client diagnostics, bounded incident windows, and adaptive DH yield controls. ALL new switches default to false so shipped behavior is unchanged until validated.
+[diagnostics_64]
+	#Enable 1 Hz contextual signals (DH pool counters, chunk mesh queue, EMI state) and automatic -30s/+30s incident windows. Default false.
+	enableExtendedDiagnostics = false
+	#Write versioned incident envelopes to the bounded local spool for launcher opt-in upload. Controlled by launcher Performance Diagnostics toggle; default false.
+	externalUploadOptIn = false
+	#Separate explicit opt-in to include exact block coordinates (x, y, z) in diagnostic incidents. Default false (coarse dimension/biome only).
+	exactCoordinatesConsent = false
+	#Hard maximum size in MB for the local diagnostics spool directory (default 50 MB).
+	#Range: 5 ~ 250
+	incidentSpoolMaxMb = 50
+	#Capture overhead p95 ceiling (ms) above which the telemetry circuit breaker trips to protect frame pacing (default 0.20 ms).
+	#Range: 0.05 ~ 5.0
+	overheadCircuitBreakerMs = 0.2
+	#Enable multi-stage Distant Horizons yield (thread throttle -> generation pause -> LOD quality/distance step-down with hysteresis) only when DH activity coincides with frame pressure. Default false.
+	enableDhAdaptiveYield = false
+	#Subdirectory under config/ for bounded opt-in diagnostics spool envelopes.
+	diagnosticsSpoolSubdir = "dingaloos_optimizations/diagnostics-spool"
