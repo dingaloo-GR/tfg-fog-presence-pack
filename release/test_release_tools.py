@@ -483,8 +483,17 @@ class Channels(unittest.TestCase):
         publish.cf_pack(self.rel, self.args)
         text = "\n".join(self.said)
         self.assertEqual(text.count("WOULD POST"), 5)  # three mods, player pack, server pack; not the unchanged mod
-        self.assertEqual(text.count('"releaseType": "alpha"'), 5)
+        self.assertEqual(text.count('"releaseType": "beta"'), 5)
         self.assertNotIn('"releaseType": "release"', text)
+        self.assertNotIn('"releaseType": "alpha"', text)
+
+    def test_curseforge_upload_rejects_non_beta_release_type(self):
+        cf = publish.CurseForge(False)
+        jar = self.rel.assets / "S-9.9.zip"
+        for bad in ("release", "alpha", "", None):
+            with self.assertRaisesRegex(common.Stop, "must use releaseType='beta'"):
+                cf.upload(1877686, {"changelog": "notes", "releaseType": bad}, jar)
+        self.assertEqual(cf.upload(1877686, {"changelog": "notes", "releaseType": "beta"}, jar), 0)
 
     def test_only_the_published_files_go_to_curseforge(self):
         self.record()

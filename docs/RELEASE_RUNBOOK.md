@@ -185,7 +185,7 @@ python release/release.py approval                         # shows the owner's d
 .\release\Upload-CurseForge.ps1 -Step cf-pack -AcceptOpenItems 1 -Execute     # the number it printed
 ```
 
-Success: `CF-MODS OK`, then `CF-PACK OK, held back from players (alpha)`. `cf-mods` can be run again if the wait was too short; it uploads nothing twice. `cf-pack` makes the CurseForge form of the published player zip (`...-CF.zip`): the same files, but each of our mods by its CurseForge file id instead of as a jar.
+Success: `CF-MODS OK`, then `CF-PACK OK (beta)`. **Hard rule: 100% of CurseForge uploads (every Dingaloo mod jar, player pack zip, and server pack zip) MUST be marked `"beta"` — NEVER `"release"`, and NEVER `"alpha"`** (enforced programmatically in `release/publish.py`). `cf-mods` can be run again if the wait was too short; it uploads nothing twice. `cf-pack` makes the CurseForge form of the published player zip (`...-CF.zip`): the same files, but each of our mods by its CurseForge file id instead of as a jar.
 
 The pack upload carries the open compliance items. **The step prints them, and the owner has to accept their number.** [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) is the list.
 
@@ -195,7 +195,7 @@ When CurseForge has approved the mods **and** the pack, the owner presses "Curse
 
 Never earlier, and not at all if the stable update failed:
 - **GitHub "latest"**: `soak_watch.py` does it when `github.promote` in `vps-ops/channels/channels.json` is `true`. It is `false` now; until the server-setup thread turns it on, the owner decides who does it.
-- **CurseForge "release"**: by hand on the project pages, for the mods and the pack. Not automated here. Whether the change starts a second review is not known yet.
+- **CurseForge release type**: every file is uploaded directly as **`beta`** (NEVER `release`, NEVER `alpha`). Confirm on the CurseForge Authors dashboard that no file is left as `alpha` or `release`.
 - Put the new file ids and SHA-256 from `release\out\v1.1.0\work\curseforge.json` into `curseforge_files` in `release/config.json`.
 
 ## Going back

@@ -137,7 +137,9 @@ def github(rel: Release, args) -> None:
 
 # --- CurseForge: stable versions only ---
 
-HELD_BACK = "alpha"  # CurseForge's own switch for "do not offer this yet". Flipped to "beta" by hand once approved and live on Stable (never "release" while in Alpha)
+# HARD PROJECT RULE (2026-12-30): 100% of CurseForge uploads (every Dingaloo mod jar, player pack zip,
+# and server pack zip) MUST be marked "beta" — NEVER "release", and NEVER "alpha".
+CF_RELEASE_TYPE = "beta"
 
 class CurseForge:
     def __init__(self, execute: bool) -> None:
@@ -164,6 +166,12 @@ class CurseForge:
         return out
 
     def upload(self, project: int, meta: dict, path: Path) -> int:
+        release_type = meta.get("releaseType")
+        if release_type != CF_RELEASE_TYPE:
+            raise Stop(
+                f"CurseForge upload blocked: releaseType={release_type!r} is forbidden. "
+                f"100% of CurseForge uploads must use releaseType={CF_RELEASE_TYPE!r} (never 'release' or 'alpha')."
+            )
         shown = {**meta, "changelog": f"<{len(meta['changelog'])} characters from the patch notes>"}
         say(f"  {'RUN   ' if self.execute else 'WOULD '}POST https://{CF_HOST}/api/projects/{project}/upload-file")
         Outward.log.append(f"POST https://{CF_HOST}/api/projects/{project}/upload-file")
@@ -260,7 +268,7 @@ def cf_mods(rel: Release, args) -> None:
         jar = own_jar(rel, m)
         send_once(rel, cf, "mods", m, crc.FIRST_PARTY[m], {
             "changelog": notes_of(rel), "changelogType": "markdown", "displayName": jar.name,
-            "gameVersions": list(ids.values()), "releaseType": HELD_BACK}, jar)
+            "gameVersions": list(ids.values()), "releaseType": CF_RELEASE_TYPE}, jar)
     say(f"Wait for approval, at most {args.wait_minutes} minutes")
     deadline = time.time() + args.wait_minutes * 60
     for m in changed:
@@ -315,9 +323,9 @@ def cf_pack(rel: Release, args) -> None:
     cf, project = CurseForge(execute), CONFIG["curseforge_pack_project"]
     ids = cf.game_versions()
     shown = label(rel.version, rel.channel)
-    common = {"changelog": notes_of(rel), "changelogType": "markdown", "releaseType": HELD_BACK}
+    common = {"changelog": notes_of(rel), "changelogType": "markdown", "releaseType": CF_RELEASE_TYPE}
     parent = send_once(rel, cf, "pack", "player", project,
                        {**common, "displayName": f"{title} - {shown}", "gameVersions": [ids["1.20.1"], ids["Forge"]]}, pack)
     send_once(rel, cf, "pack", "server", project,
               {**common, "displayName": f"{title} Server - {shown}", "parentFileID": parent or "<id of the player pack>"}, rel.assets / rel.server_zip)
-    say(f"\nCF-PACK {'OK, held back from players (alpha). When CurseForge has approved it, the owner confirms that in the review window' if execute else 'DRY RUN DONE'}")
+    say(f"\nCF-PACK {'OK (beta). When CurseForge has approved it, the owner confirms that in the review window' if execute else 'DRY RUN DONE'}")

@@ -3,7 +3,7 @@
     Runs one CurseForge step (cf-mods or cf-pack) with the token loaded for this one process.
 .DESCRIPTION
     Only for a version the owner approved for stable (RELEASE_CHANNELS.md R7): without that, both steps refuse and the
-    token is not loaded. Files are uploaded held back from players (CurseForge type "alpha").
+    token is not loaded. 100% of CurseForge uploads use CurseForge releaseType "beta" (NEVER "release", NEVER "alpha").
     Dry run unless -Execute is given; a dry run never touches the token. The token goes from the existing
     loader into CF_API_TOKEN, is read by release.py, and is removed again at the end. It is never shown or written.
 .EXAMPLE
