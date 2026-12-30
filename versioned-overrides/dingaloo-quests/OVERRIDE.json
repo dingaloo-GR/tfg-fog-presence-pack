@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dingaloo-quests",
-  "name": "Dingaloo's Mods FTB Quests Questbook (1.0-4.0)",
+  "name": "Dingaloo's Mods FTB Quests Questbook",
   "slice": "4.0-08-001 / UX-01",
   "status": "staged-ready",
   "targetModpack": {
@@ -33,15 +33,15 @@
     },
     {
       "targetDeploymentPath": "config/ftbquests/quests/chapters/dingaloos_mods_settlements.snbt",
-      "notes": "Getting Started & Settlements (1.0-2.0): 9 optional quests covering beds, first recruit, food/water, storage marking (chests/racks/shelves/barrels/vessels/log piles), direct jobs, scribes/books, families, housing/construction, and culture."
+      "notes": "Getting Started & Settlements: 9 optional quests covering beds, first recruit, food/water, storage marking (chests/racks/shelves/barrels/vessels/log piles), direct jobs, scribes/books, families, housing/construction, and culture."
     },
     {
       "targetDeploymentPath": "config/ftbquests/quests/chapters/dingaloos_mods_society.snbt",
-      "notes": "Society, Governance & Culture (3.0): 8 optional quests covering Civilization Scales 1-8, Country Ledger & Storage Designation, Guilds, Postal Network, Formal Government, Mint/Currency/Treasury, Companies, and Radio/TV Broadcasting."
+      "notes": "Society, Governance & Culture: 8 optional quests covering Civilization Scales 1-8, Country Ledger & Storage Designation, Guilds, Postal Network, Formal Government, Mint/Currency/Treasury, Companies, and Radio/TV Broadcasting."
     },
     {
       "targetDeploymentPath": "config/ftbquests/quests/chapters/dingaloos_mods_info_age.snbt",
-      "notes": "Information Age (4.0): 15 optional quests covering Scale 1 Organizer & catalog, solo job book recording, Organization Responsibilities, Information Signs & Clerks, Defended Areas & breach discovery, Unified 300s Downed/Revive & Shields, Multimodal Transport, Prospecting & Tunnel Mines, Dual-Mode Computers & Data Drives, Shared Displays & Wired-Only Ground Relays, Digital Records/Email/Telemetry, Surveillance Cameras & Digital Staff, Physical & Digital Banking, and 30-Instrument Music & Concerts."
+      "notes": "Information Age: 15 optional quests covering Scale 1 Organizer & catalog, solo job book recording, Organization Responsibilities, Information Signs & Clerks, Defended Areas & breach discovery, Unified 300s Downed/Revive & Shields, Multimodal Transport, Prospecting & Autonomous Tunnel Mines, Dual-Mode Computers & Data Drives, Shared Displays & Wired-Only Ground Relays, Digital Records/Email/Telemetry, Surveillance Cameras & Digital Staff, Physical & Digital Banking, and 36-Instrument Music & Concerts."
     }
   ],
   "rollbackSteps": [

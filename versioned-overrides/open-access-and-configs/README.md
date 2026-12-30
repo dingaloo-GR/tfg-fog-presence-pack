@@ -21,7 +21,7 @@ This directory documents the staged open-access multiplayer rules and server-sid
 | File | Live Source Path | Target Deployment Path | Source SHA-256 | Key Staged Settings |
 | --- | --- | --- | --- | --- |
 | `tfc-server.toml` | `server/defaultconfigs/tfc-server.toml` | `defaultconfigs/tfc-server.toml` | `A434EE62EE2A71E92E97F958B274D2C010B1C1EB4F322834EA5494664E20E430` | `foodDecayModifier = 0.5` (50% food decay rate), `foodDecayStackWindow = 6` |
-| `dingaloos_optimizations-client.toml` | `versioned-overrides/open-access-and-configs/config/dingaloos_optimizations-client.toml` | `config/dingaloos_optimizations-client.toml` | `C1C445ED373C4C2EF4DDEA509B76058AE94B830ABCF43A251334C5D29A8215BE` | `performancePreset = "STANDARD"`, `managedLoadingMode = "DISABLED"`, `gateEmiRemiReadiness = false`, `gateDistantHorizonsNearbyCache = false` |
+| `dingaloos_optimizations-client.toml` | `versioned-overrides/open-access-and-configs/config/dingaloos_optimizations-client.toml` | `config/dingaloos_optimizations-client.toml` | `DA98B9BABE7B424FE64C267C785B7DBC27EB875A5FD2B1A1392F3ECE5F133C54` | `performancePreset = "STANDARD"`, `applyPresetOnLogin = false`, `enableLoginWarmupThrottle = false` (preserves player Video Settings), `managedLoadingMode = "DISABLED"`, `gateEmiRemiReadiness = false`, `gateDistantHorizonsNearbyCache = false`, `enablePressureAdaptiveLod = false`, `enableDynamicLoadSpeed = false` (matches `OptimizationsToggleService` default OFF with `enableDynamicLoadSpeed` under `[dynamic_load_speed]` for in-place launcher toggling), `enableTmrvFrameSlicing = true`, `enableEmiStuckReloadRecovery = true`, `join_gate.enabled = false` (`1.0.6` schema parity) |
 
 ### 3. Disabled Server Mods (Baseline Parity)
 

@@ -10,18 +10,18 @@
 	quests: [
 		{
 			description: [
-				"The Information Age (4.0) expands every layer of Dingaloo's civilization without locking early-game players behind computers or scale walls."
+				"The Information Age expands every layer of Dingaloo's civilization without locking early-game players behind computers or scale walls."
 				""
 				"- Scale 1 tools: Organizer sorting, solo Job Book recording, Information Signs, and configurable Defended Areas."
 				"- Logistics & Industry: Multimodal Transport Guilds and support-first Autonomous Tunnel Mines."
-				"- Terrestrial Computing & Society: Dual-mode CC:Tweaked computers, shared-capacity Data Drives, wired-only Ground Relays, Email, Surveillance Cameras, Physical & Digital Banking, and 30-instrument Music & Concerts."
+				"- Terrestrial Computing & Society: Dual-mode CC:Tweaked computers, shared-capacity Data Drives, wired-only Ground Relays, Email, Surveillance Cameras, Physical & Digital Banking, and 36-instrument Music & Concerts."
 			]
 			icon: "computercraft:computer_advanced"
 			id: "1BCE4D8C167DD36B"
 			optional: true
 			shape: "gear"
 			size: 2.0d
-			subtitle: "4.0 systems from Scale 1 Organizer to terrestrial networks"
+			subtitle: "Systems from Scale 1 Organizer to terrestrial networks"
 			tasks: [{
 				id: "17D990FEDB5E4B0D"
 				title: "Understood"
@@ -182,14 +182,14 @@
 			description: [
 				"Prospectors physically use compatible TFG prospector's picks and record only genuine tool output per NPC; unshared survey findings die with the sole observer unless shared via Survey Books, briefings, or digital archives."
 				""
-				"Tunnel Mines support Directed Tunnel and Find Ore modes, can build a player-taught mine house, share task pools across multiple miners, and enforce a conservative 3-chunk horizontal buffer around unrelated builds and cataloged mines."
+				"Tunnel Mines support Directed Tunnel and Find Ore modes, can build a player-taught mine house, and share task pools across multiple miners. Autonomous NPC and guild mines enforce a 3-chunk horizontal buffer around unrelated builds and cataloged mines, while player-placed mines are exempt (foreign-kingdom claim rules still apply)."
 				""
 				"Support-first safety: all NPC mining places real structural supports first and strictly prohibits Risk-of-Collapse actions."
 			]
 			icon: "gtceu:prospector.lv"
 			id: "0F5699AD6F49820E"
 			optional: true
-			subtitle: "Per-NPC ore samples, 3-chunk buffers & support-first safety"
+			subtitle: "Per-NPC ore samples, autonomous mine buffers & support-first safety"
 			tasks: [{
 				id: "68DD276B5C9E1581"
 				title: "Understood"
@@ -294,7 +294,7 @@
 				""
 				"Sole-issuer minting protects supply, and living NPCs hold cash inside a protected wallet that hoppers, GregPacks, AP peripherals, and players cannot extract from (acquired only through trade, taxes, or single-drop death)."
 				""
-				"Connected computers add digital accounts (VIEW/TRANSACT/ADMIN signers), Bank Cards, Payment Terminals, strictly conserved physical-to-digital conversion, and atomic outage-safe settlement (loans and interest are deferred to 6.0)."
+				"Connected computers add digital accounts (VIEW/TRANSACT/ADMIN signers), Bank Cards, Payment Terminals, strictly conserved physical-to-digital conversion, and atomic outage-safe settlement (accounts are fully cash-backed, without loans or interest)."
 			]
 			icon: "dingaloos_npcs:wallet"
 			id: "45D0B81267BA504A"
@@ -312,7 +312,7 @@
 		{
 			dependencies: ["1BCE4D8C167DD36B"]
 			description: [
-				"Craft and play ~30 instruments across 5 tech tiers (Primitive, Early Metallurgy, Craftsmanship, Mechanical/Industrial, Electrical) with zero population gates and full KB/M + controller controls."
+				"Craft and play 36 physical craftable instruments (28 in Dingaloo's NPCs and 8 in Dingaloo's Technology) across 5 tech tiers (Primitive, Early Metallurgy, Craftsmanship, Mechanical/Industrial, Electrical) with zero population gates and full KB/M + controller controls."
 				""
 				"Record immutable event-score performances at a Recording Desk, study digital sheet music, and hear audible skill differences between novices and Scale 4 professional musicians (live music yields 1.5x-2.0x enjoyment)."
 				""
@@ -321,7 +321,7 @@
 			icon: "dingaloos_technology:piano"
 			id: "09DC114D1D72A7C4"
 			optional: true
-			subtitle: "~30 instruments, audible skill, 75/18/7 freshness & Scale 5-6 perks"
+			subtitle: "36 craftable instruments, audible skill, 75/18/7 freshness & Scale 5-6 perks"
 			tasks: [{
 				id: "78AD51996F4C3DCA"
 				title: "Understood"
@@ -332,6 +332,6 @@
 			y: 5.0d
 		}
 	]
-	subtitle: ["4.0: Organizer, signs, defense, transport, mines, computing, banking & music"]
+	subtitle: ["Organizer, signs, defense, transport, mines, computing, banking & music"]
 	title: "Information Age"
 }

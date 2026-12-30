@@ -13,11 +13,11 @@ Implements requirements **`4.0-08-001`** and **`UX-01`**.
 
 ## Chapters (3 Chapters, 32 Quests)
 
-1. **`dingaloos_mods_settlements.snbt` — Getting Started & Settlements (1.0–2.0)** (9 quests)
+1. **`dingaloos_mods_settlements.snbt` — Getting Started & Settlements** (9 quests)
    - Welcome & Controls, Settler Beds & First Recruit, Food/Water/Needs, Marking Storage (chests, racks, shelves, barrels, vessels, log piles & filters), Teaching Jobs by Demonstration, Scribes & Books, Families & Raising Children, Housing/Construction/Quarries, Culture/Faith/Memorials.
-2. **`dingaloos_mods_society.snbt` — Society, Governance & Culture (3.0)** (8 quests)
+2. **`dingaloos_mods_society.snbt` — Society, Governance & Culture** (8 quests)
    - Civilization Scales (1–8), Country Ledger & Storage Designation, Guilds & Daily Plans, Postal Network & Logistics, Formal Government & Laws, Minting/Currency/Treasuries, Companies & Mixed Economy, Radio & Television Broadcasting.
-3. **`dingaloos_mods_info_age.snbt` — Information Age (4.0)** (15 quests)
+3. **`dingaloos_mods_info_age.snbt` — Information Age** (15 quests)
    - Information Age Overview, Scale 1 Organizer & Modpack Catalog, Solo Job Book Recording, Organization Responsibilities, Information Signs & Clerks, Defended Areas & Breach Discovery, Unified Downed/Revive & Shields, Transport Guilds & Multimodal Routes, Prospecting & Autonomous Tunnel Mines, Dual-Mode Computers & Data Drives, Shared Displays & Terrestrial Networks, Digital Records/Email/Telemetry, Surveillance Cameras & Digital Staff, Physical & Digital Banking, Music Catalog/Skill/Concerts.
 
 ## Files
