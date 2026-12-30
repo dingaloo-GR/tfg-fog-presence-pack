@@ -107,7 +107,7 @@
       "fileName": "dingaloos_optimizations-client.toml",
       "sourcePath": "versioned-overrides/open-access-and-configs/config/dingaloos_optimizations-client.toml",
       "targetDeploymentPath": "config/dingaloos_optimizations-client.toml",
-      "sourceSha256": "DA98B9BABE7B424FE64C267C785B7DBC27EB875A5FD2B1A1392F3ECE5F133C54",
+      "sourceSha256": "E6AF2CE1FE6AAB118C8C47956065332062A63362ACEB91992FECFDA1EACEF781",
       "keySettings": {
         "preset.performancePreset": "STANDARD",
         "preset.applyPresetOnLogin": false,
@@ -118,8 +118,12 @@
         "loading.enableTmrvFrameSlicing": true,
         "loading.enableEmiStuckReloadRecovery": true,
         "join_gate.enabled": false,
-        "npc_lod.enablePressureAdaptiveLod": false,
-        "dynamic_load_speed.enableDynamicLoadSpeed": false
+        "npc_lod.enablePressureAdaptiveLod": true,
+        "dynamic_load_speed.enableDynamicLoadSpeed": false,
+        "diagnostics_64.enableExtendedDiagnostics": false,
+        "diagnostics_64.externalUploadOptIn": false,
+        "diagnostics_64.exactCoordinatesConsent": false,
+        "diagnostics_64.enableDhAdaptiveYield": false
       }
     },
     {

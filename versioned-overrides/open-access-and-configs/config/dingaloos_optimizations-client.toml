@@ -100,7 +100,7 @@
 #CLI-03 dense-NPC distance, projected-size, off-screen/occluded culling, and pressure-adaptive LOD budgets.
 [npc_lod]
 	#Enable hysteresis-stabilized frame-time pressure adaptive visual LOD (never hides visible entities or threat cues).
-	enablePressureAdaptiveLod = false
+	enablePressureAdaptiveLod = true
 	#Skip purely cosmetic visual passes for genuinely off-screen NPCs.
 	cullOffscreenNpcVisuals = true
 	#Skip purely cosmetic visual passes for NPCs occluded behind opaque geometry past the grace window.
@@ -176,3 +176,22 @@
 	#Optional maximum CPU share percentage for background/LOD workers (0 = auto hardware-safe ceiling; hard-capped at 85% so 100% CPU saturation never occurs).
 	#Range: 0 ~ 85
 	dynamicLoadMaxCpuPercent = 0
+
+#6.4 CP-1 extended client diagnostics, bounded incident windows, and adaptive DH yield controls. ALL new switches default to false so shipped behavior is unchanged until validated.
+[diagnostics_64]
+	#Enable 1 Hz contextual signals (DH pool counters, chunk mesh queue, EMI state) and automatic -30s/+30s incident windows. Default false.
+	enableExtendedDiagnostics = false
+	#Write versioned incident envelopes to the bounded local spool for launcher opt-in upload. Controlled by launcher Performance Diagnostics toggle; default false.
+	externalUploadOptIn = false
+	#Separate explicit opt-in to include exact block coordinates (x, y, z) in diagnostic incidents. Default false (coarse dimension/biome only).
+	exactCoordinatesConsent = false
+	#Hard maximum size in MB for the local diagnostics spool directory (default 50 MB).
+	#Range: 5 ~ 250
+	incidentSpoolMaxMb = 50
+	#Capture overhead p95 ceiling (ms) above which the telemetry circuit breaker trips to protect frame pacing (default 0.20 ms).
+	#Range: 0.05 ~ 5.0
+	overheadCircuitBreakerMs = 0.2
+	#Enable multi-stage Distant Horizons yield (thread throttle -> generation pause -> LOD quality/distance step-down with hysteresis) only when DH activity coincides with frame pressure. Default false.
+	enableDhAdaptiveYield = false
+	#Subdirectory under config/ for bounded opt-in diagnostics spool envelopes.
+	diagnosticsSpoolSubdir = "dingaloos_optimizations/diagnostics-spool"
