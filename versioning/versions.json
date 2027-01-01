@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.45",
+      "version": "1.0.46",
       "branch": "main",
-      "commit_sha": "ed57c629",
-      "content_sha256": "f624c56713e21b1b95e17a855f3daa1915e714afbc36a6059490c361ca5955e2",
+      "commit_sha": "e96b63fc",
+      "content_sha256": "1dab028240f7e1127216cfddac5df4fa432888634a8d122ff3e7cfe2605239f0",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -85,10 +85,10 @@
     "dingaloos-optimizations": {
       "repo": "dingaloos-optimizations",
       "mod_id": "dingaloos_optimizations",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "branch": "main",
-      "commit_sha": "9f65fbfd",
-      "content_sha256": "25ace76ceac7ad59dbfd537798cd5f3f39caae44baa72e9996c7969341fd574c",
+      "commit_sha": "fe0a1366",
+      "content_sha256": "dd04e35992d627e1dfb9b7e415b3181556d34e37317b223409115e1c7de9852e",
       "role": "CLIENT_OPTIONAL_IGNORE_VERSION",
       "required_on_server": false,
       "required_on_client": false,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.4.1",
-      "client_bundle_version": "1.4.1",
-      "server_bundle_version": "1.4.1",
+      "version": "1.5.0",
+      "client_bundle_version": "1.5.0",
+      "server_bundle_version": "1.5.0",
       "launcher_version": "1.1.14",
       "launcher_sha256": "36e86249aa442a127ba45b8761eb36eee029d9e30ff3d0632d495b6425103845",
       "branch": "main",
-      "commit_sha": "ca773c4",
-      "content_sha256": "f624c56713e21b1b95e17a855f3daa1915e714afbc36a6059490c361ca5955e2",
+      "commit_sha": "19f9cca",
+      "content_sha256": "1dab028240f7e1127216cfddac5df4fa432888634a8d122ff3e7cfe2605239f0",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -742,6 +742,33 @@
       "content_sha256": "f624c56713e21b1b95e17a855f3daa1915e714afbc36a6059490c361ca5955e2",
       "allocated_at_utc": "2027-01-01T16:55:26Z",
       "reason": "Alpha 1.4.1 (R10 Stable + Unstable): NewPlayerSpawnService migrated-save legacy re-seed, fresh-server fix, online/offline player+bed separation exclusions (dingaloos-npcs 1.0.45) + 8-locale welcome greeting branding"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.46",
+      "branch": "main",
+      "commit_sha": "e96b63fc",
+      "content_sha256": "1dab028240f7e1127216cfddac5df4fa432888634a8d122ff3e7cfe2605239f0",
+      "allocated_at_utc": "2027-01-01T17:19:48Z",
+      "reason": "Alpha 1.5.0 (Unstable): 6.5 Transport & Logistics, QoL, Perf, DH Hardening, Launcher 1.1.14"
+    },
+    {
+      "component": "dingaloos-optimizations",
+      "version": "1.0.8",
+      "branch": "main",
+      "commit_sha": "fe0a1366",
+      "content_sha256": "dd04e35992d627e1dfb9b7e415b3181556d34e37317b223409115e1c7de9852e",
+      "allocated_at_utc": "2027-01-01T17:19:48Z",
+      "reason": "Alpha 1.5.0 (Unstable): 6.5 Transport & Logistics, QoL, Perf, DH Hardening, Launcher 1.1.14"
+    },
+    {
+      "component": "modpack",
+      "version": "1.5.0",
+      "branch": "main",
+      "commit_sha": "19f9cca",
+      "content_sha256": "1dab028240f7e1127216cfddac5df4fa432888634a8d122ff3e7cfe2605239f0",
+      "allocated_at_utc": "2027-01-01T17:19:48Z",
+      "reason": "Alpha 1.5.0 (Unstable): 6.5 Transport & Logistics, QoL, Perf, DH Hardening, Launcher 1.1.14"
     }
   ]
 }
