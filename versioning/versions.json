@@ -46,10 +46,10 @@
     "dingaloos-npcs": {
       "repo": "dingaloos-npcs",
       "mod_id": "dingaloos_npcs",
-      "version": "1.0.44",
+      "version": "1.0.45",
       "branch": "main",
-      "commit_sha": "db7ece76",
-      "content_sha256": "09c5b94eaacd119d3a8e8521b25608033a66e17e9c2b1c6bfdc648d386844664",
+      "commit_sha": "ed57c629",
+      "content_sha256": "f624c56713e21b1b95e17a855f3daa1915e714afbc36a6059490c361ca5955e2",
       "role": "REQUIRED_BOTH_SIDES",
       "required_on_server": true,
       "required_on_client": true,
@@ -98,14 +98,14 @@
     "modpack": {
       "repo": "modpack",
       "mod_id": "dingaloos_modpack",
-      "version": "1.4.0",
-      "client_bundle_version": "1.4.0",
-      "server_bundle_version": "1.4.0",
-      "launcher_version": "1.1.13",
-      "launcher_sha256": "5db463c5ff0c4370cf0887b040c78b720cc9f925ef10cc6a13d59815df924647",
+      "version": "1.4.1",
+      "client_bundle_version": "1.4.1",
+      "server_bundle_version": "1.4.1",
+      "launcher_version": "1.1.14",
+      "launcher_sha256": "36e86249aa442a127ba45b8761eb36eee029d9e30ff3d0632d495b6425103845",
       "branch": "main",
-      "commit_sha": "e0c6129",
-      "content_sha256": "09c5b94eaacd119d3a8e8521b25608033a66e17e9c2b1c6bfdc648d386844664",
+      "commit_sha": "ca773c4",
+      "content_sha256": "f624c56713e21b1b95e17a855f3daa1915e714afbc36a6059490c361ca5955e2",
       "role": "MODPACK_BUNDLE",
       "required_on_server": true,
       "required_on_client": true,
@@ -724,6 +724,24 @@
       "content_sha256": "09c5b94eaacd119d3a8e8521b25608033a66e17e9c2b1c6bfdc648d386844664",
       "allocated_at_utc": "2026-12-30T20:29:16Z",
       "reason": "Alpha 1.4.0 (Unstable): 1.3.5 + 6.4 perf/diagnostics foundation + inventory trash slot, per-town alerts, lectern scribe writing, 63-entry Field Guide overhaul, and cross-repo UX/perf fixes"
+    },
+    {
+      "component": "dingaloos-npcs",
+      "version": "1.0.45",
+      "branch": "main",
+      "commit_sha": "ed57c629",
+      "content_sha256": "f624c56713e21b1b95e17a855f3daa1915e714afbc36a6059490c361ca5955e2",
+      "allocated_at_utc": "2027-01-01T16:55:26Z",
+      "reason": "Alpha 1.4.1 (R10 Stable + Unstable): NewPlayerSpawnService migrated-save legacy re-seed, fresh-server fix, online/offline player+bed separation exclusions (dingaloos-npcs 1.0.45) + 8-locale welcome greeting branding"
+    },
+    {
+      "component": "modpack",
+      "version": "1.4.1",
+      "branch": "main",
+      "commit_sha": "ca773c4",
+      "content_sha256": "f624c56713e21b1b95e17a855f3daa1915e714afbc36a6059490c361ca5955e2",
+      "allocated_at_utc": "2027-01-01T16:55:26Z",
+      "reason": "Alpha 1.4.1 (R10 Stable + Unstable): NewPlayerSpawnService migrated-save legacy re-seed, fresh-server fix, online/offline player+bed separation exclusions (dingaloos-npcs 1.0.45) + 8-locale welcome greeting branding"
     }
   ]
 }
