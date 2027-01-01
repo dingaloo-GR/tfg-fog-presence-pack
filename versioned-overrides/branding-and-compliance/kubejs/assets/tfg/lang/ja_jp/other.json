@@ -84,7 +84,7 @@
     "tfg.clientmessage.hot_planet_contraption_created": "§cこの惑星§~はあまりにも高温なため§c、メカニカルドリルが稼働できないようです。",
     "tfg.clientmessage.nether_miner_placed": "§c深界§~はあまりにも高温なため§c、小型の採掘機はY=%s より下で稼働できないようです。",
     "tfg.clientmessage.hot_planet_miner_placed": "§cこの惑星§~はあまりにも高温なため§c、小型の採掘機が稼働できないようです。",
-    "tfg.clientmessage.welcome.1": "§o§l§6Dingaloo's Civilization§r§o（§lDingBox Games§r§o）へようこそ。",
+    "tfg.clientmessage.welcome.1": "§o§l§6Dingaloo's Civilizations with TerraFirmaGreg-Modern§r§o（§lDingBox Games§r§o）へようこそ。",
     "tfg.clientmessage.welcome.2": "§oTerraFirmaGregのWikiや、%2$s§o・%3$s§o・%4$s§oのオフライン版はTerraFirmaGregの%1$s§oをご覧ください。",
     "tfg.clientmessage.welcome.3": "クリックしてリンクをブラウザーで開く",
     "tfg.clientmessage.welcome.essentials.1": "§c「§~Essentials§c」を削除し、代わりに「%1$s§c」などの別のMODを使用してください。「§~Essentials§c」は、昼夜のサイクルが停止したり、その他のゲームルールが変更されたりするなどの問題を引き起こすことが知られており、これにより不具合が発生します。",

@@ -114,7 +114,7 @@
     "tfg.clientmessage.hot_planet_contraption_created": "§cThis planet is §~hot!§c Contraptions with Mechanical Drills will not mine ores here.",
     "tfg.clientmessage.nether_miner_placed": "§cThe Beneath is §~hot!§c Single-block miners will not work below Y=%s.",
     "tfg.clientmessage.hot_planet_miner_placed": "§cThis planet is §~hot!§c Single-block miners will not work here.",
-    "tfg.clientmessage.welcome.1": "§oWelcome to §l§6Dingaloo's Civilization§r§o by §lDingBox Games§r§o.",
+    "tfg.clientmessage.welcome.1": "§oWelcome to §l§6Dingaloo's Civilizations with TerraFirmaGreg-Modern§r§o by §lDingBox Games§r§o.",
     "tfg.clientmessage.welcome.2": "§oCheck out TerraFirmaGreg's %1$s§o for their Wiki, and offline versions of the %2$s§o, %3$s§o, and %4$s",
     "tfg.clientmessage.welcome.3": "Click to open the link in your browser",
     "tfg.clientmessage.welcome.essentials.1": "§cPlease remove §4Essentials§c and use a different mod such as %1$s§c instead. §4Essentials§c is known to cause issues such as stopping the daylight cycle and changing other game rules, which will cause issues.",

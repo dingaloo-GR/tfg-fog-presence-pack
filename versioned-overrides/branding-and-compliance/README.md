@@ -15,7 +15,7 @@ Adds one small stamp, **`Dingaloo's Mods by DingBox Games`**, on top of `TerraFi
 | Progress and "please wait" screens | `dingbox_stamp_progress_screen.txt`, `dingbox_stamp_generic_dirt_message_screen.txt` |
 | Disconnected | `dingbox_stamp_disconnected_screen.txt` |
 | Window / taskbar icon | `config/fancymenu/assets/icons/{icon16x16.png,icon32x32.png,icon64x64.png,icon128x128.png,macOS.icns}` (from approved v3 `Hearth in the Cog` CurseForge pack icon) |
-| In-game welcome chat greeting | `kubejs/assets/tfg/lang/{en_us,ja_jp,pl_pl,pt_br,ru_ru,uk_ua,zh_cn,zh_tw}/other.json` (`Welcome to Dingaloo's Civilization by DingBox Games.` + third-person TerraFirmaGreg links) |
+| In-game welcome chat greeting | `kubejs/assets/tfg/lang/{en_us,ja_jp,pl_pl,pt_br,ru_ru,uk_ua,zh_cn,zh_tw}/other.json` (`Welcome to Dingaloo's Civilizations with TerraFirmaGreg-Modern by DingBox Games.` + third-person TerraFirmaGreg links) |
 
 Window title (`Dingaloo's Civilization with TerraFirmaGreg-Modern`) is set in `versioned-overrides/ftbchunks-removal/config/fancymenu/options.txt` (`S:custom_window_title`).
 

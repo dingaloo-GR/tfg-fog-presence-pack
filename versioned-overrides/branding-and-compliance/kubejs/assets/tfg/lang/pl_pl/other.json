@@ -97,7 +97,7 @@
     "tfg.clientmessage.hot_planet_contraption_created": "§cTa planeta jest §~gorąca!§c Maszyny z wiertłami mechanicznymi nie mogą tutaj wydobywać rud.",
     "tfg.clientmessage.nether_miner_placed": "§cGłębiny są §~gorące!§c Jednoblokowe maszyny górnicze nie będą działać poniżej Y=%s.",
     "tfg.clientmessage.hot_planet_miner_placed": "§cTa planeta jest §~gorąca!§c Jednoblokowe maszyny górnicze nie będą tu działać.",
-    "tfg.clientmessage.welcome.1": "§oWitaj w §l§6Dingaloo's Civilization§r§o od §lDingBox Games§r§o.",
+    "tfg.clientmessage.welcome.1": "§oWitaj w §l§6Dingaloo's Civilizations with TerraFirmaGreg-Modern§r§o od §lDingBox Games§r§o.",
     "tfg.clientmessage.welcome.2": "§oOdwiedź %1$s§o TerraFirmaGreg, aby przejść do ich wiki oraz wersji offline: %2$s§o, %3$s§o i %4$s",
     "tfg.clientmessage.welcome.3": "Kliknij, aby otworzyć link w przeglądarce",
     "tfg.clientmessage.welcome.essentials.1": "§cUsuń §4Essentials§c i zamiast niego użyj innego moda, np. %1$s§c. Wiadomo, że §4Essentials§c powoduje problemy, m.in. zatrzymuje cykl dnia i nocy oraz zmienia inne reguły gry.",

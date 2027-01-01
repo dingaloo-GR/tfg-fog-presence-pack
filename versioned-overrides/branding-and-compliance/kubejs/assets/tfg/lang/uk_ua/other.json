@@ -97,7 +97,7 @@
     "tfg.clientmessage.hot_planet_contraption_created": "§cЦя планета — §~спекотна!§c Пристрої з механічними бурами не будуть видобувати тут руду.",
     "tfg.clientmessage.nether_miner_placed": "§cБезодня — §~спекотна!§c Одноблокові бурові устави не будуть працювати нижче висоти Y=%s.",
     "tfg.clientmessage.hot_planet_miner_placed": "§cЦя планета — §~спекотна!§c Одноблокові бурові устави не будуть працювати тут.",
-    "tfg.clientmessage.welcome.1": "§oЛаскаво просимо до §l§6Dingaloo's Civilization§r§o від §lDingBox Games§r§o.",
+    "tfg.clientmessage.welcome.1": "§oЛаскаво просимо до §l§6Dingaloo's Civilizations with TerraFirmaGreg-Modern§r§o від §lDingBox Games§r§o.",
     "tfg.clientmessage.welcome.2": "§oЗазирни на %1$s§o TerraFirmaGreg для доступу до їхньої Вікі та офлайн-версій %2$s§o, %3$s§o та %4$s",
     "tfg.clientmessage.welcome.3": "Натисни, щоб відкрити посилання у своєму браузері",
     "tfg.clientmessage.welcome.essentials.1": "§cБудь ласка, видали §4Essentials§c та використовуй інший мод, наприклад %1$s§c. Відомо, що §4Essentials§c спричиняє проблеми, зокрема зупиняє цикл зміни дня й ночі та змінює інші правила гри, що може призвести до неполадок.",

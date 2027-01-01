@@ -97,7 +97,7 @@
     "tfg.clientmessage.hot_planet_contraption_created": "§c這顆行星§~很熱！§c裝有動力鑽頭的動態結構不會在這裡開採礦石。",
     "tfg.clientmessage.nether_miner_placed": "§c地底§~很熱！§c單方塊採礦機在 Y=%s 以下無法運作。",
     "tfg.clientmessage.hot_planet_miner_placed": "§c這顆星球§~很熱！§c單方塊採礦機在這裡無法運作。",
-    "tfg.clientmessage.welcome.1": "§o歡迎來到 §lDingBox Games§r§o 的 §l§6Dingaloo's Civilization§r§o。",
+    "tfg.clientmessage.welcome.1": "§o歡迎來到 §lDingBox Games§r§o 的 §l§6Dingaloo's Civilizations with TerraFirmaGreg-Modern§r§o。",
     "tfg.clientmessage.welcome.2": "§o查看 TerraFirmaGreg 的%1$s§o以瀏覽他們的 Wiki，以及離線版的%2$s§o、%3$s§o 和 %4$s",
     "tfg.clientmessage.welcome.3": "點擊以在瀏覽器中開啟連結",
     "tfg.clientmessage.welcome.essentials.1": "§c請移除 §4Essentials§c，改用 %1$s§c 等其他模組。§4Essentials§c 已知會讓日夜循環停止、變更其他遊戲規則，進而造成問題。",

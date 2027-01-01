@@ -97,7 +97,7 @@
     "tfg.clientmessage.hot_planet_contraption_created": "§cНа этой планете §~жарко!§c Штуковины с механическими бурами не будут добывать руды здесь.",
     "tfg.clientmessage.nether_miner_placed": "§cВ Бездне §~жарко!§c Одноблочные шахтёры не будут работать ниже высоты Y=%s.",
     "tfg.clientmessage.hot_planet_miner_placed": "§cНа этой планете §~жарко!§c одноблочные шахтёры не будут работать здесь.",
-    "tfg.clientmessage.welcome.1": "§oДобро пожаловать в §l§6Dingaloo's Civilization§r§o от §lDingBox Games§r§o.",
+    "tfg.clientmessage.welcome.1": "§oДобро пожаловать в §l§6Dingaloo's Civilizations with TerraFirmaGreg-Modern§r§o от §lDingBox Games§r§o.",
     "tfg.clientmessage.welcome.2": "§oПосети %1$s§o TerraFirmaGreg, чтобы открыть их Вики, а также оффлайн-версии %2$s§o, %3$s§o и %4$s",
     "tfg.clientmessage.welcome.3": "Нажми, чтобы открыть ссылку в браузере",
     "tfg.clientmessage.welcome.essentials.1": "§cПожалуйста, удали §4Essentials§c и используй другой мод, такой как %1$s§c. §4Essentials§c часто вызывает проблемы, например как остановка цикла дня и ночи, и изменяет некоторые правила игры, что может вызывать проблемы.",
